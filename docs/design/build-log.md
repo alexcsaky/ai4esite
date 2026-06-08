@@ -139,3 +139,50 @@ the light-hero version; CP5 is the dark-hero version. Everything else is identic
 > scroll-reveal keeps below-fold sections at `opacity: 0` until they scroll into view. Real
 > scrolling reveals them normally (content verified intact). Section-level screenshots are captured
 > after scrolling, so they show correctly.
+
+## Checkpoint 6 — Hero variant toggle (default = light)
+**Screenshot:** `build-screens/cp6-hero-light-default.png`
+
+- The hero treatment is now a **one-line config flag**: `heroVariant` in `src/content/site.ts`
+  (`"light" | "dark"`). Default `"light"` (your chosen "light with dark anchors"). Set it to
+  `"dark"` to get CP5's cinematic hero — `Hero` swaps the sketch + styling and the header's
+  `overlayDark` flips automatically.
+- Supersedes CP5's hard-coded dark hero: both directions now live behind one switch, and **HEAD
+  defaults to light**.
+
+**Verified:** light hero on desktop + mobile (fixed header clears content) · `npm run lint` clean ·
+`npm run build` clean.
+
+---
+
+# Session summary & how to review
+
+**Current state (HEAD):** light hero (your stated preference), the full landing page + a `/funding`
+page, hardened and polished, building and linting clean, pushed to `origin/main`.
+
+**Checkpoints (newest first), each a pushed commit:**
+
+| CP | What | Notes |
+|----|------|-------|
+| 6 | Hero variant toggle | current HEAD; default light |
+| 5 | Dark hero variant | set `heroVariant="dark"` to use; see `cp5-hero-dark.png` |
+| 4 | Polish | sticky header, field numerals, hover micro-interactions |
+| 3 | Deploy prep + SEO | robots, sitemap, README |
+| 2 | Funding page + nav | `/funding` EOI form, cross-page `next/link` |
+| 1 | Responsive + a11y + motion + metadata | breakpoints, focus states, scroll-reveal, OG, favicon |
+| 0 | Faithful port | **safe revert point** |
+
+**To compare or roll back:** `git log --oneline`, then `git checkout <hash>` to preview a checkpoint
+or `git revert <hash>` to undo one specific layer. Per-checkpoint screenshots are in
+`docs/design/build-screens/`.
+
+**Decisions waiting on you:**
+- **Hero:** light (default) vs dark — flip the one `heroVariant` string.
+- **Scroll-reveal motion** (CP4): kept, gated behind `@supports` + reduced-motion so it degrades
+  gracefully. Remove the scroll-reveal block in `globals.css` if you'd rather not have it.
+
+**Before launch** (tracked in `README.md`): set the real domain (`metadataBase`, robots, sitemap),
+wire the join + funding forms to a backend (currently client-side confirmation only), add an OG
+share image, confirm the "Wiser Societies" name.
+
+**Run locally:** `cd web && npm run dev` → http://localhost:3000.

@@ -21,6 +21,10 @@ export const hero = {
   secondaryCta: "See what needs building",
 };
 
+// Hero treatment toggle — flip to "dark" for the cinematic dark hero (see docs/design/build-log.md
+// CP5). "light" is the chosen "light with dark anchors" direction.
+export const heroVariant: "light" | "dark" = "light";
+
 export const whyNow = {
   heading: "Far more than productivity",
   body: "Right now, near-term AI is mostly used to speed up writing emails and code. The same technology could be helping us forecast more accurately, reason more clearly, and coordinate across divides in society we have never been able to cross before. This isn't a promise about some far-off superintelligence. It's possible now. We just need the builders to make it real.",

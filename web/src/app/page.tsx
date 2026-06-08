@@ -5,6 +5,7 @@ import FieldMap from "@/components/FieldMap";
 import Funders from "@/components/Funders";
 import JoinCall from "@/components/JoinCall";
 import SiteFooter from "@/components/SiteFooter";
+import { heroVariant } from "@/content/site";
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader overlayDark />
+      <SiteHeader overlayDark={heroVariant === "dark"} />
       <main id="main">
         <Hero />
         <WhyNow />

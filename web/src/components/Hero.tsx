@@ -1,12 +1,14 @@
 import Image from "next/image";
-import { hero } from "@/content/site";
+import { hero, heroVariant } from "@/content/site";
+
+const dark = heroVariant === "dark";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero hero-dark">
+    <section id="top" className={`hero${dark ? " hero-dark" : ""}`}>
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow light anim d1">
+          <p className={`eyebrow${dark ? " light" : ""} anim d1`}>
             <span className="eyebrow-rule" />
             {hero.eyebrow}
           </p>
@@ -23,8 +25,12 @@ export default function Hero() {
         </div>
         <div className="hero-art anim d5">
           <Image
-            src="/sketches/hero/hero-dark.png"
-            alt="An architect's sketch of an abundant future civilisation rising under a dramatic sky"
+            src={dark ? "/sketches/hero/hero-dark.png" : "/sketches/hero/hero-light.png"}
+            alt={
+              dark
+                ? "An architect's sketch of an abundant future civilisation rising under a dramatic sky"
+                : "An architect's sketch of an abundant future civilisation being built"
+            }
             width={1024}
             height={1536}
             priority
