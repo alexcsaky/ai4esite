@@ -7,9 +7,9 @@ export const brand = {
 };
 
 export const nav = [
-  { label: "Vision", href: "#vision" },
-  { label: "The Field", href: "#field" },
-  { label: "Resources", href: "#resources" },
+  { label: "Vision", href: "/#vision" },
+  { label: "The Field", href: "/#field" },
+  { label: "Resources", href: "/#resources" },
 ];
 
 export const hero = {
@@ -136,9 +136,9 @@ export const footer = {
   tagline: "Building the tools for a wiser civilisation.",
   links: [
     { label: "Contact", href: "#" },
-    { label: "Funding", href: "#" },
+    { label: "Funding", href: "/funding" },
     { label: "Careers", href: "#" },
-    { label: "Writing library", href: "#resources" },
+    { label: "Writing library", href: "/#resources" },
   ],
   smallprint: "A field-building project by Proferra and Forethought.",
 };

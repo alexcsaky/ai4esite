@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brand, nav } from "@/content/site";
 
 export default function SiteHeader() {
@@ -5,16 +6,18 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="nav">
         <div className="nav-left">
-          <span className="mark">{brand.name}</span>
+          <Link href="/" className="mark">
+            {brand.name}
+          </Link>
           {nav.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <Link key={item.href} href={item.href} className="nav-link">
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
-        <a href="#join" className="btn btn-ink">
+        <Link href="/#join" className="btn btn-ink">
           Join the community
-        </a>
+        </Link>
       </div>
     </header>
   );

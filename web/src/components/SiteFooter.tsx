@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { brand, nav, footer } from "@/content/site";
 
 export default function SiteFooter() {
@@ -13,17 +14,17 @@ export default function SiteFooter() {
           <div className="foot-col">
             <div className="foot-h">Explore</div>
             {nav.map((n) => (
-              <a key={n.href} href={n.href}>
+              <Link key={n.href} href={n.href}>
                 {n.label}
-              </a>
+              </Link>
             ))}
           </div>
           <div className="foot-col">
             <div className="foot-h">More</div>
             {footer.links.map((l) => (
-              <a key={l.label} href={l.href}>
+              <Link key={l.label} href={l.href}>
                 {l.label}
-              </a>
+              </Link>
             ))}
           </div>
           <Image

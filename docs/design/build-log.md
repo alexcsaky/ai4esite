@@ -67,3 +67,19 @@ mockup at desktop width.
 
 **Dev note:** Turbopack's persistent cache (`web/.next`) can serve stale CSS after a mid-run
 `next.config` restart. If a CSS edit doesn't appear, delete `web/.next` and restart `npm run dev`.
+
+---
+
+## Checkpoint 2 — Funding EOI page + cross-page nav
+**Screenshot:** `build-screens/cp2-funding.png`
+
+- **New `/funding` route:** a light inner page with an expression-of-interest form
+  (`FundingForm` client component) for builders who want funding. On-brand styling (`.form-light`),
+  and deliberately accurate copy — "an expression of interest, not an application for committed
+  funding" — per the spec's accuracy guardrail (never imply money is committed). The footer
+  "Funding" link now points here.
+- **Cross-page nav:** header (wordmark, nav, join) and footer links converted to `next/link` with
+  root-anchored hrefs (`/#vision`, `/#field`, `/#resources`, `/#join`) so they navigate correctly
+  from any route, including `/funding`.
+
+**Verified:** `npm run lint` clean · `npm run build` clean (routes: `/`, `/funding`, `/icon.svg`).
