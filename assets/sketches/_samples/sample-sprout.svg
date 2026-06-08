@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340">
+  <!-- Simulated scanned-paper background (white). The blend sandbox shows how
+       mix-blend-mode:multiply makes this white vanish on a warm page. -->
+  <rect width="420" height="340" fill="#ffffff"/>
+  <g fill="none" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ground -->
+    <path d="M40 258 C120 250 220 266 300 256 C340 251 360 256 384 254"/>
+    <!-- pot -->
+    <path d="M150 258 L162 306 C164 314 172 318 182 318 L238 318 C248 318 256 314 258 306 L270 258"/>
+    <path d="M146 258 C176 250 244 250 274 258"/>
+    <!-- stem -->
+    <path d="M210 258 C206 226 214 200 210 176 C208 158 214 140 210 120"/>
+    <!-- leaves -->
+    <path d="M210 200 C188 196 168 182 158 160 C182 158 204 168 212 192"/>
+    <path d="M210 176 C232 172 252 158 262 138 C238 134 216 146 208 168"/>
+    <path d="M210 150 C196 146 184 136 178 122 C194 120 206 128 211 142"/>
+    <!-- bud / idea node -->
+    <circle cx="210" cy="108" r="13"/>
+    <!-- constellation of ideas above -->
+    <circle cx="120" cy="86" r="6"/>
+    <circle cx="300" cy="70" r="6"/>
+    <circle cx="338" cy="128" r="5"/>
+    <circle cx="92" cy="150" r="5"/>
+    <path d="M133 84 C160 96 184 104 197 106" stroke-dasharray="2 9"/>
+    <path d="M223 104 C250 92 276 80 295 73" stroke-dasharray="2 9"/>
+    <path d="M222 110 C262 116 300 120 333 126" stroke-dasharray="2 9"/>
+    <path d="M98 146 C140 130 176 118 198 110" stroke-dasharray="2 9"/>
+    <!-- sun, top-right -->
+    <circle cx="356" cy="56" r="20"/>
+    <g stroke-width="2">
+      <path d="M356 22 L356 8"/><path d="M390 56 L404 56"/>
+      <path d="M380 32 L391 21"/><path d="M332 32 L321 21"/><path d="M380 80 L391 91"/>
+    </g>
+  </g>
+</svg>

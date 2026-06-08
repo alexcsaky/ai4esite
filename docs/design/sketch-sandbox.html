@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sketch blend sandbox — Wiser Societies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* provisional warm palette — will be re-derived from the real artwork */
+    --paper:#f6efe2;
+    --paper-2:#efe6d4;
+    --ink:#2b2620;
+    --ink-soft:#6c6151;
+    --wash:#e7d7bd;     /* tinted colour panel */
+    --dark:#23303a;     /* dark panel */
+    --accent:#bd6a3a;
+    --rule:#d9cdb4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+    line-height:1.5;padding:56px 40px 90px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-family:"Fraunces",serif;font-weight:560;font-size:40px;letter-spacing:-.01em;margin-bottom:10px}
+  .lede{color:var(--ink-soft);font-size:17px;max-width:64ch;margin-bottom:8px}
+  .note{font-size:14px;color:var(--ink-soft);max-width:70ch}
+  code{font-family:ui-monospace,Menlo,monospace;background:var(--paper-2);padding:1px 6px;border-radius:4px;font-size:.86em}
+
+  h2{font-family:"Fraunces",serif;font-weight:520;font-size:22px;margin:46px 0 4px}
+  .cap{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;letter-spacing:.01em}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .tile{border:1px solid var(--rule);border-radius:10px;overflow:hidden;position:relative}
+  .tile .label{position:absolute;top:10px;left:12px;font-size:11.5px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;background:rgba(255,255,255,.72);color:var(--ink);padding:4px 9px;border-radius:20px;z-index:3}
+  .tile .bad{background:rgba(189,106,58,.92);color:#fff}
+  .tile .good{background:rgba(60,120,72,.92);color:#fff}
+  .stage{display:flex;align-items:center;justify-content:center;min-height:300px;padding:26px}
+  .stage img{width:74%;max-width:330px;height:auto;display:block}
+
+  /* the core treatment: ink line-art on white → multiply drops the white */
+  .blend img{mix-blend-mode:multiply}
+
+  .on-paper{background:var(--paper)}
+  .on-wash{background:radial-gradient(120% 120% at 30% 20%, var(--paper) 0%, var(--wash) 100%)}
+  .on-dark{background:var(--dark)}
+
+  /* grain + framing demo */
+  .grain{position:relative}
+  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+  .pinned img{transform:rotate(-2.2deg);filter:drop-shadow(0 10px 18px rgba(43,38,32,.14))}
+
+  .legend{margin-top:34px;border-top:1px solid var(--rule);padding-top:22px}
+  .legend ul{list-style:none;display:grid;gap:10px;max-width:78ch}
+  .legend li{padding-left:22px;position:relative;font-size:15px;color:var(--ink-soft)}
+  .legend li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+  .legend b{color:var(--ink)}
+  .swatches{display:flex;gap:10px;margin-top:18px}
+  .sw{width:46px;height:46px;border-radius:8px;border:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sketch blend sandbox</h1>
+  <p class="lede">Proving the pipeline before any real artwork exists. The placeholder below is an
+  ink doodle on a <em>white</em> background (simulating a scanned sketch). Watch how the white paper
+  behaves on each surface.</p>
+  <p class="note">Default treatment = <code>mix-blend-mode: multiply</code>. Drop a real file at
+  <code>assets/sketches/_samples/sample-sprout.svg</code> (or change the <code>src</code>) to preview your own.</p>
+
+  <h2>1. Ink line-art + multiply — the default</h2>
+  <p class="cap">Left: raw scan, white box and all. Right: same file with multiply — the paper vanishes, only the ink remains.</p>
+  <div class="grid">
+    <div class="tile on-paper"><span class="label bad">raw scan</span>
+      <div class="stage"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="sample sketch raw"></div></div>
+    <div class="tile on-paper blend"><span class="label good">multiply</span>
+      <div class="stage"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="sample sketch blended"></div></div>
+  </div>
+
+  <h2>2. On a tinted colour panel</h2>
+  <p class="cap">Multiply also works over soft colour washes, so sketches can sit on coloured sections.</p>
+  <div class="grid">
+    <div class="tile on-wash"><span class="label bad">raw scan</span>
+      <div class="stage"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="raw on wash"></div></div>
+    <div class="tile on-wash blend"><span class="label good">multiply</span>
+      <div class="stage"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="blended on wash"></div></div>
+  </div>
+
+  <h2>3. On a dark panel — where multiply stops working</h2>
+  <p class="cap">On dark surfaces multiply fails (the ink disappears, the box stays). For dark sections or colour-heavy art we use a transparent PNG instead.</p>
+  <div class="grid">
+    <div class="tile on-dark"><span class="label bad">multiply (broken)</span>
+      <div class="stage blend"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="multiply broken on dark"></div></div>
+    <div class="tile on-dark"><span class="label good">needs transparent PNG</span>
+      <div class="stage"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="placeholder on dark" style="filter:invert(1) brightness(1.8)"></div></div>
+  </div>
+
+  <h2>4. Framing options</h2>
+  <p class="cap">How a sketch sits in the page: cleanly floated vs a hand-pinned feel with grain + a slight tilt.</p>
+  <div class="grid">
+    <div class="tile on-paper blend"><span class="label">floated</span>
+      <div class="stage"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="floated"></div></div>
+    <div class="tile on-paper blend grain"><span class="label">pinned + grain</span>
+      <div class="stage pinned"><img src="../../assets/sketches/_samples/sample-sprout.svg" alt="pinned"></div></div>
+  </div>
+
+  <div class="legend">
+    <h2 style="margin-top:0">What this tells us</h2>
+    <ul>
+      <li><b>You can drop in raw ink scans</b> for most of the site, no masking needed from you, thanks to multiply.</li>
+      <li><b>The hero (colour-heavy) wants a transparent PNG</b> so it can bleed over richer backgrounds. I'll handle background removal if your tool can't.</li>
+      <li><b>The palette above is provisional.</b> Once you give me one real sketch, I'll re-derive these warm tones from your actual artwork so the whole site grows out of your hand.</li>
+    </ul>
+    <div class="swatches" title="provisional palette">
+      <div class="sw" style="background:#f6efe2"></div>
+      <div class="sw" style="background:#efe6d4"></div>
+      <div class="sw" style="background:#e7d7bd"></div>
+      <div class="sw" style="background:#bd6a3a"></div>
+      <div class="sw" style="background:#23303a"></div>
+      <div class="sw" style="background:#2b2620"></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
