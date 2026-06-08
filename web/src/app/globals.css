@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ---- Design tokens: Wiser Societies ---------------------------------- */
+:root {
+  --paper: #faf6ef;        /* page background, warm off-white */
+  --paper-deep: #f1e8d6;   /* slightly deeper section background */
+  --ink: #2b2620;          /* warm walnut-black text */
+  --ink-soft: #6f6555;     /* muted body text */
+  --line: #e2d8c4;         /* hairline rules */
+  --terracotta: #bd6a3a;
+  --honey: #d9a441;
+  --sage: #7e8b5a;
+  --teal: #3e7c84;
+  --night: #20190f;        /* dark hero base, warm */
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-terracotta: var(--terracotta);
+  --color-honey: var(--honey);
+  --color-sage: var(--sage);
+  --color-teal: var(--teal);
+  --color-night: var(--night);
+  --font-display: var(--font-bricolage);
+  --font-body: var(--font-hanken);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01";
+  }
+  /* subtle paper grain across the whole page so every sketch feels like one notebook */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+}
+
+/* page content sits above the grain overlay */
+.site {
+  position: relative;
+  z-index: 2;
+}
