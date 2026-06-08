@@ -186,3 +186,37 @@ wire the join + funding forms to a backend (currently client-side confirmation o
 share image, confirm the "Wiser Societies" name.
 
 **Run locally:** `cd web && npm run dev` → http://localhost:3000.
+
+---
+
+## Checkpoint 7 — Full light/dark theme + spacing fixes
+**Screenshots:** `build-screens/cp7-light-full.png`, `cp7-dark-full.png`, `cp7-dark-mobile.png`
+(Addresses Alex's feedback: dark mode now themes the whole page with a toggle + system detection,
+and the spacing problems are fixed.)
+
+### Theming — whole page, with a toggle + system detection
+- Added **`next-themes`**: `data-theme` on `<html>`, `defaultTheme="system"`, `enableSystem`,
+  no flash on load. A sun/moon **ThemeToggle** in the header; the choice **persists**
+  (localStorage), and the **initial theme follows the OS preference**.
+- Dark mode is fully **token-driven**: light/dark values for paper, paper-deep, ink, ink-soft,
+  line, surface, night, and accents (terracotta/honey/teal/sage brightened for dark). Header, hero,
+  sections, forms and footer all flip via the tokens — no per-component dark code.
+- **Hero follows the theme**: light sketch on warm paper, or the dark sketch on night, swapped via
+  CSS (no flash, no flag).
+- The sketches are drawn for warm paper, so in dark mode the domain / funders / footer artwork sits
+  on a **paper panel** (reads like framed sketches on a dark wall). The dark hero uses its own dark
+  artwork and needs none.
+
+### Spacing fixes
+- **Hero:** the tall portrait sketch forced a **297px** gap below the header; capped the image
+  height (→520px) so the headline now sits **~67px** below the header. Hero height 1113→**676**.
+- **Pillars:** converted from left-flush bordered columns to **four evenly-padded cards with gaps**
+  (fixes "not centred in their squares").
+- **Funders:** capped the oversized image (**712→400px**) and tightened padding/columns; band
+  height 848→**516**.
+- **Call:** pulled the build-here sketch **up and smaller** so it sits near the text and in line
+  with the form (was dangling ~165px below it).
+- Removed the `heroVariant` flag and `overlayDark` prop (superseded by the theme system).
+
+**Verified:** light + dark, desktop + mobile; toggle flips + persists + system-detects; `npm run
+lint` clean · `npm run build` clean.

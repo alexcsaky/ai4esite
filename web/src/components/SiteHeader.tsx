@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { brand, nav } from "@/content/site";
+import ThemeToggle from "@/components/ThemeToggle";
 
-export default function SiteHeader({ overlayDark = false }: { overlayDark?: boolean }) {
+export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -14,16 +15,8 @@ export default function SiteHeader({ overlayDark = false }: { overlayDark?: bool
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const cls = [
-    "site-header",
-    scrolled ? "scrolled" : "",
-    overlayDark && !scrolled ? "over-dark" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
-    <header className={cls}>
+    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <div className="nav">
         <div className="nav-left">
           <Link href="/" className="mark">
@@ -35,9 +28,12 @@ export default function SiteHeader({ overlayDark = false }: { overlayDark?: bool
             </Link>
           ))}
         </div>
-        <Link href="/#join" className="btn btn-ink">
-          Join the community
-        </Link>
+        <div className="nav-right">
+          <ThemeToggle />
+          <Link href="/#join" className="btn btn-ink">
+            Join the community
+          </Link>
+        </div>
       </div>
     </header>
   );
