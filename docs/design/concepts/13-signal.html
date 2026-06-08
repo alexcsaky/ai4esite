@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wiser Societies — Concept 13 · Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0e13; --panel:#111a24; --panel-2:#0e151d; --line:#23313d; --text:#e3ebf2; --dim:#7e8b99;
+    --cyan:#64d3da; --cyan-deep:#39a7af; --amber:#e0a35a; --plate:#f2ecde;
+    --sans:"Familjen Grotesk",system-ui,sans-serif; --mono:"Spline Sans Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* noise overlay — the world drowning in noise, at the edges */
+  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    -webkit-mask-image:radial-gradient(120% 80% at 50% 30%,transparent 30%,#000 80%);mask-image:radial-gradient(120% 80% at 50% 30%,transparent 30%,#000 80%)}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 30px;position:relative;z-index:2}
+  .ey{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+  /* header */
+  header{position:fixed;top:0;left:0;right:0;z-index:40;transition:.3s}
+  header.solid{background:rgba(10,14,19,.82);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;max-width:1140px;margin:0 auto;padding:18px 30px}
+  .word{font-weight:700;font-size:1.12rem;display:flex;align-items:center;gap:10px}
+  .hnav{display:flex;gap:24px;align-items:center}
+  .hnav a{font-family:var(--mono);font-size:.76rem;color:var(--dim);text-decoration:none}.hnav a:hover{color:var(--text)}
+  .join{background:var(--cyan);color:#04181a;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem}.join:hover{background:#8fe3e9}
+  /* hero */
+  .hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 0 50px;position:relative}
+  .hero::before{content:"";position:absolute;width:min(900px,90vw);height:min(900px,90vw);border-radius:50%;background:radial-gradient(closest-side,rgba(100,211,218,.18),transparent 70%);z-index:0;top:6%}
+  .hero .inner{position:relative;z-index:2;max-width:880px}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:700;line-height:1.0;letter-spacing:-.025em;margin:18px 0;color:#fff;text-shadow:0 0 40px rgba(100,211,218,.25)}
+  .hero h1 .glow{color:var(--cyan)}
+  .hero p{font-size:1.22rem;color:#c3ccd6;max-width:50ch;margin:0 auto}
+  .wave{margin:26px auto 0;max-width:520px}
+  .hbtns{display:flex;gap:16px;justify-content:center;margin-top:30px;flex-wrap:wrap;align-items:center}
+  .b1{background:var(--cyan);color:#04181a;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:999px}.b1:hover{background:#8fe3e9}
+  .b2{color:var(--text);text-decoration:none;border-bottom:1px solid #2c3a47;padding-bottom:3px}.b2:hover{color:#fff;border-color:var(--cyan)}
+  .lens{margin:34px auto 0;width:min(440px,84vw);position:relative}
+  .lens::before{content:"";position:absolute;inset:-3px;border-radius:18px;background:linear-gradient(180deg,rgba(100,211,218,.6),rgba(100,211,218,0));z-index:0}
+  .lens .frame{position:relative;z-index:1;background:var(--plate);border-radius:16px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .lens img{width:100%;display:block;border-radius:8px}
+  .lens .cap{position:relative;z-index:1;font-family:var(--mono);font-size:.66rem;color:var(--dim);text-align:center;margin-top:10px;letter-spacing:.08em}
+  /* sections */
+  section{padding:60px 0;position:relative}
+  h2{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:700;letter-spacing:-.02em;line-height:1.06}
+  .lead{font-size:1.12rem;color:#bcc5cf;max-width:64ch;margin-top:12px}
+  /* pillars as channels */
+  .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .ch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .ch .k{font-family:var(--mono);font-size:.7rem;color:var(--cyan)}
+  .ch .eq{display:flex;gap:3px;align-items:flex-end;height:26px;margin:10px 0}
+  .ch .eq i{flex:1;background:var(--cyan);opacity:.5;border-radius:2px}
+  .ch h3{font-size:1.04rem;font-weight:600;line-height:1.1;margin-bottom:6px}
+  .ch p{font-size:.86rem;color:var(--dim)}
+  /* field channels */
+  .feed{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+  .panel{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+  .panel::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+  .panel .plate{background:var(--plate);border-radius:12px;padding:10px;position:relative}
+  .panel .plate::before{content:"";position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(100,211,218,.25),transparent 70%);z-index:-1}
+  .panel .plate img{width:100%;display:block;border-radius:6px}
+  .panel .meta .cl{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
+  .panel .meta h3{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;margin:5px 0 8px;line-height:1.04}
+  .panel .meta .dek{color:#bcc5cf;max-width:52ch}
+  .sig{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-family:var(--mono);font-size:.68rem;color:var(--dim)}
+  .sig .bars{display:flex;gap:3px;align-items:flex-end;height:14px}
+  .sig .bars b{width:4px;background:var(--cyan);border-radius:1px}
+  .tools{font-family:var(--mono);font-size:.78rem;color:var(--text);line-height:1.8}
+  .tools .h{color:var(--dim);letter-spacing:.06em}
+  .ship{font-family:var(--mono);font-size:.7rem;color:var(--dim);margin-top:6px}
+  .closing{text-align:center;padding:50px 0}.closing h2 .glow{color:var(--cyan)}
+  /* call */
+  .call{text-align:center;padding:90px 0;position:relative}
+  .call::before{content:"";position:absolute;width:700px;height:400px;border-radius:50%;background:radial-gradient(closest-side,rgba(100,211,218,.15),transparent 70%);left:50%;top:20%;transform:translateX(-50%);z-index:0}
+  .call .inner{position:relative;z-index:2;max-width:560px;margin:0 auto}
+  .call p{color:#bcc5cf;font-size:1.15rem;margin:14px auto 28px}
+  .cform{display:grid;gap:12px;text-align:left}
+  .cform .l{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cform input,.cform select,.cform textarea{font-family:var(--mono);background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);padding:13px 15px;font-size:.85rem;width:100%;border-radius:10px}
+  .cform textarea{min-height:74px;resize:vertical}
+  .cform button{font-family:var(--sans);font-weight:600;background:var(--cyan);color:#04181a;border:none;padding:15px;border-radius:999px;cursor:pointer;font-size:1rem}.cform button:hover{background:#8fe3e9}
+  footer{text-align:center;padding:34px 0;color:var(--dim);font-family:var(--mono);font-size:.74rem;position:relative;z-index:2}
+  @media(max-width:880px){.channels{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}.hnav a:not(.join){display:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="bar">
+  <span class="word"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M1,10 H5 L7,3 L11,17 L13,10 H19" fill="none" stroke="#64d3da" stroke-width="1.6"/></svg>Wiser Societies</span>
+  <nav class="hnav"><a href="#vision">Vision</a><a href="#field">The Field</a><a href="#read">Resources</a><a class="join" href="#join">Join the community</a></nav>
+</div></header>
+
+<section class="hero">
+  <div class="inner">
+    <span class="ey">From noise — signal</span>
+    <h1>Build the tools for a <span class="glow">wiser</span> civilisation</h1>
+    <p>The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate.</p>
+    <svg class="wave" width="100%" height="40" viewBox="0 0 520 40">
+      <path d="M0,20 Q10,2 20,20 T40,20 T60,20 T80,20" fill="none" stroke="#7e8b99" stroke-width="1" opacity=".5"/>
+      <path d="M0,20 C60,20 90,4 130,20 C150,30 165,8 185,20 C220,20 240,20 260,20 C300,20 320,34 360,20 C400,8 430,20 520,20" fill="none" stroke="#64d3da" stroke-width="2"/>
+      <path d="M380,20 q8,-16 16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0" fill="none" stroke="#7e8b99" stroke-width="1" opacity=".5"/>
+    </svg>
+    <div class="hbtns"><a class="b1" href="#join">Join the community</a><a class="b2" href="#field">See what needs building ↓</a></div>
+    <div class="lens"><div class="frame"><img src="/web/public/sketches/hero/hero-dark.png" alt=""></div><div class="cap">SIGNAL ACQUIRED — A WISER, ABUNDANT FUTURE</div></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="vision">
+    <span class="ey">Tuning the signal · why now</span>
+    <h2 style="margin-top:8px">Far more than productivity</h2>
+    <p class="lead">Near-term AI is mostly used to speed up emails and code. The same technology could help us forecast more accurately, reason more clearly, and coordinate across divides we've never crossed. Four channels, each amplifying the others.</p>
+    <div class="channels">
+      <div class="ch"><div class="k">CH 01</div><div class="eq"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i></div><h3>Cognitive sovereignty</h3><p>Think for yourself, not be thought for.</p></div>
+      <div class="ch"><div class="k">CH 02</div><div class="eq"><i style="height:55%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:95%"></i></div><h3>A shared reality we can trust</h3><p>Truth out-travels falsehood.</p></div>
+      <div class="ch"><div class="k">CH 03</div><div class="eq"><i style="height:70%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i></div><h3>Clear sight</h3><p>Foresight on tap, not luck.</p></div>
+      <div class="ch"><div class="k">CH 04</div><div class="eq"><i style="height:45%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:70%"></i></div><h3>Coordination once impossible</h3><p>Agreements that hold.</p></div>
+    </div>
+  </section>
+
+  <section id="field">
+    <span class="ey">The field · four channels to build</span>
+    <h2 style="margin-top:8px">A whole field waiting to be built</h2>
+    <p class="lead">Each domain is a clear channel cut through the noise — the tools it needs, and what's already coming through.</p>
+    <div class="feed">
+      <div class="panel">
+        <div class="plate"><img src="/web/public/sketches/domains/cognitive-sovereignty.png" alt=""></div>
+        <div class="meta"><div class="cl">CH 01 · angels on the shoulder</div><h3>Cognitive sovereignty</h3><p class="dek">AI that works for you, not on you: helping you learn, decide, and act on your own considered values.</p>
+          <div class="sig"><span class="bars"><b style="height:40%"></b><b style="height:30%"></b><b style="height:55%"></b></span> SIGNAL: faint — wide open</div>
+          <div class="tools"><span class="h">BUILD →</span> Guardian Angels · Deep Briefing · Reflection Scaffolding · Aligned Recommenders</div>
+          <div class="ship">RECEIVING → wide open. building here? get in touch.</div></div>
+      </div>
+      <div class="panel">
+        <div class="plate"><img src="/web/public/sketches/domains/shared-reality.png" alt=""></div>
+        <div class="meta"><div class="cl">CH 02 · collective epistemics</div><h3>A shared reality we can trust</h3><p class="dek">Repairing the information commons so honesty out-competes noise and manipulation.</p>
+          <div class="sig"><span class="bars"><b style="height:55%"></b><b style="height:75%"></b><b style="height:90%"></b></span> SIGNAL: strengthening</div>
+          <div class="tools"><span class="h">BUILD →</span> Community Notes for Everything · Reliability Tracking · Provenance Tracing · Epistemic Virtue Evals</div>
+          <div class="ship">RECEIVING → X Community Notes · roastmypost</div></div>
+      </div>
+      <div class="panel">
+        <div class="plate"><img src="/web/public/sketches/domains/clear-sight.png" alt=""></div>
+        <div class="meta"><div class="cl">CH 03 · strategic awareness</div><h3>Clear sight</h3><p class="dek">Cheap, widely shared foresight, so we meet what's coming with eyes open.</p>
+          <div class="sig"><span class="bars"><b style="height:60%"></b><b style="height:70%"></b><b style="height:80%"></b></span> SIGNAL: strengthening</div>
+          <div class="tools"><span class="h">BUILD →</span> Ambient Superforecasting · Scenario Planning on Tap · Automated OSINT</div>
+          <div class="ship">RECEIVING → Metaculus · Manifold</div></div>
+      </div>
+      <div class="panel">
+        <div class="plate"><img src="/web/public/sketches/domains/coordination.png" alt=""></div>
+        <div class="meta"><div class="cl">CH 04 · defence-favoured coordination</div><h3>Coordination once impossible</h3><p class="dek">Tools that help groups make and keep agreements, designed to favour cooperation over coercion.</p>
+          <div class="sig"><span class="bars"><b style="height:65%"></b><b style="height:80%"></b><b style="height:88%"></b></span> SIGNAL: strengthening</div>
+          <div class="tools"><span class="h">BUILD →</span> Automated Negotiation · Arbitrarily Easy Arbitration · Fast Facilitation · AI Delegates</div>
+          <div class="ship">RECEIVING → Polis · Habermas Machine · Chord</div></div>
+      </div>
+    </div>
+    <div class="closing"><h2>Which one will <span class="glow">you</span> build?</h2></div>
+  </section>
+
+  <section style="text-align:center">
+    <span class="ey">The broader push</span>
+    <h2 style="margin-top:8px">You won't be building alone</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. We connect the builders with the ideas, and the support to make them real.</p>
+    <div class="hbtns" style="justify-content:center;margin-top:24px"><a class="b1" href="#join">Just join the community</a></div>
+  </section>
+</div>
+
+<section class="call" id="join"><div class="inner">
+  <span class="ey">The call</span>
+  <h2 style="color:#fff;margin-top:8px">What will you build?</h2>
+  <p>The tools for a wiser civilisation won't build themselves. Tell us a little about who you are and why you're drawn to this. The door is open, and there's real work to do.</p>
+  <form class="cform" onsubmit="this.innerHTML='<p style=color:#cfeef0;text-align:center;font-family:var(--mono)>✓ SIGNAL RECEIVED. We read every application personally.</p>';return false">
+    <div class="l"><input placeholder="name" required><input placeholder="email" type="email" required></div>
+    <input placeholder="linkedin / site">
+    <select><option>i am a…</option><option>builder / founder</option><option>researcher</option><option>funder</option><option>just interested</option></select>
+    <textarea placeholder="why are you interested?"></textarea>
+    <button type="submit">Request to join</button>
+  </form>
+</div></section>
+<footer>WISER SOCIETIES · building the tools for a wiser civilisation · PROFERRA × FORETHOUGHT</footer>
+<script>var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.classList.toggle('solid',scrollY>40)},{passive:true});</script>
+</body>
+</html>

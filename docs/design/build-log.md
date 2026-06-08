@@ -264,3 +264,25 @@ looks), each distinct from the kept three and from each other:
    field map as an **exhibition of four framed works** with wall-label placards.
 10. **Almanac / field journal** (`10-almanac.html`) — Playfair + Lora, warm bound-book with
     running heads, drop caps, **marginalia** and numbered **Plates**.
+
+### Round-2 verdict (Alex)
+Liked: **Institutional (6)** and **Luminous (7)**. Also asked for genuinely novel directions
+*specific to this project* rather than reused web archetypes.
+
+## Exploration round 3 — concept-led directions (rooted in the subject)
+**Gallery:** `docs/design/concepts/index.html` · **Screenshots:** `build-screens/concept-11..15.png`
+
+Aesthetics derived from what the project *is* — epistemics & coordination — not from generic web
+genres:
+
+11. **Calibrated** (`11-calibrated.html`) — the forecaster's interface. Fan-chart projection,
+    sparkline small-multiples, **maturity gauges** per domain. Epistemics as honest data-elegance.
+12. **The Annotated Edition** (`12-annotated.html`) — *Community Notes as an aesthetic*: the
+    manifesto read "with receipts", live **margin annotations** (sources, status ✓, the funding
+    honesty note). Ties to collective epistemics / provenance.
+13. **Signal** (`13-signal.html`) — *clarity from noise*: a masked noise overlay, a waveform, a
+    luminous **lens**, signal-strength readouts per channel. Dark, dramatic.
+14. **Common Ground** (`14-common-ground.html`) — *coordination geometry*: four tiles that
+    **tessellate** into one whole around a central Schelling hub; a positive-sum **payoff matrix**.
+15. **Orrery** (`15-orrery.html`) — *celestial sense-making*: an **orrery** of orbiting bodies,
+    domains as glowing planet-roundels, night-navy + brass (no AI-purple).
