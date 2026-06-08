@@ -286,3 +286,23 @@ genres:
     **tessellate** into one whole around a central Schelling hub; a positive-sum **payoff matrix**.
 15. **Orrery** (`15-orrery.html`) — *celestial sense-making*: an **orrery** of orbiting bodies,
     domains as glowing planet-roundels, night-navy + brass (no AI-purple).
+
+### Round-3 verdict (Alex)
+Liked: **Common Ground (14)** and **Orrery (15)**. Asked for a wilder round — wacky / weird /
+maximally different — for full range.
+
+## Exploration round 4 — wild cards
+**Gallery:** `docs/design/concepts/index.html` · **Screenshots:** `build-screens/concept-16..20.png`
+
+Deliberately unconventional, far from everything prior:
+
+16. **Abundance** (`16-abundance.html`) — maximalist riso-collage: stickers, halftone, hard
+    drop-shadows, multicolour Syne type. Joyful overload.
+17. **Tomorrow-Land** (`17-tomorrowland.html`) — 1970s space-age retro-futurism: sunburst
+    backgrounds, arched portholes, mission cards, warm browns/mustard.
+18. **The Arcana** (`18-arcana.html`) — tarot/oracle: Cinzel gold on midnight, the four domains as
+    **major arcana** cards (The Guardian / Witness / Seer / Diplomat).
+19. **Mycelium** (`19-mycelium.html`) — a bioluminescent **living ecosystem**: organic node network,
+    glowing blob-cells, "tools to grow / taken root / which will you grow?".
+20. **Legal Tender** (`20-legal-tender.html`) — engraved **banknote** of a wiser state: guilloché
+    texture, wax seal, serial numbers, the field in four "denominations · redeemable for".

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wiser Societies — Concept 17 · Tomorrow-Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f4e8cf; --paper:#fbf2dd; --ink:#33200f; --dim:#7a5a3e; --line:#d8c19a;
+    --orange:#d2602a; --mustard:#e2a52f; --rust:#9d3a1a; --teal:#2f7d72; --brown:#7a4422; --olive:#86893f;
+    --display:"Rubik",system-ui,sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.01em;text-transform:uppercase}
+  .pill{display:inline-block;font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--rust);color:var(--cream);padding:6px 14px;border-radius:999px}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:3px solid var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .word{font-family:var(--display);font-weight:900;font-size:1.3rem;text-transform:uppercase;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .word .sun{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,var(--mustard) 38%,transparent 40%),conic-gradient(var(--orange) 0 12.5%,transparent 0 25%,var(--orange) 0 37.5%,transparent 0 50%,var(--orange) 0 62.5%,transparent 0 75%,var(--orange) 0 87.5%,transparent 0)}
+  .hnav{display:flex;gap:22px;align-items:center}
+  .hnav a{font-family:var(--display);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--brown);text-decoration:none}.hnav a:hover{color:var(--rust)}
+  .join{background:var(--orange);color:var(--cream)!important;padding:9px 18px;border-radius:999px}.join:hover{background:var(--rust)}
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);background:
+    radial-gradient(120% 90% at 78% -10%,rgba(226,165,47,.5),transparent 55%),
+    repeating-conic-gradient(from 0deg at 82% 0%,rgba(210,96,42,.16) 0 6deg,transparent 6deg 14deg),
+    var(--cream)}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 0}
+  .hero h1{font-weight:900;font-size:clamp(2.6rem,6vw,5rem);line-height:.92}
+  .hero h1 .o{color:var(--orange)}
+  .hero p{font-size:1.16rem;color:#4f3a26;max-width:42ch;margin-top:18px;text-transform:none}
+  .hbtns{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;align-items:center}
+  .b1{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--orange);color:var(--cream);text-decoration:none;padding:14px 26px;border-radius:999px;border:3px solid var(--ink)}.b1:hover{background:var(--rust)}
+  .b2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:.86rem;text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:3px}.b2:hover{color:var(--rust)}
+  .porthole{position:relative;background:var(--paper);border:4px solid var(--ink);border-radius:50% 50% 16px 16px;padding:16px;box-shadow:10px 10px 0 var(--brown)}
+  .porthole img{width:100%;display:block;border-radius:50% 50% 8px 8px}
+  .porthole .tagp{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:var(--cream);padding:6px 14px;border-radius:999px;white-space:nowrap}
+  /* mission stripe */
+  .stripe{background:var(--ink);color:var(--mustard);font-family:var(--display);font-weight:700;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;padding:11px 0;overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--ink)}
+  .stripe span{padding:0 18px}.stripe span::before{content:"◗ "}
+  /* sections */
+  section{padding:48px 0}
+  h2.big{font-weight:900;font-size:clamp(2rem,5vw,3.4rem);line-height:.96}
+  .lead{font-size:1.12rem;color:#4f3a26;max-width:62ch;margin-top:14px;text-transform:none}
+  /* pillars / modules */
+  .modules{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+  .mod{border:3px solid var(--ink);border-radius:18px;padding:20px;background:var(--paper);position:relative;overflow:hidden}
+  .mod::before{content:"";position:absolute;top:-30px;right:-30px;width:70px;height:70px;border-radius:50%;background:var(--c)}
+  .mod:nth-child(1){--c:var(--orange)}.mod:nth-child(2){--c:var(--teal)}.mod:nth-child(3){--c:var(--mustard)}.mod:nth-child(4){--c:var(--olive)}
+  .mod .n{font-family:var(--display);font-weight:900;font-size:1.5rem;position:relative}
+  .mod h3{font-size:1.06rem;text-transform:none;margin:8px 0 8px;line-height:1.1;font-weight:700}
+  .mod p{font-size:.9rem;color:var(--dim);text-transform:none}
+  /* field — programme cards */
+  .prog{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+  .pcard{border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--paper)}
+  .pcard .head{display:flex;gap:16px;align-items:center;padding:18px 22px;background:var(--hc);color:var(--cream)}
+  .pcard:nth-child(1){--hc:var(--orange)}.pcard:nth-child(2){--hc:var(--teal)}.pcard:nth-child(3){--hc:var(--brown)}.pcard:nth-child(4){--hc:var(--olive)}
+  .pcard .arch{flex:0 0 76px;width:76px;height:76px;border-radius:50% 50% 8px 8px;border:3px solid var(--cream);overflow:hidden;background:var(--paper)}
+  .pcard .arch img{width:100%;height:100%;object-fit:cover}
+  .pcard .head .mn{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.08em;opacity:.85}
+  .pcard .head h3{font-size:1.4rem;line-height:.98;text-transform:none;margin-top:2px}
+  .pcard .body{padding:18px 22px}
+  .pcard .dek{font-size:.96rem;color:#4f3a26}
+  .pcard .lbl{font-family:var(--display);font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags b{font-weight:600;font-size:.82rem;padding:6px 12px;border-radius:999px;border:2px solid var(--ink)}
+  .ship{font-size:.82rem;color:var(--dim);margin-top:10px}
+  .closing{text-align:center;padding:42px 0}.closing h2{font-weight:900;font-size:clamp(2.2rem,6vw,4rem)}.closing .u{color:var(--orange)}
+  /* call */
+  .call{background:var(--ink);color:var(--cream);border-radius:24px 24px 0 0;margin-top:20px;padding:54px 0;position:relative;overflow:hidden}
+  .call::before{content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:240px;height:240px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(226,165,47,.3) 0 8deg,transparent 8deg 16deg)}
+  .call .grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;position:relative}
+  .call h2{color:var(--mustard)}.call p{color:#e6d3b2;margin-top:12px;text-transform:none}
+  .cform{display:grid;gap:11px}
+  .cform .l{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .cform input,.cform select,.cform textarea{font-family:var(--body);background:var(--paper);border:2px solid var(--paper);color:var(--ink);padding:13px 15px;font-size:.95rem;width:100%;border-radius:10px}
+  .cform textarea{min-height:72px;resize:vertical}
+  .cform button{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--orange);color:var(--cream);border:none;padding:15px;border-radius:12px;cursor:pointer;font-size:1rem}.cform button:hover{background:var(--mustard);color:var(--ink)}
+  footer{padding:26px 0;font-family:var(--display);font-weight:600;font-size:.84rem;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{text-decoration:none}footer a:hover{color:var(--rust)}
+  @media(max-width:880px){.hero .grid,.modules,.prog,.call .grid{grid-template-columns:1fr}.modules{grid-template-columns:1fr 1fr}.hnav a:not(.join){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="word"><span class="sun"></span>Wiser Societies</div>
+  <nav class="hnav"><a href="#vision">Vision</a><a href="#field">The Field</a><a href="#read">Resources</a><a class="join" href="#join">Join</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap grid">
+  <div>
+    <span class="pill">◗ AI for epistemics &amp; coordination</span>
+    <h1 style="margin-top:14px">Build the tools for a <span class="o">wiser</span> civilisation</h1>
+    <p>The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate. The future is ours to build — starting now.</p>
+    <div class="hbtns"><a class="b1" href="#join">Join the community</a><a class="b2" href="#field">See what needs building ↓</a></div>
+  </div>
+  <div class="porthole"><img src="/web/public/sketches/hero/hero-light.png" alt=""><span class="tagp">The Future · est. now</span></div>
+</div></section>
+<div class="stripe"><span>Think clearly</span><span>Decide well</span><span>Coordinate</span><span>Flourish</span><span>Think clearly</span><span>Decide well</span><span>Coordinate</span><span>Flourish</span></div>
+
+<section id="vision"><div class="wrap">
+  <span class="pill">Why this, why now</span>
+  <h2 class="big" style="margin-top:14px">Far more than productivity</h2>
+  <p class="lead">Near-term AI is mostly used to speed up emails and code. The same technology could help us forecast better, reason clearer, and coordinate across divides we've never crossed. Four programmes for a wiser age:</p>
+  <div class="modules">
+    <div class="mod"><div class="n">01</div><h3>Cognitive sovereignty</h3><p>Think for yourself, not be thought for.</p></div>
+    <div class="mod"><div class="n">02</div><h3>A shared reality we can trust</h3><p>Truth out-travels falsehood.</p></div>
+    <div class="mod"><div class="n">03</div><h3>Clear sight</h3><p>Foresight on tap, not luck.</p></div>
+    <div class="mod"><div class="n">04</div><h3>Coordination once impossible</h3><p>Agreements that hold.</p></div>
+  </div>
+</div></section>
+
+<section id="field"><div class="wrap">
+  <span class="pill">The field · mission programme</span>
+  <h2 class="big" style="margin-top:14px">A whole field waiting to be built</h2>
+  <div class="prog">
+    <div class="pcard"><div class="head"><div class="arch"><img src="/web/public/sketches/domains/cognitive-sovereignty.png" alt=""></div><div><div class="mn">Mission 01 · Angels on the shoulder</div><h3>Cognitive sovereignty</h3></div></div>
+      <div class="body"><p class="dek">AI that works for you, not on you: learn, decide, and act on your own considered values.</p>
+        <div class="lbl">Tools to build</div><div class="tags"><b>Guardian Angels</b><b>Deep Briefing</b><b>Reflection Scaffolding</b><b>Aligned Recommenders</b></div>
+        <p class="ship">Shipping → wide open. building here? get in touch.</p></div></div>
+    <div class="pcard"><div class="head"><div class="arch"><img src="/web/public/sketches/domains/shared-reality.png" alt=""></div><div><div class="mn">Mission 02 · Collective epistemics</div><h3>A shared reality we can trust</h3></div></div>
+      <div class="body"><p class="dek">Repairing the information commons so honesty out-competes noise and manipulation.</p>
+        <div class="lbl">Tools to build</div><div class="tags"><b>Community Notes for Everything</b><b>Reliability Tracking</b><b>Provenance Tracing</b><b>Epistemic Virtue Evals</b></div>
+        <p class="ship">Shipping → X Community Notes · roastmypost</p></div></div>
+    <div class="pcard"><div class="head"><div class="arch"><img src="/web/public/sketches/domains/clear-sight.png" alt=""></div><div><div class="mn">Mission 03 · Strategic awareness</div><h3>Clear sight</h3></div></div>
+      <div class="body"><p class="dek">Cheap, widely shared foresight, so we meet what's coming with eyes open.</p>
+        <div class="lbl">Tools to build</div><div class="tags"><b>Ambient Superforecasting</b><b>Scenario Planning on Tap</b><b>Automated OSINT</b></div>
+        <p class="ship">Shipping → Metaculus · Manifold</p></div></div>
+    <div class="pcard"><div class="head"><div class="arch"><img src="/web/public/sketches/domains/coordination.png" alt=""></div><div><div class="mn">Mission 04 · Defence-favoured coordination</div><h3>Coordination once impossible</h3></div></div>
+      <div class="body"><p class="dek">Tools that help groups make and keep agreements, favouring cooperation over coercion.</p>
+        <div class="lbl">Tools to build</div><div class="tags"><b>Automated Negotiation</b><b>Arbitrarily Easy Arbitration</b><b>Fast Facilitation</b><b>AI Delegates</b></div>
+        <p class="ship">Shipping → Polis · Habermas Machine · Chord</p></div></div>
+  </div>
+  <div class="closing"><h2>Which one will <span class="u">you</span> build?</h2></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="pill">You won't be alone</span>
+  <h2 class="big" style="margin-top:14px">You won't be building alone</h2>
+  <p class="lead">Funders are very interested in backing people who work here. Researchers are mapping the open problems. We connect builders with the ideas and support to make them real.</p>
+  <div class="hbtns" style="margin-top:20px"><a class="b1" href="#join">Just join the community</a></div>
+</div></section>
+
+<section class="call" id="join"><div class="wrap grid">
+  <div><span class="pill" style="background:var(--mustard);color:var(--ink)">The call</span><h2 class="big" style="margin-top:12px">What will you build?</h2>
+    <p>The tools for a wiser civilisation won't build themselves. Tell us who you are and why you're drawn to this. The door is open.</p></div>
+  <form class="cform" onsubmit="this.innerHTML='<p style=color:var(--mustard);font-family:var(--display);font-weight:700;text-transform:uppercase>◗ Cleared for launch. We read every application personally.</p>';return false">
+    <div class="l"><input placeholder="Name" required><input placeholder="Email" type="email" required></div>
+    <input placeholder="LinkedIn or site">
+    <select><option>I am a…</option><option>Builder / Founder</option><option>Researcher</option><option>Funder</option><option>Just interested</option></select>
+    <textarea placeholder="Why are you interested?"></textarea>
+    <button type="submit">Request to join</button>
+  </form>
+</div></section>
+<div class="wrap"><footer>
+  <span>Wiser Societies · the future, est. now</span>
+  <span><a href="#">Contact</a> · <a href="#">Funding</a> · <a href="#">Careers</a> · <a href="#read">Writing</a></span>
+  <span>Proferra × Forethought</span>
+</footer></div>
+</body>
+</html>
