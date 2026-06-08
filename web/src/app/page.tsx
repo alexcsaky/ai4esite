@@ -12,7 +12,7 @@ export default function Home() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader overlayDark />
       <main id="main">
         <Hero />
         <WhyNow />

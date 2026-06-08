@@ -3,10 +3,10 @@ import { hero } from "@/content/site";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero">
+    <section id="top" className="hero hero-dark">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow anim d1">
+          <p className="eyebrow light anim d1">
             <span className="eyebrow-rule" />
             {hero.eyebrow}
           </p>
@@ -23,8 +23,8 @@ export default function Hero() {
         </div>
         <div className="hero-art anim d5">
           <Image
-            src="/sketches/hero/hero-light.png"
-            alt="An architect's sketch of an abundant future civilisation being built"
+            src="/sketches/hero/hero-dark.png"
+            alt="An architect's sketch of an abundant future civilisation rising under a dramatic sky"
             width={1024}
             height={1536}
             priority

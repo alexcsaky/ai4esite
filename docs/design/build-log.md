@@ -116,3 +116,26 @@ mockup at desktop width.
 - **Micro-interactions:** domain sketches lift gently on hover; "Go deeper" arrows nudge on hover.
 
 **Verified:** `npm run lint` clean · `npm run build` clean.
+
+## Checkpoint 5 — Dark cinematic hero (ALTERNATIVE direction — compare with CP4)
+**Screenshot:** `build-screens/cp5-hero-dark.png`
+
+This is a **direction choice for you to compare**, not a strict improvement:
+
+- Swaps the hero to the dark immersive treatment (the `hero-dark` sketch, night background, warm
+  radial glow, white headline) — the runner-up "Drafting Table" feel. The page atmosphere becomes
+  **dark bookends** (dark hero at top + dark closing call at bottom, light body between) instead of
+  CP4's light-with-one-dark-anchor.
+- Header adapts via a new `overlayDark` prop: light nav text + light "Join the community" pill over
+  the dark hero, reverting to the paper bar once scrolled. Only the home page passes `overlayDark`;
+  `/funding` stays light.
+
+**To keep the LIGHT hero instead:** revert this commit (`git revert <hash>` or reset to CP4). CP4 is
+the light-hero version; CP5 is the dark-hero version. Everything else is identical.
+
+**Verified:** `npm run lint` clean · `npm run build` clean.
+
+> Heads-up on the screenshots: full-page captures can look blank in the middle because the CSS
+> scroll-reveal keeps below-fold sections at `opacity: 0` until they scroll into view. Real
+> scrolling reveals them normally (content verified intact). Section-level screenshots are captured
+> after scrolling, so they show correctly.
