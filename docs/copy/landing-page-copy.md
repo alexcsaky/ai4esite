@@ -21,7 +21,11 @@ society toward a more sensible, abundant future.
 
 ---
 
-## Top bar  `TODO`
+## Top bar  `DRAFT`
+
+- **Wordmark:** Wiser Societies _(placeholder name — may change)_
+- **Nav:** Vision · The Field · Resources
+- **Button:** Join the community _(opens join-form modal)_
 
 ## Section 2 — Why this, why now  `LOCKED`
 
@@ -89,8 +93,41 @@ Tools that help groups make and keep agreements, designed to favour cooperation 
 - **Go deeper:** Forethought, "Defence-favoured coordination tech" · Forethought, "Moral public
   goods are a big deal"
 
-## Section 4 — Funders & the broader push  `TODO`
+## Section 4 — Funders & the broader push  `DRAFT`
 
-## Section 5 — The call + form  `TODO`
+**Heading:** You won't be building alone
 
-## Footer  `TODO`
+**Body:** This is a field with real momentum behind it. Funders across philanthropy and venture are
+genuinely interested in backing people who work here. Researchers are mapping the open problems. A
+community is forming around the people who build.
+
+We exist to connect them: the builders with the ideas, and the support to make them real. If you're
+building something in this space, we want to help you find your collaborators, your first users, and
+your funding.
+
+**Two sub-paths (side by side):**
+- _Builders & researchers_ → Join the community
+- _Funders_ → Register your interest _(quiet EOI link)_
+
+> Accuracy guardrail (spec §8): we say funders are "interested", never that money is committed; no
+> funders named publicly until confirmed.
+
+## Section 5 — The call + inline form  `DRAFT`
+
+**Heading:** Which one will you build?
+
+**Body:** The tools for a wiser civilisation won't build themselves. If you want to help, this is
+your invitation. Tell us a little about who you are and why you're drawn to this. The door is open,
+and there's real work to do.
+
+**Inline form fields:** Name · Email · LinkedIn (or site) · I am a… (Builder / Founder · Researcher ·
+Funder · Just interested) · Why are you interested?
+**Button:** Request to join
+**Confirmation message:** _[TODO: thank-you / what-happens-next copy]_
+
+## Footer  `DRAFT`
+
+- **Tagline:** Building the tools for a wiser civilisation.
+- **Links:** Contact · Funding · Careers · Writing library
+- **Small print:** A field-building project, in collaboration with Forethought _(confirm wording
+  with Max)_
