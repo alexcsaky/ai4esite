@@ -31,7 +31,7 @@
   .subscribe{font-family:var(--display);font-weight:600;font-size:.85rem;border:1.5px solid var(--ink);padding:8px 16px;text-decoration:none;border-radius:2px}
   .subscribe:hover{background:var(--ink);color:var(--paper)}
   /* hero / lede story */
-  .lead{display:grid;grid-template-columns:1.3fr 1fr;gap:42px;padding:40px 0 14px;align-items:center}
+  .lead{display:grid;grid-template-columns:1.3fr 1fr;gap:42px;padding:14px 0 10px;align-items:center}
   h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:1.0;letter-spacing:-.02em}
   .standfirst{font-size:1.4rem;line-height:1.45;margin-top:22px;color:#2c271f;max-width:30ch}
   .byline{margin-top:20px;font-size:.95rem;color:var(--dim);font-style:italic}
@@ -43,17 +43,17 @@
   .read:hover{background:var(--red)}
   .read.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.read.ghost:hover{background:var(--ink);color:var(--paper)}
   /* feature article */
-  .feature{padding:34px 0}
+  .feature{padding:22px 0}
   .feature h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.05;max-width:18ch;margin-bottom:20px}
   .cols{columns:2;column-gap:40px;font-size:1.06rem;line-height:1.62}
   .cols p{margin-bottom:14px}
   .cols p:first-child::first-letter{font-family:var(--display);font-weight:600;float:left;font-size:3.6rem;line-height:.8;padding:6px 10px 0 0;color:var(--red)}
   .pullquote{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.25;color:var(--ink);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:22px 0;margin:30px 0;text-align:center;max-width:24ch;margin-left:auto;margin-right:auto}
   /* contents index (field map) */
-  .contents{padding:20px 0 40px}
+  .contents{padding:10px 0 24px}
   .contents .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:6px}
   .contents .head h2{font-family:var(--display);font-weight:600;font-size:2rem}
-  .entry{display:grid;grid-template-columns:54px 84px 1fr;gap:22px;align-items:start;padding:22px 0;border-bottom:1px solid var(--rule)}
+  .entry{display:grid;grid-template-columns:54px 84px 1fr;gap:22px;align-items:start;padding:16px 0;border-bottom:1px solid var(--rule)}
   .entry .no{font-family:var(--display);font-weight:600;font-size:2rem;color:var(--red);line-height:1}
   .entry .ph{width:84px;height:84px;overflow:hidden;border:1px solid var(--rule);background:var(--cream)}
   .entry .ph img{width:100%;height:100%;object-fit:cover}
@@ -63,10 +63,10 @@
   .entry .meta b{color:var(--ink);font-variant:small-caps;letter-spacing:.04em;font-weight:600}
   .entry .build{color:var(--ink)}
   /* funders + call */
-  .twoup{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:36px 0;align-items:center}
+  .twoup{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:22px 0;align-items:center}
   .twoup h2{font-family:var(--display);font-weight:600;font-size:2rem;margin-bottom:14px}
   .twoup p{margin-bottom:12px;color:#2c271f}
-  .call{background:var(--ink);color:var(--paper);padding:48px 0;margin-top:20px}
+  .call{background:var(--ink);color:var(--paper);padding:38px 0;margin-top:12px}
   .call .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
   .call h2{font-family:var(--display);font-weight:600;font-size:clamp(2.2rem,4vw,3.2rem);color:#fff}
   .call p{color:#d8cdba;margin-top:14px}
@@ -84,9 +84,8 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="mast-top"><span>AI for epistemics &amp; coordination</span><span>Issue Nº 01 · The Architects</span></div>
     <div class="mast">
-      <div class="word">Wiser Societies<span class="sub">A field-building dispatch</span></div>
+      <div class="word">Wiser Societies</div>
       <nav class="mnav"><a href="#vision">Vision</a><a href="#field">The Field</a><a href="#read">Resources</a></nav>
       <a class="subscribe" href="#join">Join the community</a>
     </div>
@@ -96,7 +95,6 @@
 <div class="wrap">
   <section class="lead">
     <div>
-      <p class="kicker">The manifesto</p>
       <h1>Build the tools for a wiser civilisation</h1>
       <p class="standfirst">The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate.</p>
       <p class="byline">A summons to founders, researchers and builders — to pull society toward a more sensible, abundant future.</p>
@@ -175,7 +173,7 @@
       <h2>You won't be building alone</h2>
       <p>This is a field with real momentum behind it. Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems.</p>
       <p>We exist to connect them: the builders with the ideas, and the support to make them real.</p>
-      <a class="read" href="#join" style="margin-top:8px;display:inline-block">Just join the community</a>
+      <a class="read" href="#join" style="margin-top:8px;display:inline-block">Join the community</a>
     </div>
     <figure style="margin:0"><img src="/sketches/spot/building-together.png" style="width:100%;display:block" alt=""><figcaption class="cap">Builders, researchers and funders, convening.</figcaption></figure>
   </section>
