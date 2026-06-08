@@ -1,0 +1,29 @@
+Message from me to collaborators:
+
+TLDR: Will work on setting up website and Slack Workspace in the coming days. Plan below - please let me know if any feedback, people I may want to talk to, objections to plans etc.
+
+Hey all, quick proposal for the AI for epistemics "field-building" push that Max and I sketched at EAG. Been busy with an incubator this week but pushing this forward is now a priority and I'm very excited to help get it moving! Rough plan and what I was hoping to do below. Please let me know if there's anything you disagree with/want to flag.
+
+Goal: More high quality people entering the field, funding flowing to them, field established as a legible place. Ultimately I'd like to have Forethought's design sketches built, deployed, tested and finding utility in the real world. Ideally I would focus on identifying and accelerating people who will build tools that get widespread, real world buy in. This may also mean more support for getting real world feedback on these ideas.
+
+2 things to build:
+
+Slack Workspace
+Curated, general membership meant to cover most of the relevant people, builders, founders, researchers and funders, with light-touch entry (Short form, LinkedIn plus "why are you interested")
+More exclusive sub-channels/curated events for highest-signal people
+
+Website
+Main CTA to apply to join the community
+Short pitch on the "vision" of this space
+Light-touch gatekeeping form to enter the slack that I'm happy to review
+A field-map of existing orgs/companies, funders and resources in this space
+Also a place where we can publicly show the tools that are shipping and useful
+
+Ideally start showing endorsements from prominent figures (e.g. Vitalik, Matt Clifford, Anders Sandberg etc. - would be good to brainstorm these!)
+Potentially also EOI for funding, also happy to review/do initial screening reviews of these
+
+
+
+Scope as the full "more sensible world" umbrella: collective epistemics, angels-on-the-shoulder, strategic awareness, and coordination tech. "AI for Epistemics" as the handle? Seems catchiest and already the shorthand people use but happy fore pushback, with "building a more sensible world" as the framing.
+
+I'm happy to take responsibility for the "admin" work involved here as I imagine most of you don't have the bandwidth for reviewing proposals/managing a slack group/website.
