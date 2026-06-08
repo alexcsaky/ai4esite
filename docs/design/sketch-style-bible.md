@@ -110,17 +110,20 @@ subject clause** (append after the §3 preamble) · **size**.
 ### TIER 1 — showpieces (generate first; anchor = Cognitive sovereignty)
 
 **A. Hero scene** — `1536×1024`
-*Where:* hero, behind/around the headline.
-*Human brief:* a wide, airy panorama of a hopeful human-scale future — small groups of diverse
-people thinking, talking and building together among gardens, trees and simple workshop tools, a warm
-low sun, a few drifting insight-sparks. The left third is loose uncoloured ink that fills into colour
-toward the right, as if being drawn into being. Keep the upper area open for headline text.
-*gpt-image-2 subject clause:* "a wide panorama of a hopeful, human-scale future: small groups of
-diverse people thinking, talking and building together among gardens, young trees and simple workshop
-tools, a warm low sun low on the horizon, a foreground sprout, and a few drifting insight-spark
-stars. The left third is loose UNCOLOURED ink linework that gradually fills in with selective
-terracotta, honey and sage washes toward the right, as if the scene is being sketched into being.
-Keep the upper third open and uncluttered for headline text. Wide horizontal composition."
+*Where:* hero, behind/around the headline. *Concept:* an abundant **city/civilisation rising**, not
+a garden (the garden version read as solarpunk/hippie). Grand, optimistic, builder-y.
+*Human brief:* a wide visionary architect's drawing of an abundant future city being built: graceful
+towers, bridges, domes and infrastructure under construction, cranes and scaffolding, adults and
+refined robots raising it together, a warm new-dawn sun behind the skyline. Warm terracotta/honey,
+teal accents, minimal greenery. Upper third kept open for headline.
+*gpt-image-2 subject clause:* "a wide, visionary architect's drawing of an abundant future
+civilisation being built: an elegant, optimistic city rising, with graceful towers, bridges, domes
+and public infrastructure under construction, cranes and light scaffolding, diverse adults and small
+refined mechanical robots working together to raise it; a sense of grand ambition, progress and an
+abundant, sensible civilisation taking shape; a warm low sun like a new dawn behind the skyline.
+Mostly warm terracotta and honey washes with dusty-teal accents and only minimal greenery. Keep the
+upper third open and uncluttered for headline text. Wide horizontal composition with generous clean
+space."
 
 **B. Cognitive sovereignty** *(ANCHOR — make this one first)* — `1024×1024`
 *Where:* field-map card 1 / pillar 1. *Concept:* **deflecting manipulation**.
