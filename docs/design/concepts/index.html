@@ -8,77 +8,88 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
 <style>
-  :root{--bg:#0f1115;--card:#171a21;--line:#272b34;--text:#e7e9ee;--dim:#9aa1ad;--acc:#e0a35a}
+  :root{--bg:#0f1115;--card:#171a21;--line:#272b34;--text:#e7e9ee;--dim:#9aa1ad;--acc:#e0a35a;--good:#79e3a6;--no:#e07a6a;--maybe:#e0c45a}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1100px;margin:0 auto;padding:56px 28px 80px}
+  .wrap{max-width:1100px;margin:0 auto;padding:54px 28px 80px}
   .mono{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
   h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-.02em;margin:12px 0 10px}
-  .lede{color:var(--dim);max-width:64ch;margin-bottom:10px}
-  .note{color:var(--dim);font-size:.9rem;max-width:64ch}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
-  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;color:inherit;transition:.18s}
+  .lede{color:var(--dim);max-width:66ch}
+  h2.sec{font-size:1.1rem;font-weight:700;margin:46px 0 6px;letter-spacing:-.01em}
+  .subnote{color:var(--dim);font-size:.92rem;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit;transition:.18s;position:relative}
   a.card:hover{border-color:var(--acc);transform:translateY(-3px)}
-  .card .n{font-family:"Space Mono",monospace;color:var(--acc);font-size:.85rem}
-  .card h2{font-size:1.4rem;font-weight:700;margin:6px 0 8px;letter-spacing:-.01em}
-  .card p{color:var(--dim);font-size:.96rem}
-  .card .feat{margin-top:12px;font-size:.82rem;color:var(--text);opacity:.8}
-  .card .feat b{color:var(--acc);font-weight:600}
-  .baseline{grid-column:1/-1;background:linear-gradient(120deg,#1c1a16,#171a21);border-style:dashed}
-  .swatch{display:flex;gap:6px;margin-top:14px}
-  .swatch i{width:22px;height:22px;border-radius:5px;display:block;border:1px solid rgba(255,255,255,.08)}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card .n{font-family:"Space Mono",monospace;color:var(--acc);font-size:.8rem}
+  .card h3{font-size:1.3rem;font-weight:700;margin:5px 0 7px;letter-spacing:-.01em}
+  .card p{color:var(--dim);font-size:.93rem}
+  .card .feat{margin-top:10px;font-size:.8rem;opacity:.8}.card .feat b{color:var(--acc)}
+  .swatch{display:flex;gap:6px;margin-top:13px}.swatch i{width:20px;height:20px;border-radius:5px;display:block;border:1px solid rgba(255,255,255,.08)}
+  .tag{position:absolute;top:16px;right:16px;font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid currentColor}
+  .tag.good{color:var(--good)}.tag.no{color:var(--no)}.tag.maybe{color:var(--maybe)}
+  .r1 a.card{opacity:.84}.r1 a.card:hover{opacity:1}
+  .r1 .grid{grid-template-columns:1fr 1fr 1fr}
+  .r1 h3{font-size:1.05rem}.r1 .card p{font-size:.85rem}
+  .baseline{background:linear-gradient(120deg,#1c1a16,#171a21);border-style:dashed}
+  @media(max-width:760px){.grid,.r1 .grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <span class="mono">Wiser Societies · exploration</span>
-  <h1>Five directions for the same site</h1>
-  <p class="lede">Same content and artwork as the current site, five very different aesthetics, layouts and features — to see whether another avenue is worth taking. Open each in a new tab and compare.</p>
-  <p class="note">The current build (warm "Atelier" sketch direction, with light/dark mode) runs separately at <b style="color:var(--text)">localhost:3000</b>.</p>
+  <h1>Design directions</h1>
+  <p class="lede">Same content and artwork as the current site, explored across very different aesthetics, layouts and features. Open each in a new tab and compare. The current build (warm "Atelier" sketch direction, with light/dark mode) runs separately at <b style="color:var(--text)">localhost:3000</b>.</p>
 
+  <h2 class="sec">Round 2 — new directions</h2>
+  <p class="subnote">Five fresh, sophisticated directions, after round-1 feedback (more credible, less stark / techy / product-y).</p>
   <div class="grid">
-    <a class="card" href="1-terminal.html" target="_blank">
-      <div class="n">01 · concept</div>
-      <h2>Terminal / engineer</h2>
-      <p>Dark IDE aesthetic, monospace, scan-lines. Speaks directly to a builder audience.</p>
-      <div class="feat"><b>Feature:</b> field map as an expandable <code>field/</code> directory tree; CLI-style join.</div>
-      <div class="swatch"><i style="background:#0b0e15"></i><i style="background:#79e3a6"></i><i style="background:#f0c560"></i><i style="background:#74a8ff"></i></div>
+    <a class="card" href="6-institutional.html" target="_blank">
+      <div class="n">06 · concept</div><h3>Institutional / observatory</h3>
+      <p>An authoritative research body. Muted bone, oxblood, Spectral serif. Quiet and credible.</p>
+      <div class="feat"><b>Feature:</b> field map as a catalogued "register" of open work.</div>
+      <div class="swatch"><i style="background:#f3efe5"></i><i style="background:#211d17"></i><i style="background:#73302a"></i></div>
     </a>
-    <a class="card" href="2-editorial.html" target="_blank">
-      <div class="n">02 · concept</div>
-      <h2>Editorial / magazine</h2>
-      <p>High-contrast serif, broadsheet columns, drop cap, pull quotes. Intellectual, considered.</p>
-      <div class="feat"><b>Feature:</b> the field as a numbered "Contents" index; masthead + colophon.</div>
-      <div class="swatch"><i style="background:#f6f1e7"></i><i style="background:#1b1813"></i><i style="background:#9c2b22"></i></div>
+    <a class="card" href="7-luminous.html" target="_blank">
+      <div class="n">07 · concept</div><h3>Luminous / dawn</h3>
+      <p>Light, hopeful, abundance-forward. Soft warm gradients, Instrument Serif, airy.</p>
+      <div class="feat"><b>Feature:</b> atmospheric dawn blooms; sketches float on soft halos.</div>
+      <div class="swatch"><i style="background:#fff9f2"></i><i style="background:#dd6f43"></i><i style="background:#f1c277"></i><i style="background:#8fc9c2"></i></div>
     </a>
-    <a class="card" href="3-brutalist.html" target="_blank">
-      <div class="n">03 · concept</div>
-      <h2>Brutalist / Swiss poster</h2>
-      <p>Oversized type, hard 3px grid, one electric accent, hover-invert. Bold and unmistakable.</p>
-      <div class="feat"><b>Feature:</b> 2×2 field grid with hover-invert; marquee strip.</div>
-      <div class="swatch"><i style="background:#ecebe3"></i><i style="background:#0a0a0a"></i><i style="background:#1f2bff"></i></div>
+    <a class="card" href="8-cartographic.html" target="_blank">
+      <div class="n">08 · concept</div><h3>Cartographic / atlas</h3>
+      <p>The field, literally mapped. Graph paper, compass, coordinates, plotted territories.</p>
+      <div class="feat"><b>Feature:</b> field map as a surveyed chart of four sectors.</div>
+      <div class="swatch"><i style="background:#edefe8"></i><i style="background:#1f292c"></i><i style="background:#b1583c"></i><i style="background:#5f8a93"></i></div>
     </a>
-    <a class="card" href="4-dashboard.html" target="_blank">
-      <div class="n">04 · concept</div>
-      <h2>Product / dashboard</h2>
-      <p>App-like, clean cards, teal accent. Frames the project as a platform you join.</p>
-      <div class="feat"><b>Feature:</b> sticky scroll-spy sidebar + tabbed field-map explorer + stat row.</div>
-      <div class="swatch"><i style="background:#f5f7f7"></i><i style="background:#0f766e"></i><i style="background:#13211f"></i></div>
+    <a class="card" href="9-gallery.html" target="_blank">
+      <div class="n">09 · concept</div><h3>Gallery / exhibition</h3>
+      <p>White-cube and curatorial. Cormorant, generous space — the sketches as exhibited art.</p>
+      <div class="feat"><b>Feature:</b> field map as an exhibition of four framed works with wall labels.</div>
+      <div class="swatch"><i style="background:#f4f3ee"></i><i style="background:#1b1a16"></i><i style="background:#9c7b3d"></i></div>
     </a>
-    <a class="card" href="5-cinematic.html" target="_blank">
-      <div class="n">05 · concept</div>
-      <h2>Cinematic / immersive</h2>
-      <p>Full-bleed dark, scroll-driven scenes, glowing artwork plates. Dramatic and emotive.</p>
-      <div class="feat"><b>Feature:</b> full-height domain scenes, scroll reveals, side progress rail.</div>
-      <div class="swatch"><i style="background:#0c0a08"></i><i style="background:#e08a52"></i><i style="background:#ecb454"></i><i style="background:#5fb6bd"></i></div>
+    <a class="card" href="10-almanac.html" target="_blank">
+      <div class="n">10 · concept</div><h3>Almanac / field journal</h3>
+      <p>A warm bound field-book. Playfair + Lora, marginalia, drop caps, numbered plates.</p>
+      <div class="feat"><b>Feature:</b> field map as illustrated Plates II–V with annotations.</div>
+      <div class="swatch"><i style="background:#f3ead4"></i><i style="background:#2b2316"></i><i style="background:#3c5a40"></i><i style="background:#a85a36"></i></div>
     </a>
     <a class="card baseline" href="http://localhost:3000" target="_blank">
-      <div class="n">00 · current build</div>
-      <h2>Atelier (baseline) ↗</h2>
-      <p>The current Next.js site — warm paper, hand-drawn sketches, light/dark toggle. Runs at localhost:3000.</p>
+      <div class="n">00 · current build</div><h3>Atelier (baseline) ↗</h3>
+      <p>The current Next.js site — warm paper, hand-drawn sketches, light/dark toggle. localhost:3000.</p>
       <div class="swatch"><i style="background:#faf6ef"></i><i style="background:#bd6a3a"></i><i style="background:#d9a441"></i><i style="background:#3e7c84"></i><i style="background:#1c1610"></i></div>
     </a>
+  </div>
+
+  <div class="r1">
+    <h2 class="sec">Round 1 — earlier directions</h2>
+    <p class="subnote">Kept for reference, with your verdicts.</p>
+    <div class="grid">
+      <a class="card" href="2-editorial.html" target="_blank"><span class="tag good">Liked</span><div class="n">02</div><h3>Editorial / magazine</h3><p>Serif broadsheet, drop cap, numbered contents index.</p></a>
+      <a class="card" href="5-cinematic.html" target="_blank"><span class="tag good">Liked</span><div class="n">05</div><h3>Cinematic / immersive</h3><p>Full-bleed dark, scroll scenes, glowing plates.</p></a>
+      <a class="card" href="1-terminal.html" target="_blank"><span class="tag maybe">Maybe</span><div class="n">01</div><h3>Terminal / engineer</h3><p>Dark IDE, directory tree. Possibly too engineering.</p></a>
+      <a class="card" href="3-brutalist.html" target="_blank"><span class="tag no">Not it</span><div class="n">03</div><h3>Brutalist / Swiss</h3><p>Oversized type, electric blue, hard grid.</p></a>
+      <a class="card" href="4-dashboard.html" target="_blank"><span class="tag no">Not it</span><div class="n">04</div><h3>Product / dashboard</h3><p>Sidebar scroll-spy, tabbed explorer.</p></a>
+    </div>
   </div>
 </div>
 </body>

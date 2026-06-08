@@ -243,3 +243,24 @@ way to push five distinct looks; not wired into the Next build). Serve the repo 
    scroll-driven full-height domain scenes with glowing artwork plates, side progress rail.
 
 The current "Atelier" build remains the baseline (CP7) at `localhost:3000`.
+
+### Round-1 verdict (Alex)
+Liked: **Editorial (2)**, **Cinematic (5)**, and Atelier baseline. Maybe/too engineering: Terminal
+(1). Not a fit: Brutalist (3), Dashboard (4).
+
+## Exploration round 2 — five new sophisticated directions
+**Gallery:** `docs/design/concepts/index.html` · **Screenshots:** `build-screens/concept-6..10.png`
+
+Five fresh directions staying firmly in the mature / credible lane (no stark, product-y or "techy"
+looks), each distinct from the kept three and from each other:
+
+6. **Institutional / observatory** (`6-institutional.html`) — Spectral + Libre Franklin, muted bone
+   / oxblood, utility bar, Fig. captions; field map as a catalogued **register** of open work.
+7. **Luminous / dawn** (`7-luminous.html`) — Instrument Serif + Hanken, soft warm **gradient
+   atmosphere**, airy, abundance-forward; sketches float on halos.
+8. **Cartographic / atlas** (`8-cartographic.html`) — graph-paper grid, compass, coordinate ticks;
+   field map as a **surveyed chart** of four sectors (mono used only for coordinates).
+9. **Gallery / exhibition** (`9-gallery.html`) — Cormorant Garamond, white-cube, generous space;
+   field map as an **exhibition of four framed works** with wall-label placards.
+10. **Almanac / field journal** (`10-almanac.html`) — Playfair + Lora, warm bound-book with
+    running heads, drop caps, **marginalia** and numbered **Plates**.
