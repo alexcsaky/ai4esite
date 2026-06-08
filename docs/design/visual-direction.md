@@ -63,3 +63,21 @@ per-sketch prompts in [`sketch-style-bible.md`](./sketch-style-bible.md); bake-o
 - `assets/sketches/` folder structure + README (naming, export formats).
 - `docs/design/sketch-sandbox.html` — blend/masking sandbox.
 - Local preview: `python -m http.server` from repo root, then open the file over `http://localhost`.
+
+## ⏸ Status & next step (paused to define direction)
+**All 9 sketches generated** and filed in `assets/sketches/` (+ mirrored to `web/public/sketches/`).
+Hero exists in two variants: `hero-dark.png` (dramatic dark sky) and `hero-light.png` (transparent
+city). Note: hero images are `1024×1536` portrait — too low-res for a full-bleed banner, so a
+**contained** hero (text + crisp illustration on warm paper) is the chosen treatment; Alex liked the
+soft edges blending into the page.
+
+**Build foundation exists** in `web/` (Next.js 16 App Router + TS + Tailwind v4 + motion). Tokens =
+the palette above; provisional fonts Bricolage Grotesque (display) + Hanken Grotesk (body). Only the
+header + contained light hero are built so far.
+
+**Decision (Alex):** we jumped into coding too early. **Pause building.** Next session = a proper
+**visual design direction** exploration for the WHOLE page before adding more components: mood/
+references, layout system & grid, type system (fonts still open), colour usage per section, motion
+language, and the section-by-section visual treatment (how sketches integrate, soft-edge blending,
+backgrounds/atmosphere). Produce a written direction (and ideally 1-2 full-page mockups) → then build
+from it. See memory [[ai4e-design-before-build]]. Uses the `frontend-design` skill.
