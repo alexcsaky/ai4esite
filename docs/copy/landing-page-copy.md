@@ -21,7 +21,7 @@ society toward a more sensible, abundant future.
 
 ---
 
-## Top bar  `DRAFT`
+## Top bar  `LOCKED`
 
 - **Wordmark:** Wiser Societies _(placeholder name — may change)_
 - **Nav:** Vision · The Field · Resources
@@ -51,7 +51,7 @@ superintelligence. It's possible now. We just need the builders to make it real.
 
 **Closing line:** Get these right and they compound into a more sensible world, and a new age of abundance.
 
-## Section 3 — The field map  `DRAFT` (live-example links need owner confirmation)
+## Section 3 — The field map  `LOCKED`
 
 **Intro:** A whole field is waiting to be built. Here are four domains, the kinds of tools each one
 needs, and some of the people starting to build them.
@@ -66,7 +66,8 @@ needs, and some of the people starting to build them.
 AI that works for you, not on you: helping you learn, decide, and act on your own considered values.
 - **Tools to build:** Guardian Angels · Deep Briefing (an AI chief of staff) · Reflection
   Scaffolding · Aligned Recommenders
-- **Shipping now:** _[needs owner confirmation — candidate: Elicit? a personalised-tutoring tool?]_
+- **Shipping now:** _Wide open. Building here? Get in touch →_  (empty-as-invitation; reuse this
+  nudge for any sparse "Shipping now" slot)
 - **Go deeper:** Forethought, "Angels on the shoulder" · Forethought, "AI for decision advice" ·
   Gwern, "Guardian Angels"
 
@@ -92,7 +93,7 @@ Tools that help groups make and keep agreements, designed to favour cooperation 
 - **Go deeper:** Forethought, "Defence-favoured coordination tech" · Forethought, "Moral public
   goods are a big deal"
 
-## Section 4 — Funders & the broader push  `DRAFT`
+## Section 4 — Funders & the broader push  `LOCKED`
 
 **Heading:** You won't be building alone
 
@@ -111,7 +112,7 @@ your funding.
 > Accuracy guardrail (spec §8): we say funders are "interested", never that money is committed; no
 > funders named publicly until confirmed.
 
-## Section 5 — The call + inline form  `DRAFT`
+## Section 5 — The call + inline form  `LOCKED`
 
 **Heading:** What will you build?
 
@@ -122,9 +123,10 @@ and there's real work to do.
 **Inline form fields:** Name · Email · LinkedIn (or site) · I am a… (Builder / Founder · Researcher ·
 Funder · Just interested) · Why are you interested?
 **Button:** Request to join
-**Confirmation message:** _[TODO: thank-you / what-happens-next copy]_
+**Confirmation message:** Thank you for registering your interest. We read every application
+personally. If it's a fit, you'll hear from us soon with an invite to the community.
 
-## Footer  `DRAFT`
+## Footer  `LOCKED`
 
 - **Tagline:** Building the tools for a wiser civilisation.
 - **Links:** Contact · Funding · Careers · Writing library
