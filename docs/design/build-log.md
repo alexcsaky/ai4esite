@@ -83,3 +83,17 @@ mockup at desktop width.
   from any route, including `/funding`.
 
 **Verified:** `npm run lint` clean · `npm run build` clean (routes: `/`, `/funding`, `/icon.svg`).
+
+---
+
+## Checkpoint 3 — Deployment prep + SEO
+- **SEO routes:** `robots.ts` and `sitemap.ts` (`/` and `/funding`). Both use the placeholder
+  domain (flagged to update before launch).
+- **README.md** (repo root): project overview, repo layout, dev commands, Vercel deploy
+  instructions (**Root Directory = `web`**), Turbopack cache note, and a pre-launch TODO list
+  (real domain, wire the forms to a backend, OG share image, confirm the name).
+
+**Verified:** `npm run build` clean (now also generates `/robots.txt`, `/sitemap.xml`).
+
+> Pre-launch TODOs are tracked in `README.md`. The forms currently show a client-side confirmation
+> only — no backend submission yet.
