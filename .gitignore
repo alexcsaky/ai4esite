@@ -30,6 +30,11 @@ yarn-error.log*
 /field-map-options.png
 /a-fieldmap-*.png
 /build-*.png
+/concept*.png
+/cp*.png
+/v2-*.png
+/dark-*.png
+/review*.png
 
 # OS / editor
 .DS_Store
