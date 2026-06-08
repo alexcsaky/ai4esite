@@ -220,3 +220,26 @@ and the spacing problems are fixed.)
 
 **Verified:** light + dark, desktop + mobile; toggle flips + persists + system-detects; `npm run
 lint` clean · `npm run build` clean.
+
+---
+
+## Exploration — five alternative directions (standalone concepts)
+**Gallery:** `docs/design/concepts/index.html` · **Screenshots:** `build-screens/concept-1..5.png`
+
+Same content + artwork as the live site, five very different aesthetics / layouts / features, so
+Alex can see whether another avenue is worth taking. Built as standalone single-file HTML (fastest
+way to push five distinct looks; not wired into the Next build). Serve the repo root
+(`python -m http.server 8099`) and open `…/docs/design/concepts/index.html`.
+
+1. **Terminal / engineer** (`1-terminal.html`) — dark IDE, monospace (IBM Plex Mono), scan-lines;
+   field map = expandable `field/` directory tree; CLI-style join form.
+2. **Editorial / magazine** (`2-editorial.html`) — Fraunces + Newsreader, broadsheet columns, drop
+   cap, pull quotes; field map = numbered "Contents" index; masthead + colophon.
+3. **Brutalist / Swiss** (`3-brutalist.html`) — Archivo black, oversized uppercase type, hard 3px
+   grid, electric-blue accent, hover-invert cells, marquee strip.
+4. **Product / dashboard** (`4-dashboard.html`) — Plus Jakarta Sans, teal; sticky scroll-spy
+   sidebar, stat row, tabbed field-map explorer. Frames it as a platform.
+5. **Cinematic / immersive** (`5-cinematic.html`) — Bricolage Grotesque, full-bleed dark,
+   scroll-driven full-height domain scenes with glowing artwork plates, side progress rail.
+
+The current "Atelier" build remains the baseline (CP7) at `localhost:3000`.
