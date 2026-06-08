@@ -97,3 +97,22 @@ mockup at desktop width.
 
 > Pre-launch TODOs are tracked in `README.md`. The forms currently show a client-side confirmation
 > only — no backend submission yet.
+
+---
+
+# Exploration phase
+> Faithful base is locked at CP0–CP3. From here, tasteful enhancements / new directions, each its
+> own checkpoint so they can be compared and individually kept or reverted.
+
+## Checkpoint 4 — Polish & atmosphere
+**Screenshot:** `build-screens/cp4-polish-desktop.png`
+
+- **Sticky header:** now `position: fixed`, transparent over the hero, and fades in a translucent
+  paper bar (blur + hairline + soft shadow) once scrolled past 24px. `SiteHeader` became a client
+  component with a passive scroll listener. Explicit `rgba(250,246,239,0.88)` background so the nav
+  stays legible even over the dark sections.
+- **Field-map index numerals:** `01`–`04` prefix each domain's cluster label, tying the four field
+  domains to the four pillars in §2.
+- **Micro-interactions:** domain sketches lift gently on hover; "Go deeper" arrows nudge on hover.
+
+**Verified:** `npm run lint` clean · `npm run build` clean.

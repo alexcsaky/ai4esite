@@ -40,7 +40,10 @@ export default function FieldMap() {
               />
             </div>
             <div className="meta">
-              <div className="cluster">{d.cluster} →</div>
+              <div className="cluster">
+                <span className="dnum">{String(i + 1).padStart(2, "0")}</span>
+                {d.cluster} →
+              </div>
               <h3 className="domain-title">{d.pillar}</h3>
               <p className="blurb">{d.mapBlurb}</p>
 
