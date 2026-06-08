@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup A — Atelier · Wiser Societies</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#faf6ef; --paper-deep:#f1e8d6; --ink:#2b2620; --ink-soft:#6f6555;
+    --line:#e2d8c4; --terracotta:#bd6a3a; --terracotta-deep:#a8572b;
+    --honey:#d9a441; --sage:#7e8b5a; --teal:#3e7c84; --night:#1c1610;
+    --display:"Clash Display",sans-serif; --body:"Switzer",sans-serif;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body); background:var(--paper); color:var(--ink);
+    -webkit-font-smoothing:antialiased; line-height:1.55; overflow-x:hidden;
+  }
+  /* paper grain */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
+    opacity:.5; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; line-height:1.02; letter-spacing:-.02em}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:12px; font-family:var(--body);
+    font-weight:600; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--terracotta);
+  }
+  .eyebrow::before{content:""; width:34px; height:1px; background:var(--terracotta); opacity:.6}
+  .eyebrow.light{color:var(--honey)} .eyebrow.light::before{background:var(--honey)}
+
+  /* ---------- header ---------- */
+  header{position:absolute; inset:0 0 auto; z-index:50}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:26px 32px; max-width:var(--maxw); margin:0 auto}
+  .nav .left{display:flex; align-items:center; gap:34px}
+  .mark{font-family:var(--display); font-weight:600; font-size:1.05rem; letter-spacing:-.01em}
+  .nav a.link{font-size:.92rem; color:var(--ink-soft); text-decoration:none; transition:color .2s}
+  .nav a.link:hover{color:var(--ink)}
+  .btn{
+    display:inline-block; background:var(--ink); color:var(--paper); text-decoration:none;
+    border-radius:999px; padding:11px 22px; font-weight:500; font-size:.92rem; transition:background .2s,transform .2s;
+  }
+  .btn:hover{background:var(--terracotta); transform:translateY(-1px)}
+  .btn.terra{background:var(--terracotta)} .btn.terra:hover{background:var(--terracotta-deep)}
+  .btn.big{padding:15px 30px; font-size:1.02rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding-top:110px; padding-bottom:48px; overflow:hidden}
+  .hero .grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:24px; align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.5rem); font-weight:600}
+  .hero .lede{margin-top:24px; max-width:29em; font-size:1.15rem; color:var(--ink-soft)}
+  .hero .cta{margin-top:32px; display:flex; align-items:center; gap:28px; flex-wrap:wrap}
+  .hero .cta .ghost{font-size:1rem; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; transition:border-color .2s}
+  .hero .cta .ghost:hover{border-color:var(--terracotta)}
+  .hero .art{position:relative; margin-right:-4%}
+  .hero .art img{width:100%; height:auto; display:block; filter:drop-shadow(0 30px 50px rgba(43,38,32,.10))}
+  /* warm wash behind art */
+  .hero::after{content:""; position:absolute; right:-8%; top:0; width:60%; height:96%; z-index:-1;
+    background:radial-gradient(closest-side, rgba(217,164,65,.22), rgba(217,164,65,0) 72%); }
+  .anim{opacity:0; transform:translateY(16px); animation:rise .8s cubic-bezier(.22,.7,.25,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---------- why-now ---------- */
+  .why{padding:52px 0 24px; position:relative}
+  .why .top{max-width:780px}
+  .why h2{font-size:clamp(2rem,3.6vw,3rem); margin-top:18px}
+  .why .body{margin-top:24px; font-size:1.18rem; color:var(--ink-soft); max-width:36em}
+  .why .leadin{margin-top:30px; font-family:var(--display); font-weight:500; font-size:1.28rem; color:var(--ink)}
+
+  .pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:40px; border-top:1px solid var(--line)}
+  .pillar{padding:30px 26px 30px 0; border-right:1px solid var(--line)}
+  .pillar:last-child{border-right:none; padding-right:0}
+  .pillar .n{font-family:var(--display); font-weight:600; font-size:.85rem; color:var(--terracotta)}
+  .pillar h3{font-size:1.22rem; margin:14px 0 12px; line-height:1.08}
+  .pillar p{font-size:.97rem; color:var(--ink-soft)}
+  .pillar:nth-child(2) .n{color:var(--teal)} .pillar:nth-child(3) .n{color:var(--honey)} .pillar:nth-child(4) .n{color:var(--sage)}
+  .why .compound{margin-top:34px; font-size:1.16rem; max-width:34em; color:var(--ink)}
+  .why .compound b{font-family:var(--display); font-weight:600}
+
+  /* ---------- field map ---------- */
+  .field{padding:62px 0 54px}
+  .field .intro{max-width:680px}
+  .field h2{font-size:clamp(2rem,3.6vw,3rem); margin-top:18px}
+  .field .intro p{margin-top:22px; font-size:1.16rem; color:var(--ink-soft)}
+  .domain{display:grid; grid-template-columns:0.82fr 1.18fr; gap:46px; align-items:center; padding:36px 0; border-bottom:1px solid var(--line)}
+  .domain .art{position:relative}
+  .domain .art img{width:100%; max-width:430px; height:auto; display:block; margin:0 auto}
+  .domain .art .wash{position:absolute; inset:8% 10%; z-index:-1; border-radius:50%; filter:blur(38px); opacity:.36}
+  .domain .grp{margin-top:16px}
+  .domain .h{font-size:.73rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:9px}
+  .domain .meta .cluster{font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
+  .domain h3{font-size:clamp(1.6rem,2.6vw,2.2rem); margin:12px 0 14px}
+  .domain .blurb{font-size:1.06rem; color:var(--ink-soft); max-width:32em}
+  .lists{display:flex; gap:40px; margin-top:26px; flex-wrap:wrap}
+  .lists .col{min-width:170px}
+  .lists .h{font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:10px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{font-size:.86rem; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.4)}
+  .chip.solid{border-color:transparent}
+  .invite{font-size:.9rem; font-style:italic; color:var(--terracotta)}
+  .deeper a{display:block; font-size:.9rem; color:var(--ink-soft); text-decoration:none; padding:3px 0; border-bottom:1px dotted transparent; transition:color .2s,border-color .2s}
+  .deeper a:hover{color:var(--ink); border-color:var(--line)}
+  .deeper a::before{content:"↗"; margin-right:7px; color:var(--terracotta); font-size:.8em}
+  /* accent per domain */
+  .d-terra{--accent:var(--terracotta)} .d-teal{--accent:var(--teal)} .d-honey{--accent:#b9851f} .d-sage{--accent:var(--sage)}
+  .domain .cluster{color:var(--accent)} .domain .wash{background:var(--accent)}
+  /* alternate image side */
+  .domain.flip{grid-template-columns:1.18fr 0.82fr}
+  .domain.flip .art{order:2}
+  /* tools to build — editorial marker list (no chips) */
+  .tools{list-style:none; margin-top:2px}
+  .tools li{font-family:var(--display); font-weight:500; font-size:1.06rem; line-height:1.2; padding:9px 0 9px 24px; position:relative; border-bottom:1px solid var(--line); transition:color .2s}
+  .tools li:last-child{border-bottom:none}
+  .tools li::before{content:""; position:absolute; left:2px; top:16px; width:7px; height:7px; background:var(--accent); transform:rotate(45deg)}
+  .tools li:hover{color:var(--accent)}
+  /* shipping now — quiet dotted line, not chips */
+  .ship{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center}
+  .ship .s{font-size:.97rem; color:var(--ink); position:relative; padding-left:16px}
+  .ship .s::before{content:""; position:absolute; left:0; top:8px; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+  .field .closing{font-family:var(--display); font-weight:600; font-size:clamp(1.8rem,3.2vw,2.6rem); text-align:center; padding:46px 0 6px}
+  .field .closing .pen{color:var(--terracotta)}
+
+  /* ---------- funders ---------- */
+  .funders{background:var(--paper-deep); padding:68px 0; position:relative; overflow:hidden}
+  .funders .grid{display:grid; grid-template-columns:1fr .8fr; gap:48px; align-items:center}
+  .funders h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+  .funders p{margin-top:22px; font-size:1.1rem; color:var(--ink-soft); max-width:34em}
+  .funders .cta{margin-top:34px}
+  .funders .art img{width:100%; height:auto; display:block}
+
+  /* ---------- call (dark anchor) ---------- */
+  .call{background:var(--night); color:var(--paper); padding:84px 0 76px; position:relative; overflow:hidden}
+  .call::before{content:""; position:absolute; left:50%; top:-10%; width:60%; height:70%; transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(217,164,65,.20), rgba(217,164,65,0) 70%)}
+  .call .grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; position:relative}
+  .call h2{font-size:clamp(2.4rem,4.4vw,3.6rem); color:var(--paper)}
+  .call .body{margin-top:24px; font-size:1.14rem; color:#d8cdba; max-width:30em}
+  .call .art{position:relative}
+  .call .art img{width:78%; margin:0 auto; display:block; filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+  /* form */
+  .form{margin-top:30px; display:grid; gap:14px; max-width:30em}
+  .form .row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .form input,.form select,.form textarea{
+    width:100%; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.16); color:var(--paper);
+    border-radius:12px; padding:13px 15px; font-family:var(--body); font-size:.96rem;
+  }
+  .form input::placeholder,.form textarea::placeholder{color:#9a8f7d}
+  .form textarea{min-height:84px; resize:vertical}
+  .form .submit{background:var(--terracotta); border:none; color:var(--paper); font-weight:600; cursor:pointer; padding:15px; font-size:1rem; border-radius:999px; transition:background .2s}
+  .form .submit:hover{background:var(--honey); color:var(--night)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--paper); padding:52px 0 38px; border-top:1px solid var(--line)}
+  .footwrap{max-width:1000px; margin:0 auto; padding:0 32px}
+  .foot{display:grid; grid-template-columns:1.7fr .6fr .85fr auto; gap:34px; align-items:start}
+  .foot-brand .mark{font-family:var(--display); font-weight:600; font-size:1.15rem}
+  footer .tag{font-family:var(--display); font-weight:500; font-size:1.16rem; max-width:13em; line-height:1.14; margin-top:10px; color:var(--ink)}
+  .foot-col .foot-h{font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:11px; font-weight:600}
+  .foot-col a{display:block; font-size:.95rem; color:var(--ink-soft); text-decoration:none; padding:4px 0; transition:color .2s}
+  .foot-col a:hover{color:var(--terracotta)}
+  .foot-doodle{width:112px; height:auto; opacity:.9}
+  .smallprint{max-width:1000px; margin:28px auto 0; padding:20px 32px 0; border-top:1px solid var(--line); font-size:.85rem; color:var(--ink-soft)}
+
+  @media(max-width:900px){
+    .hero .grid,.funders .grid,.call .grid,.foot{grid-template-columns:1fr}
+    .pillars{grid-template-columns:1fr 1fr}
+    .domain,.domain:nth-child(even){grid-template-columns:1fr}
+    .domain:nth-child(even) .art{order:0}
+    .nav .left a.link{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="left">
+      <span class="mark">Wiser Societies</span>
+      <a class="link" href="#vision">Vision</a>
+      <a class="link" href="#field">The Field</a>
+      <a class="link" href="#resources">Resources</a>
+    </div>
+    <a class="btn" href="#join">Join the community</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow anim d1">AI for epistemics &amp; coordination</p>
+      <h1 class="anim d2" style="margin-top:22px">Build the tools for a wiser civilisation</h1>
+      <p class="lede anim d3">The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate. Founders, researchers, builders: help us pull society toward a more sensible, abundant future.</p>
+      <div class="cta anim d4">
+        <a class="btn terra big" href="#join">Join the community</a>
+        <a class="ghost" href="#field">See what needs building ↓</a>
+      </div>
+    </div>
+    <div class="art anim d5">
+      <img src="/web/public/sketches/hero/hero-light.png" alt="An architect's sketch of an abundant future civilisation being built" />
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW + PILLARS -->
+<section class="why" id="vision">
+  <div class="wrap">
+    <div class="top">
+      <span class="eyebrow">Why this, why now</span>
+      <h2>Far more than productivity</h2>
+      <p class="body">Right now, near-term AI is mostly used to speed up writing emails and code. The same technology could be helping us forecast more accurately, reason more clearly, and coordinate across divides in society we have never been able to cross before. This isn't a promise about some far-off superintelligence. It's possible now. We just need the builders to make it real.</p>
+      <p class="leadin">We think it is worth building toward something far more ambitious.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar"><div class="n">01</div><h3>Cognitive sovereignty</h3><p>AI that helps you think for yourself instead of thinking for you. Clearer reasoning, better decisions, and minds that are harder to manipulate.</p></div>
+      <div class="pillar"><div class="n">02</div><h3>A shared reality we can trust</h3><p>An information environment where truth travels faster than falsehood, where you can tell what's reliable and who to trust, and where bad actors find it harder to deceive.</p></div>
+      <div class="pillar"><div class="n">03</div><h3>Clear sight</h3><p>Forecasting, scenario-planning and sense-making on tap, so we navigate the AI transition by foresight rather than by luck.</p></div>
+      <div class="pillar"><div class="n">04</div><h3>Coordination that was impossible before</h3><p>Helping groups across society build trust, find agreement, and strike deals the old tools could never reach, built to favour defence over attack.</p></div>
+    </div>
+    <p class="compound">Get these right and they compound into <b>a more sensible world, and a new age of abundance.</b></p>
+  </div>
+</section>
+
+<!-- FIELD MAP -->
+<section class="field" id="field">
+  <div class="wrap">
+    <div class="intro">
+      <span class="eyebrow">The field map</span>
+      <h2>A whole field is waiting to be built</h2>
+      <p>Here are four domains, the kinds of tools each one needs, and some of the people starting to build them.</p>
+    </div>
+
+    <!-- domain 1 -->
+    <div class="domain d-terra">
+      <div class="art"><span class="wash"></span><img src="/web/public/sketches/domains/cognitive-sovereignty.png" alt="Cognitive sovereignty sketch" /></div>
+      <div class="meta">
+        <div class="cluster">Angels on the shoulder →</div>
+        <h3>Cognitive sovereignty</h3>
+        <p class="blurb">AI that works for you, not on you: helping you learn, decide, and act on your own considered values.</p>
+        <div class="grp"><div class="h">Tools to build</div><ul class="tools">
+          <li>Guardian Angels</li><li>Deep Briefing</li><li>Reflection Scaffolding</li><li>Aligned Recommenders</li>
+        </ul></div>
+        <div class="grp"><div class="h">Shipping now</div><p class="invite">Wide open. Building here? Get in touch →</p></div>
+        <div class="grp deeper"><div class="h">Go deeper</div>
+          <a href="#">Forethought, Angels on the shoulder</a><a href="#">Forethought, AI for decision advice</a><a href="#">Gwern, Guardian Angels</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- domain 2 -->
+    <div class="domain d-teal flip">
+      <div class="art"><span class="wash"></span><img src="/web/public/sketches/domains/shared-reality.png" alt="Shared reality sketch" /></div>
+      <div class="meta">
+        <div class="cluster">Collective epistemics →</div>
+        <h3>A shared reality we can trust</h3>
+        <p class="blurb">Repairing the information commons so honesty out-competes noise and manipulation.</p>
+        <div class="grp"><div class="h">Tools to build</div><ul class="tools">
+          <li>Community Notes for Everything</li><li>Reliability Tracking</li><li>Provenance Tracing</li><li>Epistemic Virtue Evals</li>
+        </ul></div>
+        <div class="grp"><div class="h">Shipping now</div><div class="ship"><span class="s">X Community Notes</span><span class="s">roastmypost</span></div></div>
+        <div class="grp deeper"><div class="h">Go deeper</div>
+          <a href="#">Forethought, Collective epistemics</a><a href="#">AI and epistemics: good, bad, ugly</a><a href="#">AI Resilience, Resilient epistemic ecosystems</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- domain 3 -->
+    <div class="domain d-honey">
+      <div class="art"><span class="wash"></span><img src="/web/public/sketches/domains/clear-sight.png" alt="Clear sight sketch" /></div>
+      <div class="meta">
+        <div class="cluster">Strategic awareness →</div>
+        <h3>Clear sight</h3>
+        <p class="blurb">Cheap, widely shared foresight, so we meet what's coming with eyes open.</p>
+        <div class="grp"><div class="h">Tools to build</div><ul class="tools">
+          <li>Ambient Superforecasting</li><li>Scenario Planning on Tap</li><li>Automated OSINT</li>
+        </ul></div>
+        <div class="grp"><div class="h">Shipping now</div><div class="ship"><span class="s">Metaculus</span><span class="s">Manifold</span></div></div>
+        <div class="grp deeper"><div class="h">Go deeper</div>
+          <a href="#">Forethought, Tools for strategic awareness</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- domain 4 -->
+    <div class="domain d-sage flip">
+      <div class="art"><span class="wash"></span><img src="/web/public/sketches/domains/coordination.png" alt="Coordination sketch" /></div>
+      <div class="meta">
+        <div class="cluster">Defence-favoured coordination tech →</div>
+        <h3>Coordination that was impossible before</h3>
+        <p class="blurb">Tools that help groups make and keep agreements, designed to favour cooperation over coercion.</p>
+        <div class="grp"><div class="h">Tools to build</div><ul class="tools">
+          <li>Automated Negotiation</li><li>Arbitrarily Easy Arbitration</li><li>Fast Facilitation</li><li>AI Delegates</li>
+        </ul></div>
+        <div class="grp"><div class="h">Shipping now</div><div class="ship"><span class="s">Polis</span><span class="s">Habermas Machine</span><span class="s">Chord</span></div></div>
+        <div class="grp deeper"><div class="h">Go deeper</div>
+          <a href="#">Forethought, Defence-favoured coordination tech</a><a href="#">Moral public goods are a big deal</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="closing">Which one will <span class="pen">you</span> build?</p>
+  </div>
+</section>
+
+<!-- FUNDERS -->
+<section class="funders">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">You won't be alone</span>
+      <h2 style="margin-top:14px">You won't be building alone</h2>
+      <p>This is a field with real momentum behind it. Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. A community is forming around the people who build.</p>
+      <p>We exist to connect them: the builders with the ideas, and the support to make them real. If you're building something in this space, we want to help you find your collaborators, your first users, and your funding.</p>
+      <div class="cta"><a class="btn terra big" href="#join">Just join the community</a></div>
+    </div>
+    <div class="art"><img src="/web/public/sketches/spot/building-together.png" alt="Builders working together sketch" /></div>
+  </div>
+</section>
+
+<!-- CALL (dark anchor) -->
+<section class="call" id="join">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow light">The call</span>
+      <h2 style="margin-top:14px">What will you build?</h2>
+      <p class="body">The tools for a wiser civilisation won't build themselves. If you want to help, this is your invitation. Tell us a little about who you are and why you're drawn to this. The door is open, and there's real work to do.</p>
+      <div class="art" style="margin-top:30px"><img src="/web/public/sketches/spot/build-here.png" alt="" style="width:60%;margin:0" /></div>
+    </div>
+    <form class="form" onsubmit="return false">
+      <div class="row"><input placeholder="Name" /><input placeholder="Email" /></div>
+      <input placeholder="LinkedIn or site" />
+      <select><option>I am a…</option><option>Builder / Founder</option><option>Researcher</option><option>Funder</option><option>Just interested</option></select>
+      <textarea placeholder="Why are you interested?"></textarea>
+      <button class="submit">Request to join</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="resources">
+  <div class="footwrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <div class="mark">Wiser Societies</div>
+        <p class="tag">Building the tools for a wiser civilisation.</p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">Explore</div>
+        <a href="#vision">Vision</a><a href="#field">The Field</a><a href="#resources">Resources</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">More</div>
+        <a href="#">Contact</a><a href="#">Funding</a><a href="#">Careers</a><a href="#">Writing library</a>
+      </div>
+      <img class="foot-doodle" src="/web/public/sketches/spot/footer.png" alt="" />
+    </div>
+  </div>
+  <div class="smallprint">A field-building project by Proferra and Forethought.</div>
+</footer>
+</body>
+</html>

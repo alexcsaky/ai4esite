@@ -24,6 +24,13 @@ yarn-error.log*
 # Tool artifacts
 .playwright-mcp/
 
+# Scratch screenshots from design/build iteration (repo root only).
+# Curated checkpoint screenshots live in docs/design/build-screens/ and ARE tracked.
+/mockup-*.png
+/field-map-options.png
+/a-fieldmap-*.png
+/build-*.png
+
 # OS / editor
 .DS_Store
 Thumbs.db

@@ -25,6 +25,7 @@ export const whyNow = {
   heading: "Far more than productivity",
   body: "Right now, near-term AI is mostly used to speed up writing emails and code. The same technology could be helping us forecast more accurately, reason more clearly, and coordinate across divides in society we have never been able to cross before. This isn't a promise about some far-off superintelligence. It's possible now. We just need the builders to make it real.",
   pillarLeadIn: "We think it is worth building toward something far more ambitious.",
+  closing: "Get these right and they compound into a more sensible world, and a new age of abundance.",
 };
 
 export type Domain = {
@@ -123,7 +124,7 @@ export const funders = {
     "This is a field with real momentum behind it. Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. A community is forming around the people who build.",
     "We exist to connect them: the builders with the ideas, and the support to make them real. If you're building something in this space, we want to help you find your collaborators, your first users, and your funding.",
   ],
-  cta: "Builders and researchers, join the community",
+  cta: "Just join the community",
 };
 
 export const callToBuild = {

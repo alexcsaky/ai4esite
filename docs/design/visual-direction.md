@@ -64,20 +64,61 @@ per-sketch prompts in [`sketch-style-bible.md`](./sketch-style-bible.md); bake-o
 - `docs/design/sketch-sandbox.html` — blend/masking sandbox.
 - Local preview: `python -m http.server` from repo root, then open the file over `http://localhost`.
 
-## ⏸ Status & next step (paused to define direction)
-**All 9 sketches generated** and filed in `assets/sketches/` (+ mirrored to `web/public/sketches/`).
-Hero exists in two variants: `hero-dark.png` (dramatic dark sky) and `hero-light.png` (transparent
-city). Note: hero images are `1024×1536` portrait — too low-res for a full-bleed banner, so a
-**contained** hero (text + crisp illustration on warm paper) is the chosen treatment; Alex liked the
-soft edges blending into the page.
+## ✅ LOCKED — whole-page visual direction (v1)
+Resolved 2026-06-08 via a full-page mockup bake-off in `docs/design/mockups/`. **Winner: "Atelier"
+(`a-atelier.html`)** — this is the spec the `web/` build follows. Runner-up "Drafting Table"
+(`b-drafting-table.html`, dark cinematic hero) kept for reference. Field-map exploration recorded in
+`field-map-options.html`.
 
-**Build foundation exists** in `web/` (Next.js 16 App Router + TS + Tailwind v4 + motion). Tokens =
-the palette above; provisional fonts Bricolage Grotesque (display) + Hanken Grotesk (body). Only the
-header + contained light hero are built so far.
+User-chosen framing: **light with dark anchors · confident modern grotesque · hybrid layout.**
 
-**Decision (Alex):** we jumped into coding too early. **Pause building.** Next session = a proper
-**visual design direction** exploration for the WHOLE page before adding more components: mood/
-references, layout system & grid, type system (fonts still open), colour usage per section, motion
-language, and the section-by-section visual treatment (how sketches integrate, soft-edge blending,
-backgrounds/atmosphere). Produce a written direction (and ideally 1-2 full-page mockups) → then build
-from it. See memory [[ai4e-design-before-build]]. Uses the `frontend-design` skill.
+### Atmosphere & rhythm
+Light-dominant warm paper throughout, with **dark "anchor" section(s)** for gravity at the emotional
+peaks: the closing call ("What will you build?") is deep night (`#1c1610`). The hero stays
+light/airy. Paper grain overlays the whole page so every sketch feels like one notebook.
+
+### Type system  (replaces provisional Bricolage/Hanken)
+- **Display:** Clash Display (Fontshare), weights 500/600/700 — h1–h4, pillar & tool names, closing
+  line. Tight tracking (−0.02em).
+- **Body:** Switzer (Fontshare), 400/500/600.
+- **Eyebrows/labels:** Switzer 600, uppercase, .16–.18em tracking, terracotta (honey on dark).
+
+### Palette per section
+Base paper `#faf6ef`; deep paper `#f1e8d6` (funders band); ink `#2b2620`; ink-soft `#6f6555`; line
+`#e2d8c4`; night `#1c1610`. Accents: terracotta `#bd6a3a` (primary/CTA), honey `#d9a441`, sage
+`#7e8b5a`, teal `#3e7c84`. **Domain accent map:** cognitive-sovereignty = terracotta, shared-reality
+= teal, clear-sight = honey (`#b9851f` for text), coordination = sage. Accent drives each domain's
+cluster label, sketch wash, tool markers and shipping dots.
+
+### Layout & spacing
+Hybrid: structured section rhythm + grid-breaking hero. Max width ~1180px, 32px gutters. Section
+padding kept tight (~52–72px) to avoid big gaps. Hero = contained split (text 0.9fr / illustration
+1.1fr), sketch large and bleeding slightly right over a warm radial wash.
+
+### Sketch treatment
+Sketches sit on paper at natural scale (NO full-bleed upscaling — that caused the earlier grain).
+Soft elliptical accent wash behind each (blur ~38px, opacity ~.36) grounds it without a halo.
+
+### Field map (reworked)
+Four domains **stacked vertically, sitting naturally on the page — no cards, no tabs**, with
+**alternating image side** (left, right, left, right) and a hairline rule between. Each row: sketch +
+[cluster → title → blurb → Tools to build → Shipping now → Go deeper].
+- **Tools to build** = editorial marker list (Clash Display, small rotated-square accent bullet,
+  dividers). **Explicitly NOT chips/tags** — chips read as generic AI vibe-coding (Alex's call).
+- **Shipping now** = quiet dotted inline line; empty slots use the italic invite
+  "Wide open. Building here? Get in touch →".
+- **Go deeper** = ↗ text links. Closing: "Which one will *you* build?" centred, "you" in terracotta.
+
+### Other sections
+- **Header:** absolute; wordmark "Wiser Societies" + nav (Vision · The Field · Resources) left, dark
+  pill "Join the community" right (hover → terracotta).
+- **Why-now:** heading + body + lead-in, then 4 pillars in a ruled 4-column row, then compound line.
+- **Funders:** deep-paper band; text + `building-together` spot; single CTA "Just join the community".
+- **Call (dark anchor):** heading + body + inline form (Name / Email / LinkedIn / role select / why →
+  "Request to join"); `build-here` spot; honey radial glow.
+- **Footer:** narrower (~1000px), populated — brand + tagline, Explore + More link columns, footer
+  spot doodle, small print "A field-building project by Proferra and Forethought".
+
+### Motion
+Hero staggered rise-in on load (opacity + translateY, ease `[0.22,0.7,0.25,1]`). Restrained
+elsewhere; hover transitions on links/buttons/tool rows.
