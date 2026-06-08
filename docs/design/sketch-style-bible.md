@@ -13,24 +13,29 @@ a better future being figured out. Warm, human, hopeful; deliberately not parchm
 glossy-AI.
 
 **Constants across every sketch (never vary these):**
-- **Medium:** loose pen-and-ink line drawing with selective watercolour spot-wash. Line art first.
-- **Line:** warm walnut-black ink `#2B2620`, single/lightly-varied weight, slightly wobbly and
-  hand-inked, open corners, **a few visible construction guide-lines left in** (the "still being
-  drawn" feel). No cross-hatching, no shading, no gradients.
+- **Medium:** loose but confident pen-and-ink line drawing with selective watercolour spot-wash,
+  with an **architectural, considered sensibility**. Line art first.
+- **Line:** warm walnut-black ink `#2B2620`, assured single/lightly-varied weight, genuinely
+  hand-inked with a few visible construction guide-lines and open corners, **but precise and
+  grown-up, never cute, childish or storybook**. No cross-hatching, no shading, no gradients.
 - **Colour:** sparse and intentional. Per image use the ink **plus at most two** washes from the
-  fixed palette below; lots of bare paper left white. Washes loose and granular, may spill past lines.
-- **Background:** plain solid off-white `#FAF6EF` (gpt-image-2 can't do transparent — this is what
-  the `multiply` masking on the page expects). No border, no frame, no scene behind the subject.
-- **Figures (when present):** simple, diverse, minimal faces (a couple of dots and a line), at a
-  consistent human scale so every scene reads as one world.
-- **Mood:** airy, gentle light, almost no shadow.
-- **Subjects:** a *blend* — people-led where it warms the story, object/scene/diagram-led where it's
-  more conceptual (chosen per sketch below).
+  fixed palette below; lots of empty space. Washes loose and granular, may spill past lines.
+- **Background:** **transparent** (gpt-image-2 / the ChatGPT image UI can export transparent PNGs).
+  No background fill, no scene, no border, no frame. The *page* supplies a subtle paper texture
+  behind everything so the set still feels like one notebook.
+- **Figures (when present):** **adult, realistic proportions, minimal facial detail, drawn with
+  restraint and dignity** (not cartoonish), at a consistent human scale.
+- **AI:** always drawn as **a small, refined, clearly mechanical robot** — characterful but never
+  cute or baby-like. This is our consistent way of depicting AI across the whole set.
+- **Mood:** sophisticated and quietly inspiring; **credible to engineers and builders** (the core
+  audience skews male, engineer, AGI-pilled). Airy, gentle light, almost no shadow.
+- **Subjects:** a *blend* — people-led where it warms the story, object/scene-led where it's more
+  conceptual (chosen per sketch below).
 
 **Fixed palette (name these exact values in prompts):**
 | Role | Colour | Hex |
 |---|---|---|
-| Paper / background | off-white | `#FAF6EF` |
+| Page paper (CSS, behind art) | off-white | `#FAF6EF` |
 | Ink / line | warm walnut-black | `#2B2620` |
 | Warm accent 1 | terracotta | `#BD6A3A` |
 | Warm accent 2 | honey-ochre | `#D9A441` |
@@ -54,7 +59,8 @@ natural-language prompts and follows them literally. No negative-prompt param �
 prompt text (handled by the preamble's "Avoid:" line).
 
 **Settings:**
-- `output_format: "png"`, `background: "opaque"`, `quality: "high"`.
+- `output_format: "png"`, **`background: "transparent"`** (Alex's image UI supports it — sketches
+  then sit on any section and the page provides the paper texture), `quality: "high"`.
 - **Hero:** size `1536×1024` (or 2K `1792×1024` for crispness).
 - **Domain / spot sketches:** `1024×1024` (`quality:"medium"` is usually enough; go `high` if fine
   lines look mushy).
@@ -69,26 +75,28 @@ prompt text (handled by the preamble's "Avoid:" line).
 4. **Curate ruthlessly** — generate several, keep only those that sit beside the anchor.
 5. The page then applies `multiply` + optional unified grain (sandbox) to harmonise any residual drift.
 
-**Transparency note:** gpt-image-2 outputs flat off-white, which is perfect for `multiply` masking on
-light sections. The **hero** is colour-rich: simplest is to place it on an off-white hero section
-(so `multiply` still works); otherwise Claude removes the background in post.
+**Transparency note:** export **transparent PNGs** (toggle in the image UI). They drop onto any
+section, including the colour-rich hero and any dark panels, with no masking. `multiply` remains a
+fallback only for any off-white scans Alex might hand-draw.
 
 ---
 
 ## 3. ⭐ Reusable style preamble (prepend verbatim to every prompt)
 
-> **A loose hand-drawn pen-and-ink sketch from a single illustrator's field notebook. Black-walnut
-> single-weight ink contour lines (#2B2620) with a slightly wobbly, uneven hand-inked quality,
-> visible sketchy under-strokes and a few construction guide-lines, and small open gaps where lines
-> don't quite meet. Flat and matte: NO shading, NO gradients, NO cross-hatching — line art only.
-> Selective loose watercolour spot-wash on only one or two elements, drawn ONLY from this palette:
-> terracotta #BD6A3A, honey-ochre #D9A441, sage-green #7E8B5A, and a dusty-teal #3E7C84 used only for
-> clarity/insight elements; granular washes that may spill slightly past the lines, with lots of bare
-> paper left white. Everything sits on a plain solid off-white #FAF6EF background with subtle paper
-> texture — no border, no frame, no background scene. Generous negative space, centered subject,
-> simple friendly confident linework; any people are simple, diverse, minimal-faced figures at a
-> consistent human scale. Avoid: photorealism, 3D, glossy or smooth digital rendering, drop shadows,
-> vignette, watermark, unwanted text. — Subject for THIS image:**  *[subject clause below]*
+> **A loose but confident hand-drawn pen-and-ink sketch from a single illustrator's notebook, with an
+> architectural, considered sensibility. Assured single-weight ink lines in warm black-walnut
+> (#2B2620), genuinely hand-inked with a few visible construction guide-lines and open corners, but
+> precise and grown-up, never cute, childish or storybook. Flat and matte: NO shading, NO gradients,
+> NO cross-hatching, line art only. Selective loose watercolour spot-wash on only one or two
+> elements, drawn ONLY from this palette: terracotta #BD6A3A, honey-ochre #D9A441, sage-green
+> #7E8B5A, and a dusty-teal #3E7C84 used only for clarity/insight elements; granular washes that may
+> spill slightly past the lines, with lots of empty space. TRANSPARENT background: no background
+> fill, no scene, no border, no frame. Generous negative space, centered subject. Any people are
+> adult with realistic proportions and minimal facial detail, drawn with restraint and dignity. Any
+> AI is drawn as a small, refined, clearly mechanical robot, characterful but never cute or baby-like.
+> Sophisticated and quietly inspiring, credible to engineers and builders. Avoid: photorealism, 3D,
+> glossy or smooth digital rendering, drop shadows, vignette, childish or storybook style, chibi,
+> mascots, watermark, unwanted text. Subject for THIS image:**  *[subject clause below]*
 
 ---
 
@@ -113,14 +121,17 @@ terracotta, honey and sage washes toward the right, as if the scene is being ske
 Keep the upper third open and uncluttered for headline text. Wide horizontal composition."
 
 **B. Cognitive sovereignty** *(ANCHOR — make this one first)* — `1024×1024`
-*Where:* field-map card 1 / pillar 1.
-*Human brief:* one person thinking clearly at a simple desk, a small friendly lantern-bearing
-companion glowing warmly at their shoulder (a benign helper, not a robot); a tiny sprout on the desk;
-a couple of insight-sparks; calm and self-possessed.
-*subject clause:* "one calm person sitting and thinking clearly at a simple desk, with a small
-friendly lantern-bearing companion glowing warmly at their shoulder (a benign helper, not a robot);
-a honey-ochre glow from the lantern as the insight light, a tiny sprout on the desk, and two
-insight-spark stars; a few construction guide-lines left visible."
+*Where:* field-map card 1 / pillar 1. *Concept:* **deflecting manipulation**.
+*Human brief:* a calm adult at the centre, in command of their own mind, inside a clean protective
+boundary; a swarm of manipulation (hooks, megaphones, notification badges, clickbait, noisy
+scribbles) deflects off the boundary; a small refined mechanical robot at their side helps turn the
+noise away; the space around them is clear, with a quiet teal clarity; a small sprout at their feet.
+*subject clause:* "a single adult person standing calm and clear-headed at the centre, fully
+self-possessed and in command of their own mind, inside a clean protective boundary; a chaotic swarm
+of manipulation is deflected off that boundary, tangled hooks, megaphones, notification badges,
+clickbait shapes and noisy scribbles sliding away from them; a small refined mechanical robot aide
+stands at the person's side, helping filter and turn the noise away; the space around the person is
+calm and clear with a quiet dusty-teal clarity; a small sprout at their feet."
 
 **C. A shared reality we can trust** — `1024×1024`
 *Where:* field-map card 2 / pillar 2.

@@ -1,21 +1,24 @@
 # Ready-to-paste sketch prompts (gpt-image-2)
 
 > Each block below is a COMPLETE prompt with the style preamble already baked in. Paste one block at
-> a time. Settings for every image: **`png` · `quality: high` · `background: opaque`** (gpt-image-2
-> can't do transparent — flat off-white is what we want). Size noted per image.
+> a time. Settings for every image: **`png` · `quality: high` · `background: transparent`**. Size
+> noted per image.
 >
 > **Do them in order.** Make **#1 (the anchor)** perfect first. Then for #2 onward, **attach your
 > finished anchor image** and paste this line at the very start of the prompt so the style locks:
-> `Match the exact line weight, palette, paper texture and hand-drawn style of the attached image.`
+> `Match the exact line weight, palette, line style and hand-drawn look of the attached image.`
 >
-> Full concept/notes for each live in `sketch-style-bible.md`.
+> **STATUS:** the style is being matured one sketch at a time via interview. **#1 below is the
+> current locked version** (refined-adult/architectural look, robot AI, transparent bg). Prompts
+> **#2–#9 still show the older draft wording and will be refreshed as we interview each.**
+> Full concept/notes live in `sketch-style-bible.md`.
 
 ---
 
 ## 1. Cognitive sovereignty  — THE ANCHOR (make this perfect first) · 1024×1024
 
 ```
-A loose hand-drawn pen-and-ink sketch from a single illustrator's field notebook. Black-walnut single-weight ink contour lines (#2B2620) with a slightly wobbly, uneven hand-inked quality, visible sketchy under-strokes and a few construction guide-lines, and small open gaps where lines don't quite meet. Flat and matte: NO shading, NO gradients, NO cross-hatching, line art only. Selective loose watercolour spot-wash on only one or two elements, drawn ONLY from this palette: terracotta #BD6A3A, honey-ochre #D9A441, sage-green #7E8B5A, and a dusty-teal #3E7C84 used only for clarity/insight elements; granular washes that may spill slightly past the lines, with lots of bare paper left white. Everything sits on a plain solid off-white #FAF6EF background with subtle paper texture, no border, no frame, no background scene. Generous negative space, centered subject, simple friendly confident linework; any people are simple, diverse, minimal-faced figures at a consistent human scale. Avoid: photorealism, 3D, glossy or smooth digital rendering, drop shadows, vignette, watermark, unwanted text. Subject for THIS image: one calm person sitting and thinking clearly at a simple desk, with a small friendly lantern-bearing companion glowing warmly at their shoulder (a benign helper, not a robot); a honey-ochre glow from the lantern as the insight light, a tiny sprout on the desk, and two insight-spark stars; a few construction guide-lines left visible.
+A loose but confident hand-drawn pen-and-ink sketch from a single illustrator's notebook, with an architectural, considered sensibility. Assured single-weight ink lines in warm black-walnut (#2B2620), genuinely hand-inked with a few visible construction guide-lines and open corners, but precise and grown-up, never cute, childish or storybook. Flat and matte: NO shading, NO gradients, NO cross-hatching, line art only. Selective loose watercolour spot-wash on only one or two elements, drawn ONLY from this palette: terracotta #BD6A3A, honey-ochre #D9A441, sage-green #7E8B5A, and a dusty-teal #3E7C84 used only for clarity/insight elements; granular washes that may spill slightly past the lines, with lots of empty space. Transparent background: no background fill, no scene, no border, no frame. Generous negative space, centered subject. Any people are adult with realistic proportions and minimal facial detail, drawn with restraint and dignity. Any AI is drawn as a small, refined, clearly mechanical robot, characterful but never cute or baby-like. Sophisticated and quietly inspiring, credible to engineers and builders. Avoid: photorealism, 3D, glossy or smooth digital rendering, drop shadows, vignette, childish or storybook style, chibi, mascots, watermark, unwanted text. Subject for THIS image: a single adult person standing calm and clear-headed at the centre, fully self-possessed and in command of their own mind, inside a clean protective boundary; a chaotic swarm of manipulation is deflected off that boundary, tangled hooks, megaphones, notification badges, clickbait shapes and noisy scribbles sliding away from them; a small refined mechanical robot aide stands at the person's side, helping filter and turn the noise away; the space around the person is calm and clear with a quiet dusty-teal clarity; a small sprout at their feet.
 ```
 
 ---
