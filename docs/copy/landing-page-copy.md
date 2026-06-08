@@ -48,7 +48,46 @@ superintelligence. It's possible now. We just need the builders to make it real.
 **Closing line:** Get these right and they compound into something greater than any one of them: a
 more sensible world, and a new age of abundance.
 
-## Section 3 — The field map  `TODO`
+## Section 3 — The field map  `DRAFT` (live-example links need owner confirmation)
+
+**Intro:** A whole field is waiting to be built. Here are four domains, the kinds of tools each one
+needs, and some of the people starting to build them.
+
+**Closing invitation:** Which one will you build?
+
+> Card structure: each domain shows **Tools to build** (the sketch concepts — the menu),
+> **Shipping now** (real, usable tools/deployments today — the proof), and **Go deeper** (reading:
+> design sketches, concepts, essays). Visual presentation of the two link groups = Phase 2 design.
+
+### Card 1 — Cognitive sovereignty · *Angels on the shoulder →*
+AI that works for you, not on you: helping you learn, decide, and act on your own considered values.
+- **Tools to build:** Guardian Angels · Deep Briefing (an AI chief of staff) · Reflection
+  Scaffolding · Aligned Recommenders
+- **Shipping now:** _[needs owner confirmation — candidate: Elicit? a personalised-tutoring tool?]_
+- **Go deeper:** Forethought, "Angels on the shoulder" · Forethought, "AI for decision advice" ·
+  Gwern, "Guardian Angels"
+
+### Card 2 — A shared reality we can trust · *Collective epistemics →*
+Repairing the information commons so honesty out-competes noise and manipulation.
+- **Tools to build:** Community Notes for Everything · Reliability Tracking · Provenance Tracing ·
+  Epistemic Virtue Evals
+- **Shipping now:** X Community Notes · roastmypost
+- **Go deeper:** Forethought, "Collective epistemics" · Forethought, "AI and epistemics: the good,
+  the bad, and the ugly" · AI Resilience, "Resilient epistemic ecosystems"
+
+### Card 3 — Clear sight · *Strategic awareness →*
+Cheap, widely shared foresight, so we meet what's coming with eyes open.
+- **Tools to build:** Ambient Superforecasting · Scenario Planning on Tap · Automated OSINT
+- **Shipping now:** Metaculus · Manifold / prediction markets
+- **Go deeper:** Forethought, "Tools for strategic awareness"
+
+### Card 4 — Coordination that was impossible before · *Defence-favoured coordination tech →*
+Tools that help groups make and keep agreements, designed to favour cooperation over coercion.
+- **Tools to build:** Automated Negotiation · Arbitrarily Easy Arbitration · Fast Facilitation ·
+  AI Delegates
+- **Shipping now:** Polis · Habermas Machine (DeepMind)
+- **Go deeper:** Forethought, "Defence-favoured coordination tech" · Forethought, "Moral public
+  goods are a big deal"
 
 ## Section 4 — Funders & the broader push  `TODO`
 
