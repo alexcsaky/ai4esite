@@ -6,18 +6,21 @@
 
 ---
 
-## 1. The house style — "The Working Sketchbook"
+## 1. The house style — Architectural concept sketch  ✅ LOCKED
 
-Every sketch looks like a page from **one optimistic builder's field notebook** — ideas in progress,
-a better future being figured out. Warm, human, hopeful; deliberately not parchment-manifesto and not
-glossy-AI.
+**Decided (bake-off winner).** Every sketch is a **confident architectural concept sketch** — the
+assured hand of an experienced architect's vision drawing. Builder-y, aspirational, grown-up, warm.
+Calibrate to *controlled and a little resolved*, **not** frantic scribble (the round-2 bridge sketch
+is the reference for the right level of finish; the round-1 sphere was a touch too loose). Working
+references live in `docs/design/style-tests/` and the first two real assets in
+`assets/sketches/domains/`.
 
 **Constants across every sketch (never vary these):**
-- **Medium:** loose but confident pen-and-ink line drawing with selective watercolour spot-wash,
-  with an **architectural, considered sensibility**. Line art first.
-- **Line:** warm walnut-black ink `#2B2620`, assured single/lightly-varied weight, genuinely
-  hand-inked with a few visible construction guide-lines and open corners, **but precise and
-  grown-up, never cute, childish or storybook**. No cross-hatching, no shading, no gradients.
+- **Medium:** a confident architectural concept sketch — controlled, economical perspective linework
+  with selective light watercolour-style washes. Builder-like, considered.
+- **Line:** warm walnut-black ink `#2B2620`, assured and deliberate, with a few light construction /
+  vanishing-line guides and a clear sense of structure, space and human scale. **Controlled, not
+  frantic scribble; precise and grown-up, never cute, childish or storybook.** No heavy shading.
 - **Colour:** sparse and intentional. Per image use the ink **plus at most two** washes from the
   fixed palette below; lots of empty space. Washes loose and granular, may spill past lines.
 - **Background:** **transparent** (gpt-image-2 / the ChatGPT image UI can export transparent PNGs).
@@ -83,20 +86,19 @@ fallback only for any off-white scans Alex might hand-draw.
 
 ## 3. ⭐ Reusable style preamble (prepend verbatim to every prompt)
 
-> **A loose but confident hand-drawn pen-and-ink sketch from a single illustrator's notebook, with an
-> architectural, considered sensibility. Assured single-weight ink lines in warm black-walnut
-> (#2B2620), genuinely hand-inked with a few visible construction guide-lines and open corners, but
-> precise and grown-up, never cute, childish or storybook. Flat and matte: NO shading, NO gradients,
-> NO cross-hatching, line art only. Selective loose watercolour spot-wash on only one or two
-> elements, drawn ONLY from this palette: terracotta #BD6A3A, honey-ochre #D9A441, sage-green
-> #7E8B5A, and a dusty-teal #3E7C84 used only for clarity/insight elements; granular washes that may
-> spill slightly past the lines, with lots of empty space. TRANSPARENT background: no background
-> fill, no scene, no border, no frame. Generous negative space, centered subject. Any people are
-> adult with realistic proportions and minimal facial detail, drawn with restraint and dignity. Any
-> AI is drawn as a small, refined, clearly mechanical robot, characterful but never cute or baby-like.
-> Sophisticated and quietly inspiring, credible to engineers and builders. Avoid: photorealism, 3D,
-> glossy or smooth digital rendering, drop shadows, vignette, childish or storybook style, chibi,
-> mascots, watermark, unwanted text. Subject for THIS image:**  *[subject clause below]*
+> **A confident architectural concept sketch in the assured hand of an experienced architect's vision
+> drawing. CONTROLLED, economical perspective linework in warm black-walnut (#2B2620): deliberate
+> confident strokes, NOT frantic scribble, with a few light construction and vanishing-line guides
+> and a clear sense of structure, space and human scale. Restrained, considered, builder-like.
+> Selective light watercolour-style washes drawn only from: terracotta #BD6A3A, honey-ochre #D9A441,
+> sage-green #7E8B5A, dusty-teal #3E7C84 (teal for clarity/insight); used sparingly with lots of
+> clean white space. Flat washes, NO heavy shading, NO 3D CGI, NO photographic rendering. Transparent
+> background, no border, no frame, no full sky fill. Generous negative space, balanced composition.
+> Any people are adult scale-figures drawn with restraint; any AI is a small, refined, clearly
+> mechanical robot, never cute. Aspirational, visionary, grown-up, credible to engineers and
+> builders. Avoid: frantic scribble, messy overlapping chaos, photorealism, glossy CGI, drop shadows,
+> childish or storybook style, mascots, watermark, unwanted text. Subject for THIS image:**
+> *[subject clause below]*
 
 ---
 

@@ -40,13 +40,17 @@ hopeful world), warm but fresh, with our own palette pulled from Alex's artwork.
 Workflow: Alex sketches → AI image model tidies/colours → drops into `assets/sketches/` (see that
 folder's README) → site picks them up.
 
-## Sketch style + prompts
-Locked: **ink + selective watercolour wash**, **blended** subjects (people-led where it warms the
-story, object/scene-led where conceptual). House style "The Working Sketchbook", fixed palette,
-recurring motifs (sprout / warm light / insight sparks / dotted connectors / "unfinished" device),
-and a paired human + **gpt-image-2** prompt for every sketch live in
-[`sketch-style-bible.md`](./sketch-style-bible.md). Note: gpt-image-2 can't output transparent
-backgrounds, so all sketches are flat off-white PNGs masked with `multiply` (validated in the sandbox).
+## Sketch style + prompts  ✅ house style LOCKED
+**House style = architectural concept sketch** (bake-off winner over technical/patent, mid-century,
+risograph, ligne-claire, constructivist). Confident builder-y vision-drawing line + selective light
+washes; calibrate to *controlled, a little resolved*, not frantic scribble. Fixed palette
+(terracotta/honey/sage/teal + walnut ink), AI always drawn as a small refined robot, transparent
+PNGs (Alex's UI supports it; page supplies paper texture). Full spec + the gpt-image-2 preamble +
+per-sketch prompts in [`sketch-style-bible.md`](./sketch-style-bible.md); bake-off history in
+`style-tests.md` / `style-tests-round2.md`.
+
+**Done so far:** 2 of 4 domain sketches generated and promoted to `assets/sketches/domains/`
+(cognitive-sovereignty, coordination). Remaining: shared-reality, clear-sight, hero, spots.
 
 ## Open / to-derive
 - **Palette:** provisional warm tones (now also the bible palette); confirm/adjust against Alex's
