@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wiser Societies — Concept 21 · Dialogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4ede0; --ai:#fffbf3; --you:#bd6a3a; --ink:#2a2118; --dim:#766a58; --line:#e3d8c4;
+    --terra:#bd6a3a; --teal:#3e7c84; --honey:#cf9a3a; --sage:#7e8b5a;
+    --display:"Fraunces",Georgia,serif; --body:"Hanken Grotesk",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .chatwrap{max-width:760px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:rgba(244,237,224,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;padding:12px 20px}
+  .who{display:flex;align-items:center;gap:11px}
+  .av{width:38px;height:38px;flex:0 0 38px}
+  .who .nm{font-weight:700;font-size:.98rem;line-height:1.1}
+  .who .st{font-size:.74rem;color:var(--teal);display:flex;align-items:center;gap:5px}
+  .who .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(62,124,132,.5);animation:live 2s infinite}
+  @keyframes live{0%{box-shadow:0 0 0 0 rgba(62,124,132,.5)}70%{box-shadow:0 0 0 7px rgba(62,124,132,0)}}
+  .join{background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:.85rem;padding:9px 16px;border-radius:999px}.join:hover{background:var(--terra)}
+  /* conversation */
+  .convo{padding:30px 0 60px;display:flex;flex-direction:column;gap:16px}
+  .msg{display:flex;gap:12px;max-width:88%;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .msg.in{opacity:1;transform:none}
+  .msg .avatar{width:34px;height:34px;flex:0 0 34px;margin-top:2px}
+  .bubble{background:var(--ai);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:14px 18px;box-shadow:0 4px 14px rgba(42,33,24,.04)}
+  .msg.you{align-self:flex-end;flex-direction:row-reverse}
+  .msg.you .bubble{background:var(--you);color:#fff;border-color:var(--you);border-radius:18px 6px 18px 18px;font-weight:500}
+  .bubble h1{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.08;margin:2px 0 8px}
+  .bubble p+p{margin-top:10px}
+  .bubble .big{font-family:var(--display);font-size:1.15rem}
+  .plist{list-style:none;margin:10px 0 2px;display:grid;gap:8px}
+  .plist li{padding-left:22px;position:relative;font-size:.97rem}
+  .plist li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--terra)}
+  .plist li:nth-child(2)::before{background:var(--teal)}.plist li:nth-child(3)::before{background:var(--honey)}.plist li:nth-child(4)::before{background:var(--sage)}
+  .plist li b{font-weight:700}
+  /* field cards inside a bubble */
+  .fcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .fc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .fc img{width:100%;height:78px;object-fit:cover;display:block}
+  .fc .t{padding:8px 10px}
+  .fc .t b{font-size:.82rem;display:block;line-height:1.1}
+  .fc .t span{font-size:.72rem;color:var(--dim)}
+  /* typing indicator */
+  .typing{display:flex;gap:4px;padding:14px 18px;background:var(--ai);border:1px solid var(--line);border-radius:6px 18px 18px 18px;width:fit-content}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  /* quick replies + form */
+  .replies{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:2px}
+  .replies button{font-family:var(--body);font-weight:600;font-size:.86rem;background:transparent;border:1.5px solid var(--you);color:var(--you);padding:8px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+  .replies button:hover{background:var(--you);color:#fff}
+  .cform{display:grid;gap:10px;margin-top:10px}
+  .cform .l{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cform input,.cform select,.cform textarea{font-family:var(--body);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:.92rem;width:100%;color:var(--ink)}
+  .cform textarea{min-height:62px;resize:vertical}
+  .cform button{background:var(--terra);color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;font-family:var(--body);cursor:pointer}
+  .cform button:hover{background:#a8572b}
+  .composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:16px 0 18px}
+  .composer .box{display:flex;gap:10px;align-items:center;background:var(--ai);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 18px;max-width:760px;margin:0 auto;box-shadow:0 8px 24px rgba(42,33,24,.07)}
+  .composer input{flex:1;border:none;background:transparent;font-family:var(--body);font-size:.95rem;outline:none;color:var(--ink)}
+  .composer .send{background:var(--terra);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+  @media(max-width:560px){.fcards{grid-template-columns:1fr}.msg{max-width:96%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="bot"><rect x="6" y="9" width="22" height="18" rx="6" fill="#2a2118"/><circle cx="14" cy="18" r="2.4" fill="#cf9a3a"/><circle cx="20" cy="18" r="2.4" fill="#cf9a3a"/><rect x="15.4" y="3" width="3.2" height="6" rx="1.5" fill="#bd6a3a"/><circle cx="17" cy="3" r="2.4" fill="#bd6a3a"/><rect x="11" y="26" width="12" height="2.4" rx="1.2" fill="#3e7c84"/></g>
+</defs></svg>
+
+<header><div class="bar">
+  <div class="who"><svg class="av" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fffbf3"/><use href="#bot" transform="translate(0.5 1)"/></svg><div><div class="nm">Wiser Societies</div><div class="st">a wiser AI, online</div></div></div>
+  <a class="join" href="#" onclick="jumpJoin();return false">Join the community</a>
+</div></header>
+
+<div class="chatwrap"><div class="convo" id="convo">
+  <div class="msg ai"><svg class="avatar" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fffbf3" stroke="#e3d8c4"/><use href="#bot"/></svg>
+    <div class="bubble"><h1>Build the tools for a wiser civilisation.</h1><p>Hello. I'm the kind of AI this project is about — one that helps you think, rather than thinking for you. The same technology that could drown the world in noise can be the best thing that ever happened to how we decide and cooperate. Want the short version?</p></div></div>
+
+  <div class="msg you"><div class="bubble">Go on — why does this matter now?</div></div>
+
+  <div class="msg ai"><svg class="avatar" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fffbf3" stroke="#e3d8c4"/><use href="#bot"/></svg>
+    <div class="bubble"><p class="big">It's <b>far more than productivity.</b></p><p>Today I'm mostly used to speed up emails and code. But I could help us forecast more accurately, reason more clearly, and coordinate across divides we've never crossed. Four capabilities, each making the others stronger:</p>
+      <ul class="plist"><li><b>Cognitive sovereignty</b> — think for yourself, not be thought for.</li><li><b>A shared reality we can trust</b> — truth out-travels falsehood.</li><li><b>Clear sight</b> — foresight on tap, not luck.</li><li><b>Coordination once impossible</b> — agreements that hold.</li></ul></div></div>
+
+  <div class="msg you"><div class="bubble">Okay — show me what actually needs building.</div></div>
+
+  <div class="msg ai"><svg class="avatar" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fffbf3" stroke="#e3d8c4"/><use href="#bot"/></svg>
+    <div class="bubble"><p>A whole field is waiting to be built. Four domains, the tools each needs, and who's already building:</p>
+      <div class="fcards">
+        <div class="fc"><img src="/web/public/sketches/domains/cognitive-sovereignty.png" alt=""><div class="t"><b>Cognitive sovereignty</b><span>Guardian Angels · Deep Briefing · Reflection Scaffolding</span></div></div>
+        <div class="fc"><img src="/web/public/sketches/domains/shared-reality.png" alt=""><div class="t"><b>A shared reality we can trust</b><span>Community Notes for Everything · Reliability Tracking</span></div></div>
+        <div class="fc"><img src="/web/public/sketches/domains/clear-sight.png" alt=""><div class="t"><b>Clear sight</b><span>Ambient Superforecasting · Scenario Planning · OSINT</span></div></div>
+        <div class="fc"><img src="/web/public/sketches/domains/coordination.png" alt=""><div class="t"><b>Coordination once impossible</b><span>Automated Negotiation · Fast Facilitation · AI Delegates</span></div></div>
+      </div>
+      <p style="margin-top:10px">Some are shipping (X Community Notes, Metaculus, Polis); some are wide open. <b>Which one will you build?</b></p></div></div>
+
+  <div class="msg you"><div class="bubble">I'm in. How do I help?</div></div>
+
+  <div class="msg ai"><svg class="avatar" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fffbf3" stroke="#e3d8c4"/><use href="#bot"/></svg>
+    <div class="bubble"><p>You won't be building alone — funders are keen, researchers are mapping the problems, and a community is forming. Tell me a little about you and I'll pass it on. We read every application personally.</p>
+      <form class="cform" id="join" onsubmit="this.innerHTML='<p class=big>Thank you — you\\'re in the queue. We read every application personally and will be in touch.</p>';return false">
+        <div class="l"><input placeholder="Name" required><input placeholder="Email" type="email" required></div>
+        <input placeholder="LinkedIn or site">
+        <select><option>I am a…</option><option>Builder / Founder</option><option>Researcher</option><option>Funder</option><option>Just interested</option></select>
+        <textarea placeholder="Why are you drawn to this?"></textarea>
+        <button type="submit">Request to join →</button>
+      </form></div></div>
+</div></div>
+
+<div class="composer"><div class="box">
+  <input placeholder="Ask the wiser AI anything…" aria-label="message">
+  <button class="send" onclick="jumpJoin()" title="Join">➔</button>
+</div></div>
+
+<script>
+  // reveal the conversation one message at a time, with a typing pause before AI replies
+  var msgs=[].slice.call(document.querySelectorAll('.convo .msg'));
+  var i=0;
+  function step(){
+    if(i>=msgs.length)return;
+    var m=msgs[i];
+    var delay=m.classList.contains('you')?420:760;
+    if(m.classList.contains('ai')&&i>0){
+      // show typing dots first
+      var t=document.createElement('div');t.className='msg ai';t.innerHTML='<svg class="avatar" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fffbf3" stroke="#e3d8c4"/><use href="#bot"/></svg><div class="typing"><i></i><i></i><i></i></div>';
+      m.parentNode.insertBefore(t,m);requestAnimationFrame(function(){t.classList.add('in')});
+      setTimeout(function(){t.remove();m.classList.add('in');i++;setTimeout(step,delay)},900);
+    } else {
+      requestAnimationFrame(function(){m.classList.add('in')});i++;setTimeout(step,delay);
+    }
+  }
+  setTimeout(step,350);
+  function jumpJoin(){document.querySelectorAll('.msg').forEach(function(m){m.classList.add('in')});document.getElementById('join').scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>

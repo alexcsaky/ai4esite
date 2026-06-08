@@ -306,3 +306,26 @@ Deliberately unconventional, far from everything prior:
     glowing blob-cells, "tools to grow / taken root / which will you grow?".
 20. **Legal Tender** (`20-legal-tender.html`) — engraved **banknote** of a wiser state: guilloché
     texture, wax seal, serial numbers, the field in four "denominations · redeemable for".
+
+### Round-4 verdict (Alex)
+Liked the wild cards broadly ("these are awesome"). Asked for even more — wackier, conceptual, and
+now with **animation / interactivity** welcome.
+
+## Exploration round 5 — kinetic & interactive
+**Gallery:** `docs/design/concepts/index.html` · **Screenshots:** `build-screens/concept-21..25.png`
+(static frames only — the motion is the point; open them live)
+
+The concept itself moves:
+
+21. **Dialogue** (`21-dialogue.html`) — the site is a **conversation** with a wise AI (the refined
+    robot): typewriter reveal, message bubbles, the field map delivered in-chat, the join form as
+    the AI's final message.
+22. **Murmuration** (`22-murmuration.html`) — a live **boids flocking** canvas across a dusk sky;
+    coordination with no leader, made literal.
+23. **The Mechanism** (`23-mechanism.html`) — working **clockwork**: interlocking brass gears that
+    turn (CSS), each domain a cog with its sketch in the hub. (Gears use `currentColor` so the fills
+    survive `<use>` shadow trees.)
+24. **Broadcast 2035** (`24-broadcast.html`) — a **dispatch from a wiser future** with a live news
+    **ticker** + chyron lower-thirds; framed clearly as aspirational, not claimed.
+25. **Kinetic Manifesto** (`25-kinetic.html`) — Jenny-Holzer-style scrolling **LED truisms** on
+    black (multiple counter-moving marquees); the manifesto as moving light.

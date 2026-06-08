@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wiser Societies — Concept 24 · Broadcast 2035</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,500;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4f0e6; --card:#fbf8f0; --ink:#17150f; --dim:#6f685a; --line:#e0dac9;
+    --red:#b6322a; --blue:#1f5e8a; --amber:#cf9a2f; --green:#3f7d57;
+    --sans:"Hanken Grotesk",system-ui,sans-serif; --serif:"Spectral",Georgia,serif; --mono:"Spline Sans Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+  /* live ticker */
+  .ticker{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:0;overflow:hidden;font-family:var(--mono);font-size:.78rem;position:sticky;top:0;z-index:50}
+  .ticker .live{background:var(--red);color:#fff;font-weight:700;letter-spacing:.1em;padding:8px 14px;display:flex;align-items:center;gap:7px;flex:0 0 auto;z-index:2}
+  .ticker .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .ticker .track{display:inline-flex;white-space:nowrap;animation:scroll 38s linear infinite}
+  .ticker .track span{padding:8px 26px;position:relative}
+  .ticker .track span::before{content:"●";color:var(--amber);margin-right:24px;font-size:.6em;vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+  /* masthead */
+  header{border-bottom:2px solid var(--ink);background:var(--paper)}
+  .mast{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.6rem;letter-spacing:-.01em}
+  .brand b{color:var(--red)}
+  .mast .nav{display:flex;gap:22px;align-items:center}
+  .mast .nav a{font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);text-decoration:none;font-weight:600}.mast .nav a:hover{color:var(--ink)}
+  .mast .join{background:var(--red);color:#fff;padding:9px 16px;text-decoration:none;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}.mast .join:hover{background:var(--ink)}
+  .dateline{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:center;padding:6px 0;border-bottom:1px solid var(--line)}
+  /* hero broadcast */
+  .lead{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;padding:38px 0 28px;align-items:center}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--blue);padding:5px 12px}
+  .lead h1{font-weight:800;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:.98;letter-spacing:-.025em;margin:14px 0}
+  .lead .stand{font-family:var(--serif);font-size:1.28rem;color:#2e2a20;max-width:34ch;font-style:italic}
+  .lead .note{margin-top:14px;font-size:.98rem;color:var(--dim);max-width:42ch}
+  .hbtns{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;align-items:center}
+  .b1{background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:13px 24px;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em}.b1:hover{background:var(--red)}
+  .b2{text-decoration:none;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em;border-bottom:2px solid var(--ink);padding-bottom:3px}.b2:hover{color:var(--red)}
+  .still{position:relative;border:1px solid var(--line);background:#000}
+  .still img{width:100%;display:block;opacity:.96}
+  .chyron{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:30px 14px 12px}
+  .chyron .l1{background:var(--red);color:#fff;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;display:inline-block}
+  .chyron .l2{color:#fff;font-family:var(--serif);font-size:1.04rem;margin-top:6px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  /* bulletins band */
+  .band{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--card)}
+  .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:18px 22px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .stat .v{font-family:var(--serif);font-weight:600;font-size:1.16rem;margin-top:3px}
+  /* sections */
+  section{padding:42px 0}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.7rem);letter-spacing:-.02em;line-height:1.0;margin-top:8px}
+  .body{font-size:1.06rem;color:#2e2a20;max-width:64ch;margin-top:12px}
+  .turning{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .tn{border-top:3px solid var(--ink);padding-top:14px}
+  .tn:nth-child(1){border-color:var(--red)}.tn:nth-child(2){border-color:var(--blue)}.tn:nth-child(3){border-color:var(--amber)}.tn:nth-child(4){border-color:var(--green)}
+  .tn .yr{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+  .tn h3{font-weight:700;font-size:1.08rem;margin:6px 0 6px;line-height:1.1}
+  .tn p{font-size:.9rem;color:var(--dim)}
+  /* dispatches (field) */
+  .dispatch{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .dispatch .photo{position:relative;border:1px solid var(--line)}
+  .dispatch .photo img{width:100%;display:block}
+  .dispatch .photo .cap{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;padding:3px 7px}
+  .dispatch .dl{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+  .dispatch h3{font-weight:800;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.0;margin:5px 0 8px;letter-spacing:-.01em}
+  .dispatch .dek{font-size:1rem;color:#2e2a20;max-width:60ch}
+  .dispatch .built{font-family:var(--mono);font-size:.8rem;color:var(--ink);margin-top:10px}.dispatch .built b{color:var(--dim)}
+  .dispatch .now{font-size:.86rem;color:var(--dim);margin-top:5px}
+  .closing{text-align:center;padding:40px 0}.closing h2{font-size:clamp(2rem,5vw,3.4rem)}.closing .u{color:var(--red)}
+  .standfirst-note{text-align:center;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#2e2a20;max-width:54ch;margin:0 auto}
+  /* call */
+  .call{border-top:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+  .call .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .call h2{color:#fff}.call p{color:#cbc5b6;margin-top:12px}
+  .cform{display:grid;gap:11px}
+  .cform .l{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .cform input,.cform select,.cform textarea{font-family:var(--sans);background:rgba(255,255,255,.05);border:1px solid #38342b;color:var(--paper);padding:12px 14px;font-size:.95rem;width:100%}
+  .cform textarea{min-height:70px;resize:vertical}
+  .cform button{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--red);color:#fff;border:none;padding:14px;cursor:pointer;font-size:.9rem}.cform button:hover{background:var(--paper);color:var(--ink)}
+  footer{padding:24px 0;font-family:var(--mono);font-size:.72rem;color:var(--dim);text-align:center;border-top:1px solid var(--line)}
+  @media(max-width:880px){.lead,.call .grid{grid-template-columns:1fr}.band .wrap{grid-template-columns:1fr 1fr}.turning{grid-template-columns:1fr 1fr}.dispatch{grid-template-columns:1fr}.mast .nav a:not(.join){display:none}}
+</style>
+</head>
+<body>
+<div class="ticker">
+  <span class="live">● LIVE · 2035</span>
+  <div class="track">
+    <span>Forecasting now as common as weather reports</span><span>Community Notes spread to every platform; trust ticks up</span><span>AI "guardian angels" help millions decide for themselves</span><span>Citizens' assemblies strike deals once thought impossible</span><span>A calmer, more sensible decade — built, not given</span>
+    <span>Forecasting now as common as weather reports</span><span>Community Notes spread to every platform; trust ticks up</span><span>AI "guardian angels" help millions decide for themselves</span><span>Citizens' assemblies strike deals once thought impossible</span><span>A calmer, more sensible decade — built, not given</span>
+  </div>
+</div>
+<header>
+  <div class="wrap mast">
+    <div class="brand">The Wiser <b>Dispatch</b></div>
+    <nav class="nav"><a href="#vision">Vision</a><a href="#field">The Field</a><a href="#read">Resources</a><a class="join" href="#join">Join the community</a></nav>
+  </div>
+</header>
+<div class="dateline">Transmission from 2035 · the future we're building toward · it starts now</div>
+
+<div class="wrap">
+  <section class="lead">
+    <div>
+      <span class="tag">Dispatch · the decade we chose to build</span>
+      <h1>We built the tools for a wiser civilisation.</h1>
+      <p class="stand">The same AI that could have drowned the world in noise became the best thing that ever happened to how we think, decide, and cooperate.</p>
+      <p class="note">This bulletin is from the future we're trying to reach — not a prophecy, an invitation. None of it builds itself. It starts with the people reading this, now.</p>
+      <div class="hbtns"><a class="b1" href="#join">Join the community</a><a class="b2" href="#field">See the dispatches ↓</a></div>
+    </div>
+    <div class="still"><img src="/web/public/sketches/hero/hero-light.png" alt="">
+      <div class="chyron"><span class="l1">Live · est. now</span><div class="l2">An abundant civilisation, under construction</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="band"><div class="wrap">
+  <div class="stat"><div class="k">Domains opened</div><div class="v">Four, and counting</div></div>
+  <div class="stat"><div class="k">Tools in build</div><div class="v">Fifteen-plus</div></div>
+  <div class="stat"><div class="k">Cost of entry</div><div class="v">A willingness to build</div></div>
+  <div class="stat"><div class="k">Coalition</div><div class="v">Proferra · Forethought</div></div>
+</div></div>
+
+<div class="wrap">
+  <section id="vision">
+    <span class="kicker">Background · why this, why now</span>
+    <h2>Far more than productivity</h2>
+    <p class="body">Back in our present, near-term AI is mostly used to speed up emails and code. The same technology could help us forecast more accurately, reason more clearly, and coordinate across divides we've never crossed. Here is how the decade turned:</p>
+    <div class="turning">
+      <div class="tn"><div class="yr">Turning point I</div><h3>Cognitive sovereignty</h3><p>AI that helps you think for yourself instead of thinking for you.</p></div>
+      <div class="tn"><div class="yr">Turning point II</div><h3>A shared reality we can trust</h3><p>Truth began to out-travel falsehood.</p></div>
+      <div class="tn"><div class="yr">Turning point III</div><h3>Clear sight</h3><p>Foresight on tap; we navigated by sight, not luck.</p></div>
+      <div class="tn"><div class="yr">Turning point IV</div><h3>Coordination once impossible</h3><p>Agreements that finally held.</p></div>
+    </div>
+  </section>
+
+  <section id="field">
+    <span class="kicker">Dispatches from the field</span>
+    <h2>A whole field that was waiting to be built</h2>
+    <div class="dispatch">
+      <div class="photo"><img src="/web/public/sketches/domains/cognitive-sovereignty.png" alt=""><span class="cap">FILE 01 · ANGELS ON THE SHOULDER</span></div>
+      <div><div class="dl">Datelined — the decade ahead</div><h3>Cognitive sovereignty arrives on every desk</h3><p class="dek">AI that works for you, not on you: helping you learn, decide, and act on your own considered values.</p>
+        <p class="built"><b>What was built →</b> Guardian Angels · Deep Briefing · Reflection Scaffolding · Aligned Recommenders</p><p class="now">Filed today: wide open — building here? Get in touch.</p></div>
+    </div>
+    <div class="dispatch">
+      <div class="photo"><img src="/web/public/sketches/domains/shared-reality.png" alt=""><span class="cap">FILE 02 · COLLECTIVE EPISTEMICS</span></div>
+      <div><div class="dl">Datelined — the decade ahead</div><h3>A shared reality, repaired</h3><p class="dek">Repairing the information commons so honesty out-competes noise and manipulation.</p>
+        <p class="built"><b>What was built →</b> Community Notes for Everything · Reliability Tracking · Provenance Tracing · Epistemic Virtue Evals</p><p class="now">Filed today: X Community Notes · roastmypost.</p></div>
+    </div>
+    <div class="dispatch">
+      <div class="photo"><img src="/web/public/sketches/domains/clear-sight.png" alt=""><span class="cap">FILE 03 · STRATEGIC AWARENESS</span></div>
+      <div><div class="dl">Datelined — the decade ahead</div><h3>Foresight becomes a public utility</h3><p class="dek">Cheap, widely shared foresight, so we met what was coming with eyes open.</p>
+        <p class="built"><b>What was built →</b> Ambient Superforecasting · Scenario Planning on Tap · Automated OSINT</p><p class="now">Filed today: Metaculus · Manifold.</p></div>
+    </div>
+    <div class="dispatch">
+      <div class="photo"><img src="/web/public/sketches/domains/coordination.png" alt=""><span class="cap">FILE 04 · DEFENCE-FAVOURED COORDINATION</span></div>
+      <div><div class="dl">Datelined — the decade ahead</div><h3>Agreements that finally held</h3><p class="dek">Tools that helped groups make and keep agreements, favouring cooperation over coercion.</p>
+        <p class="built"><b>What was built →</b> Automated Negotiation · Arbitrarily Easy Arbitration · Fast Facilitation · AI Delegates</p><p class="now">Filed today: Polis · Habermas Machine · Chord.</p></div>
+    </div>
+    <div class="closing"><p class="standfirst-note">Every one of these is a headline we can still write. <strong>Which one will <span class="u">you</span> build?</strong></p></div>
+  </section>
+
+  <section>
+    <span class="kicker">Editorial · the broader push</span>
+    <h2>You won't be building alone</h2>
+    <p class="body">Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. We connect the builders with the ideas, and the support to make them real.</p>
+    <div class="hbtns" style="margin-top:18px"><a class="b1" href="#join">Just join the community</a></div>
+  </section>
+</div>
+
+<section class="call" id="join" style="padding:50px 0"><div class="wrap grid">
+  <div><span class="kicker" style="color:#e88">The call</span><h2 style="color:#fff;margin-top:8px">What will you build?</h2>
+    <p>The tools for a wiser civilisation won't build themselves. File your interest — tell us who you are and why you're drawn to this. We read every application personally.</p></div>
+  <form class="cform" onsubmit="this.innerHTML='<p style=color:#e7e0cf>Filed. Thank you for registering your interest — we read every application personally.</p>';return false">
+    <div class="l"><input placeholder="Name" required><input placeholder="Email" type="email" required></div>
+    <input placeholder="LinkedIn or site">
+    <select><option>I am a…</option><option>Builder / Founder</option><option>Researcher</option><option>Funder</option><option>Just interested</option></select>
+    <textarea placeholder="Why are you interested?"></textarea>
+    <button type="submit">Request to join</button>
+  </form>
+</div></section>
+<footer>THE WISER DISPATCH · a transmission from the future we're building · PROFERRA × FORETHOUGHT</footer>
+</body>
+</html>

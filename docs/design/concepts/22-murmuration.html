@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wiser Societies — Concept 22 · Murmuration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4ece0; --ink:#251c12; --dim:#766a58; --line:#e2d7c3;
+    --terra:#bd6a3a; --plum:#5b4a72; --amber:#e0976a; --teal:#3e7c84;
+    --display:"Fraunces",Georgia,serif; --body:"Hanken Grotesk",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 30px}
+  .ey{font-family:var(--body);font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.05}
+  /* header */
+  header{position:absolute;inset:0 0 auto;z-index:20}
+  .bar{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:20px 30px}
+  .word{font-family:var(--display);font-weight:600;font-size:1.2rem;color:#fff}
+  .hnav{display:flex;gap:24px;align-items:center}
+  .hnav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.9rem}.hnav a:hover{color:#fff}
+  .join{background:#fff;color:var(--ink);padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.86rem}.join:hover{background:var(--amber);color:#fff}
+  /* hero sky */
+  .sky{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;
+    background:linear-gradient(180deg,#2b2750 0%,#5b4a72 38%,#b0708a 64%,#e0976a 86%,#f0c184 100%)}
+  #flock{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .sky .copy{position:relative;z-index:3;color:#fff;max-width:36ch}
+  .sky h1{font-size:clamp(2.8rem,6.6vw,5.4rem);color:#fff;margin:14px 0;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+  .sky h1 em{font-style:italic;color:#ffe2b8}
+  .sky p{font-size:1.2rem;color:rgba(255,255,255,.92);max-width:40ch}
+  .sky .ey{color:#ffd9ad}
+  .hbtns{display:flex;gap:16px;margin-top:28px;align-items:center;flex-wrap:wrap}
+  .b1{background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:13px 26px;border-radius:999px}.b1:hover{background:var(--amber);color:#fff}
+  .b2{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px}.b2:hover{border-color:#fff}
+  .skynote{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:.82rem;z-index:3;font-style:italic;font-family:var(--display)}
+  /* sections */
+  section{padding:56px 0}
+  h2{font-size:clamp(1.9rem,3.8vw,2.8rem)}
+  .lead{font-size:1.12rem;color:#43382a;max-width:64ch;margin-top:12px}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .pl{background:#fbf6ec;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .pl .n{font-family:var(--display);font-weight:600;font-size:1.5rem;color:var(--terra)}
+  .pl:nth-child(2) .n{color:var(--teal)}.pl:nth-child(3) .n{color:#c08a2f}.pl:nth-child(4) .n{color:#7e8b5a}
+  .pl h3{font-size:1.12rem;margin:8px 0 7px;line-height:1.1}.pl p{font-size:.9rem;color:var(--dim)}
+  /* field — flocks */
+  .domain{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+  .domain.flip .art{order:2}
+  .art{position:relative;display:flex;justify-content:center}
+  .art img{width:100%;max-width:400px;display:block;filter:drop-shadow(0 20px 44px rgba(37,28,18,.12))}
+  .cl{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+  .domain h3{font-size:clamp(1.8rem,3.4vw,2.5rem);margin:8px 0 12px}
+  .domain .dek{color:#43382a;font-size:1.06rem;max-width:44ch}
+  .gl{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:20px 0 9px}
+  .pills{display:flex;flex-wrap:wrap;gap:9px}.pills span{background:#fbf6ec;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem}
+  .ship{color:var(--dim);font-size:.94rem;margin-top:12px}.ship b{color:var(--ink)}
+  .closing{text-align:center;padding:46px 0}.closing em{font-style:italic;color:var(--terra)}
+  /* call */
+  .call{background:linear-gradient(180deg,#5b4a72,#b0708a);color:#fff;border-radius:28px;margin:10px 0 30px;padding:50px}
+  .call .grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+  .call h2{color:#fff}.call p{color:rgba(255,255,255,.9);margin-top:12px}
+  .cform{background:rgba(255,255,255,.94);border-radius:18px;padding:22px;display:grid;gap:11px}
+  .cform .l{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .cform input,.cform select,.cform textarea{font-family:var(--body);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;width:100%;color:var(--ink)}
+  .cform textarea{min-height:72px;resize:vertical}
+  .cform button{background:var(--terra);color:#fff;border:none;border-radius:10px;padding:14px;font-weight:700;cursor:pointer;font-family:var(--body)}.cform button:hover{background:#a8572b}
+  footer{text-align:center;padding:30px 0;color:var(--dim);font-size:.9rem}footer .word{color:var(--ink);font-family:var(--display);font-size:1.2rem;margin-bottom:6px}
+  @media(max-width:880px){.hnav a:not(.join){display:none}.pillars{grid-template-columns:1fr 1fr}.domain,.domain.flip,.call .grid{grid-template-columns:1fr}.domain.flip .art{order:0}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <span class="word">Wiser Societies</span>
+  <nav class="hnav"><a href="#vision">Vision</a><a href="#field">The Field</a><a href="#read">Resources</a><a class="join" href="#join">Join the community</a></nav>
+</div></header>
+
+<section class="sky">
+  <canvas id="flock"></canvas>
+  <div class="wrap"><div class="copy">
+    <span class="ey">AI for epistemics &amp; coordination</span>
+    <h1>Build the tools for a <em>wiser</em> civilisation</h1>
+    <p>The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate. No leader, no coercion — countless minds, moving in concert.</p>
+    <div class="hbtns"><a class="b1" href="#join">Join the community</a><a class="b2" href="#field">See what needs building ↓</a></div>
+  </div></div>
+  <div class="skynote">a murmuration — thousands of birds, perfectly coordinated, with no one in charge</div>
+</section>
+
+<div class="wrap">
+  <section id="vision">
+    <span class="ey">Why this, why now</span>
+    <h2 style="margin-top:8px">Far more than productivity</h2>
+    <p class="lead">Near-term AI is mostly used to speed up emails and code. The same technology could help us forecast more accurately, reason more clearly, and coordinate across divides we've never crossed. Four capabilities, moving together:</p>
+    <div class="pillars">
+      <div class="pl"><div class="n">01</div><h3>Cognitive sovereignty</h3><p>Think for yourself, not be thought for.</p></div>
+      <div class="pl"><div class="n">02</div><h3>A shared reality we can trust</h3><p>Truth out-travels falsehood.</p></div>
+      <div class="pl"><div class="n">03</div><h3>Clear sight</h3><p>Foresight on tap, not luck.</p></div>
+      <div class="pl"><div class="n">04</div><h3>Coordination once impossible</h3><p>Agreements that hold.</p></div>
+    </div>
+  </section>
+
+  <section id="field">
+    <span class="ey">The field</span>
+    <h2 style="margin-top:8px">A whole field waiting to be built</h2>
+    <p class="lead">Four domains, the tools each needs, and who's already in flight.</p>
+    <div class="domain">
+      <div class="art"><img src="/web/public/sketches/domains/cognitive-sovereignty.png" alt=""></div>
+      <div><div class="cl">Angels on the shoulder</div><h3>Cognitive sovereignty</h3><p class="dek">AI that works for you, not on you: helping you learn, decide, and act on your own considered values.</p>
+        <div class="gl">Tools to build</div><div class="pills"><span>Guardian Angels</span><span>Deep Briefing</span><span>Reflection Scaffolding</span><span>Aligned Recommenders</span></div>
+        <p class="ship"><b>Shipping now:</b> wide open — building here? Get in touch →</p></div>
+    </div>
+    <div class="domain flip">
+      <div class="art"><img src="/web/public/sketches/domains/shared-reality.png" alt=""></div>
+      <div><div class="cl">Collective epistemics</div><h3>A shared reality we can trust</h3><p class="dek">Repairing the information commons so honesty out-competes noise and manipulation.</p>
+        <div class="gl">Tools to build</div><div class="pills"><span>Community Notes for Everything</span><span>Reliability Tracking</span><span>Provenance Tracing</span><span>Epistemic Virtue Evals</span></div>
+        <p class="ship"><b>Shipping now:</b> X Community Notes · roastmypost</p></div>
+    </div>
+    <div class="domain">
+      <div class="art"><img src="/web/public/sketches/domains/clear-sight.png" alt=""></div>
+      <div><div class="cl">Strategic awareness</div><h3>Clear sight</h3><p class="dek">Cheap, widely shared foresight, so we meet what's coming with eyes open.</p>
+        <div class="gl">Tools to build</div><div class="pills"><span>Ambient Superforecasting</span><span>Scenario Planning on Tap</span><span>Automated OSINT</span></div>
+        <p class="ship"><b>Shipping now:</b> Metaculus · Manifold</p></div>
+    </div>
+    <div class="domain flip">
+      <div class="art"><img src="/web/public/sketches/domains/coordination.png" alt=""></div>
+      <div><div class="cl">Defence-favoured coordination</div><h3>Coordination that was impossible before</h3><p class="dek">Tools that help groups make and keep agreements, designed to favour cooperation over coercion.</p>
+        <div class="gl">Tools to build</div><div class="pills"><span>Automated Negotiation</span><span>Arbitrarily Easy Arbitration</span><span>Fast Facilitation</span><span>AI Delegates</span></div>
+        <p class="ship"><b>Shipping now:</b> Polis · Habermas Machine · Chord</p></div>
+    </div>
+    <div class="closing"><h2>Which one will <em>you</em> build?</h2></div>
+  </section>
+
+  <section>
+    <div class="call" id="join"><div class="grid">
+      <div><span class="ey" style="color:#ffd9ad">The call</span><h2 style="margin-top:8px">What will you build?</h2>
+        <p>You won't be building alone — funders are keen and a community is forming. The tools for a wiser civilisation won't build themselves. Tell us who you are and why you're drawn to this.</p></div>
+      <form class="cform" onsubmit="this.innerHTML='<p style=color:var(--terra);font-weight:600>Thank you for registering your interest — we read every application personally.</p>';return false">
+        <div class="l"><input placeholder="Name" required><input placeholder="Email" type="email" required></div>
+        <input placeholder="LinkedIn or site">
+        <select><option>I am a…</option><option>Builder / Founder</option><option>Researcher</option><option>Funder</option><option>Just interested</option></select>
+        <textarea placeholder="Why are you interested?"></textarea>
+        <button type="submit">Request to join</button>
+      </form>
+    </div></div>
+  </section>
+</div>
+<footer><div class="word">Wiser Societies</div>Building the tools for a wiser civilisation · A field-building project by Proferra &amp; Forethought</footer>
+
+<script>
+  (function(){
+    var cv=document.getElementById('flock'),x=cv.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+    function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+    size();addEventListener('resize',size);
+    var N=160,b=[];
+    for(var k=0;k<N;k++)b.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2});
+    var cx=W*.62,cy=H*.5;
+    function step(){
+      cx=W*(.5+.18*Math.sin(Date.now()/4200));cy=H*(.46+.12*Math.cos(Date.now()/3600));
+      x.clearRect(0,0,W,H);
+      for(var i=0;i<N;i++){
+        var p=b[i],ax=0,ay=0,cxs=0,cys=0,sx=0,sy=0,n=0;
+        for(var j=0;j<N;j++){if(i==j)continue;var q=b[j],dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy;
+          if(d2<5200){ax+=q.vx;ay+=q.vy;cxs+=q.x;cys+=q.y;n++;if(d2<560){sx-=dx;sy-=dy;}}}
+        if(n){ax/=n;ay/=n;cxs=cxs/n-p.x;cys=cys/n-p.y;
+          p.vx+=ax*.012+cxs*.0009+sx*.05;p.vy+=ay*.012+cys*.0009+sy*.05;}
+        p.vx+=(cx-p.x)*.00035;p.vy+=(cy-p.y)*.00035;
+        var sp=Math.hypot(p.vx,p.vy),mx=2.6;if(sp>mx){p.vx=p.vx/sp*mx;p.vy=p.vy/sp*mx;}if(sp<1){p.vx=p.vx/sp*1;p.vy=p.vy/sp*1;}
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+        var a=Math.atan2(p.vy,p.vx);
+        x.save();x.translate(p.x,p.y);x.rotate(a);
+        x.fillStyle='rgba(26,18,10,.82)';x.beginPath();x.moveTo(4,0);x.lineTo(-3,2.2);x.lineTo(-3,-2.2);x.closePath();x.fill();
+        x.restore();
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+  })();
+</script>
+</body>
+</html>
