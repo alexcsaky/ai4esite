@@ -39,18 +39,17 @@ superintelligence. It's possible now. We just need the builders to make it real.
 **Pillar lead-in:** We think it is worth building toward something far more ambitious.
 
 **Pillars (four, mirroring the four field-map clusters):**
-1. **Cognitive sovereignty** — AI that helps you think for yourself instead of thinking for you.
+1. **Cognitive sovereignty** - AI that helps you think for yourself instead of thinking for you.
    Clearer reasoning, better decisions, and minds that are harder to manipulate.
-2. **A shared reality we can trust** — An information environment where truth travels faster than
+2. **A shared reality we can trust** - An information environment where truth travels faster than
    falsehood, where you can tell what's reliable and who to trust, and where bad actors find it
    harder to deceive.
-3. **Clear sight** — Forecasting, scenario-planning and sense-making on tap, so we navigate the AI
+3. **Clear sight** - Forecasting, scenario-planning and sense-making on tap, so we navigate the AI
    transition by foresight rather than by luck.
-4. **Coordination that was impossible before** — Helping groups across society build trust, find
+4. **Coordination that was impossible before** - Helping groups across society build trust, find
    agreement, and strike deals the old tools could never reach, built to favour defence over attack.
 
-**Closing line:** Get these right and they compound into something greater than any one of them: a
-more sensible world, and a new age of abundance.
+**Closing line:** Get these right and they compound into a more sensible world, and a new age of abundance.
 
 ## Section 3 — The field map  `DRAFT` (live-example links need owner confirmation)
 
@@ -89,7 +88,7 @@ Cheap, widely shared foresight, so we meet what's coming with eyes open.
 Tools that help groups make and keep agreements, designed to favour cooperation over coercion.
 - **Tools to build:** Automated Negotiation · Arbitrarily Easy Arbitration · Fast Facilitation ·
   AI Delegates
-- **Shipping now:** Polis · Habermas Machine (DeepMind)
+- **Shipping now:** Polis · Habermas Machine · Chord
 - **Go deeper:** Forethought, "Defence-favoured coordination tech" · Forethought, "Moral public
   goods are a big deal"
 
@@ -98,23 +97,23 @@ Tools that help groups make and keep agreements, designed to favour cooperation 
 **Heading:** You won't be building alone
 
 **Body:** This is a field with real momentum behind it. Funders across philanthropy and venture are
-genuinely interested in backing people who work here. Researchers are mapping the open problems. A
+very interested in backing people who work here. Researchers are mapping the open problems. A
 community is forming around the people who build.
 
 We exist to connect them: the builders with the ideas, and the support to make them real. If you're
 building something in this space, we want to help you find your collaborators, your first users, and
 your funding.
 
-**Two sub-paths (side by side):**
-- _Builders & researchers_ → Join the community
-- _Funders_ → Register your interest _(quiet EOI link)_
+**Call to action:** Builders & researchers → Join the community
 
+> Funders are approached directly/privately, not via a public CTA. Builders who want funding can
+> register interest via the footer "Funding" link (an EOI for *receiving* funding; phase 2).
 > Accuracy guardrail (spec §8): we say funders are "interested", never that money is committed; no
 > funders named publicly until confirmed.
 
 ## Section 5 — The call + inline form  `DRAFT`
 
-**Heading:** Which one will you build?
+**Heading:** What will you build?
 
 **Body:** The tools for a wiser civilisation won't build themselves. If you want to help, this is
 your invitation. Tell us a little about who you are and why you're drawn to this. The door is open,
@@ -129,5 +128,4 @@ Funder · Just interested) · Why are you interested?
 
 - **Tagline:** Building the tools for a wiser civilisation.
 - **Links:** Contact · Funding · Careers · Writing library
-- **Small print:** A field-building project, in collaboration with Forethought _(confirm wording
-  with Max)_
+- **Small print:** A field-building project by Proferra & Forethought
