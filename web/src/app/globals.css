@@ -233,10 +233,59 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  .hero-grid, .funders-grid, .call-grid { grid-template-columns: 1fr; }
-  .pillars { grid-template-columns: 1fr 1fr; }
-  .domain, .domain.flip { grid-template-columns: 1fr; }
+  .hero-grid, .funders-grid, .call-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero { padding-top: 96px; }
+  .hero-art { margin-right: 0; max-width: 460px; margin-inline: auto; }
+  .funders-art { max-width: 360px; margin-inline: auto; }
+  .domain, .domain.flip { grid-template-columns: 1fr; gap: 20px; }
   .domain.flip .art { order: 0; }
   .nav-link { display: none; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .pillar { border-right: none; border-bottom: 1px solid var(--line); padding: 22px 0; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+  .foot-brand { grid-column: 1 / -1; }
+  .foot-doodle { display: none; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 22px; }
+  .foot-wrap, .smallprint { padding-left: 22px; padding-right: 22px; }
+  .hero { padding-top: 88px; }
+  .hero-title { font-size: 2.45rem; }
+  .hero-cta { gap: 18px; }
+  .pillars { grid-template-columns: 1fr; }
+  .pillar { padding: 18px 0; }
+  .form-row { grid-template-columns: 1fr; }
+  .call-grid { gap: 36px; }
+}
+
+/* ---------- accessibility ---------- */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.call :focus-visible { outline-color: var(--honey); }
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 200;
+  background: var(--ink); color: var(--paper); padding: 10px 16px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 16px; }
+
+/* ---------- scroll-reveal (progressive enhancement, no JS) ----------
+   Unsupported browsers / reduced-motion simply show content normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .why-top, .pillars, .field-intro, .domain, .field-closing,
+    .funders-grid > *, .call-grid > *, .foot-grid {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+    @keyframes reveal-rise {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
 }

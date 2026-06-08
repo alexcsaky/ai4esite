@@ -9,12 +9,17 @@ import SiteFooter from "@/components/SiteFooter";
 export default function Home() {
   return (
     <div className="site">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SiteHeader />
-      <Hero />
-      <WhyNow />
-      <FieldMap />
-      <Funders />
-      <JoinCall />
+      <main id="main">
+        <Hero />
+        <WhyNow />
+        <FieldMap />
+        <Funders />
+        <JoinCall />
+      </main>
       <SiteFooter />
     </div>
   );

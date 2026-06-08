@@ -44,3 +44,26 @@ mockup at desktop width.
 3. Polish: scroll-reveal motion, micro-interactions, spacing/type refinements, dark-section finish.
 4. Stretch: funding EOI footer page, sketch-consistency pass, deployment prep (Vercel).
 5. Freer exploration (alternate directions/features), checkpointed for comparison.
+
+---
+
+## Checkpoint 1 — Responsive + hardening + motion
+**Screenshots:** `build-screens/cp1-desktop.png`, `build-screens/cp1-mobile.png`
+
+- **Responsive:** refined breakpoints — pillars 2-col ≤900px then 1-col ≤560px; hero / funders /
+  call stack; field-map rows stack (image above text); footer reflows (brand full-width, doodle
+  hidden); tighter gutters ≤560px. Verified at 390px and 1366px.
+- **Accessibility:** semantic `<main>`, skip-to-content link, `:focus-visible` outlines (honey on
+  dark sections), `aria-label`s on all form fields, decorative images `alt=""`, reduced-motion
+  respected.
+- **Motion:** no-JS scroll-reveal via CSS scroll-driven animations (`animation-timeline: view()`),
+  gated behind `@supports` + reduced-motion so unsupported browsers just show content. Hero keeps
+  its load-stagger.
+- **Metadata:** OpenGraph + Twitter card, themeColor, metadataBase (PLACEHOLDER domain — update
+  before launch). On-brand SVG favicon (`app/icon.svg`: terracotta/honey diamond spire).
+- **Config:** `images.qualities = [75, 95]` (clears the dev image-quality warning).
+
+**Verified:** `npm run lint` clean · `npm run build` clean.
+
+**Dev note:** Turbopack's persistent cache (`web/.next`) can serve stale CSS after a mid-run
+`next.config` restart. If a CSS edit doesn't appear, delete `web/.next` and restart `npm run dev`.
