@@ -27,13 +27,15 @@ assets/sketches/
 ```
 
 ## Export formats (decided: static sketches, blended in)
-- **Ink line-art on white paper** → export as-is (PNG/JPG is fine). On the page we use
-  `mix-blend-mode: multiply` so the white paper disappears against the warm background. No masking
-  needed from you. (Note: multiply *darkens* colours, so this is best for mostly-ink sketches.)
-- **Colour-heavy art** (like a full hero scene) → export a **transparent PNG** (no white box), so it
-  can sit on any background. If your tool can't, hand me the white-background version and I'll remove
-  the background for the hero piece.
-- **SVG** is welcome if your tool exports it (crisp at any size, tiny files), but not required.
+Style + prompts live in `docs/design/sketch-style-bible.md`. gpt-image-2 outputs flat **off-white**
+PNGs (it can't do transparent), which suits our masking:
+- **Ink line-art on off-white** → export as-is (PNG). On the page we use `mix-blend-mode: multiply`
+  so the off-white paper disappears against the warm background. No masking needed from you. (Multiply
+  *darkens* colours, so this is best for the mostly-ink line sketches.)
+- **Colour-heavy art** (the hero) → place it on an off-white section so `multiply` still works, or
+  hand me the off-white version and I'll cut out the background. (Don't rely on the model for
+  transparency.)
+- **SVG** is welcome if a tool exports it (crisp, tiny, animatable), but not required.
 
 ## Test it
 Open `docs/design/sketch-sandbox.html` to see how a sketch behaves on warm / tinted / dark

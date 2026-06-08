@@ -1,0 +1,211 @@
+# Sketch Style Bible — Wiser Societies
+
+> The single source for generating the site's hand-drawn sketch set: the house style, the
+> gpt-image-2 workflow, the reusable prompt preamble, and a paired (human + model) prompt for every
+> sketch. Pairs with `visual-direction.md` and the masking sandbox `sketch-sandbox.html`.
+
+---
+
+## 1. The house style — "The Working Sketchbook"
+
+Every sketch looks like a page from **one optimistic builder's field notebook** — ideas in progress,
+a better future being figured out. Warm, human, hopeful; deliberately not parchment-manifesto and not
+glossy-AI.
+
+**Constants across every sketch (never vary these):**
+- **Medium:** loose pen-and-ink line drawing with selective watercolour spot-wash. Line art first.
+- **Line:** warm walnut-black ink `#2B2620`, single/lightly-varied weight, slightly wobbly and
+  hand-inked, open corners, **a few visible construction guide-lines left in** (the "still being
+  drawn" feel). No cross-hatching, no shading, no gradients.
+- **Colour:** sparse and intentional. Per image use the ink **plus at most two** washes from the
+  fixed palette below; lots of bare paper left white. Washes loose and granular, may spill past lines.
+- **Background:** plain solid off-white `#FAF6EF` (gpt-image-2 can't do transparent — this is what
+  the `multiply` masking on the page expects). No border, no frame, no scene behind the subject.
+- **Figures (when present):** simple, diverse, minimal faces (a couple of dots and a line), at a
+  consistent human scale so every scene reads as one world.
+- **Mood:** airy, gentle light, almost no shadow.
+- **Subjects:** a *blend* — people-led where it warms the story, object/scene/diagram-led where it's
+  more conceptual (chosen per sketch below).
+
+**Fixed palette (name these exact values in prompts):**
+| Role | Colour | Hex |
+|---|---|---|
+| Paper / background | off-white | `#FAF6EF` |
+| Ink / line | warm walnut-black | `#2B2620` |
+| Warm accent 1 | terracotta | `#BD6A3A` |
+| Warm accent 2 | honey-ochre | `#D9A441` |
+| Growth accent | sage-green | `#7E8B5A` |
+| Clarity accent | dusty teal | `#3E7C84` (reserve for insight / sight / signal elements) |
+
+**Recurring motifs threaded through the set (the glue):**
+1. a **sprout / leaf** (growth, flourishing),
+2. a **warm light source** — small sun, lantern, glow (insight / clarity),
+3. **insight sparks** — tiny hand-drawn stars/dots,
+4. **dotted connective lines / arrows** (connection, coordination),
+5. the **"unfinished" device** — guide-lines or a half-drawn element in each; the hero runs a full
+   sketch→colour gradient.
+
+---
+
+## 2. gpt-image-2 workflow
+
+**Model:** `gpt-image-2` (snapshot `gpt-image-2-2026-04-21`, "ChatGPT Images 2.0"). Wants detailed
+natural-language prompts and follows them literally. No negative-prompt param — exclusions go in the
+prompt text (handled by the preamble's "Avoid:" line).
+
+**Settings:**
+- `output_format: "png"`, `background: "opaque"`, `quality: "high"`.
+- **Hero:** size `1536×1024` (or 2K `1792×1024` for crispness).
+- **Domain / spot sketches:** `1024×1024` (`quality:"medium"` is usually enough; go `high` if fine
+  lines look mushy).
+
+**Consistency method (do this in order):**
+1. **Generate a STYLE ANCHOR first.** Pick a *simple* sketch (recommend **Cognitive sovereignty**,
+   not the complex hero) and iterate until the line/colour/paper feel is perfect.
+2. **Reuse the anchor as a reference image** for every other sketch via the **edits endpoint**
+   (up to 16 refs): *"Image 1: style reference — match its line weight, palette and paper texture
+   exactly. Draw a NEW subject: [X]."*
+3. **Prepend the style preamble (§3) byte-for-byte** to every prompt; only the subject clause changes.
+4. **Curate ruthlessly** — generate several, keep only those that sit beside the anchor.
+5. The page then applies `multiply` + optional unified grain (sandbox) to harmonise any residual drift.
+
+**Transparency note:** gpt-image-2 outputs flat off-white, which is perfect for `multiply` masking on
+light sections. The **hero** is colour-rich: simplest is to place it on an off-white hero section
+(so `multiply` still works); otherwise Claude removes the background in post.
+
+---
+
+## 3. ⭐ Reusable style preamble (prepend verbatim to every prompt)
+
+> **A loose hand-drawn pen-and-ink sketch from a single illustrator's field notebook. Black-walnut
+> single-weight ink contour lines (#2B2620) with a slightly wobbly, uneven hand-inked quality,
+> visible sketchy under-strokes and a few construction guide-lines, and small open gaps where lines
+> don't quite meet. Flat and matte: NO shading, NO gradients, NO cross-hatching — line art only.
+> Selective loose watercolour spot-wash on only one or two elements, drawn ONLY from this palette:
+> terracotta #BD6A3A, honey-ochre #D9A441, sage-green #7E8B5A, and a dusty-teal #3E7C84 used only for
+> clarity/insight elements; granular washes that may spill slightly past the lines, with lots of bare
+> paper left white. Everything sits on a plain solid off-white #FAF6EF background with subtle paper
+> texture — no border, no frame, no background scene. Generous negative space, centered subject,
+> simple friendly confident linework; any people are simple, diverse, minimal-faced figures at a
+> consistent human scale. Avoid: photorealism, 3D, glossy or smooth digital rendering, drop shadows,
+> vignette, watermark, unwanted text. — Subject for THIS image:**  *[subject clause below]*
+
+---
+
+## 4. The sketches (paired prompts)
+
+For each: **Where** it lives · **Human brief** (draw-it-yourself / hand-to-artist) · **gpt-image-2
+subject clause** (append after the §3 preamble) · **size**.
+
+### TIER 1 — showpieces (generate first; anchor = Cognitive sovereignty)
+
+**A. Hero scene** — `1536×1024`
+*Where:* hero, behind/around the headline.
+*Human brief:* a wide, airy panorama of a hopeful human-scale future — small groups of diverse
+people thinking, talking and building together among gardens, trees and simple workshop tools, a warm
+low sun, a few drifting insight-sparks. The left third is loose uncoloured ink that fills into colour
+toward the right, as if being drawn into being. Keep the upper area open for headline text.
+*gpt-image-2 subject clause:* "a wide panorama of a hopeful, human-scale future: small groups of
+diverse people thinking, talking and building together among gardens, young trees and simple workshop
+tools, a warm low sun low on the horizon, a foreground sprout, and a few drifting insight-spark
+stars. The left third is loose UNCOLOURED ink linework that gradually fills in with selective
+terracotta, honey and sage washes toward the right, as if the scene is being sketched into being.
+Keep the upper third open and uncluttered for headline text. Wide horizontal composition."
+
+**B. Cognitive sovereignty** *(ANCHOR — make this one first)* — `1024×1024`
+*Where:* field-map card 1 / pillar 1.
+*Human brief:* one person thinking clearly at a simple desk, a small friendly lantern-bearing
+companion glowing warmly at their shoulder (a benign helper, not a robot); a tiny sprout on the desk;
+a couple of insight-sparks; calm and self-possessed.
+*subject clause:* "one calm person sitting and thinking clearly at a simple desk, with a small
+friendly lantern-bearing companion glowing warmly at their shoulder (a benign helper, not a robot);
+a honey-ochre glow from the lantern as the insight light, a tiny sprout on the desk, and two
+insight-spark stars; a few construction guide-lines left visible."
+
+**C. A shared reality we can trust** — `1024×1024`
+*Where:* field-map card 2 / pillar 2.
+*Human brief:* a small circle of diverse people around a glowing shared map/table, haze clearing at
+the edges to reveal it; dotted lines linking people to the map; a clear teal signal-light rising from
+it.
+*subject clause:* "a small circle of diverse people gathered around a glowing shared map on a table,
+with haze clearing away at the edges to reveal it; dotted connective lines linking each person to the
+map; a dusty-teal clear-signal light rising from the map; sparse terracotta wash on the figures, a
+few loose guide-lines."
+
+**D. Clear sight** — `1024×1024`
+*Where:* field-map card 3 / pillar 3.
+*Human brief:* a lone figure on a small rise looking through a hand-held spyglass toward a wide
+horizon that branches into a few faint dotted possible paths; a low warm sun; a sprout at their feet.
+*subject clause:* "a lone figure standing on a small rise, looking through a hand-held spyglass toward
+a wide horizon that branches into three faint dotted possible paths; a low warm sun, a small sprout
+by their feet, and dusty-teal used only on the spyglass sightline and the distant branching paths;
+lots of open sky left as bare paper."
+
+**E. Coordination that was impossible before** — `1024×1024`
+*Where:* field-map card 4 / pillar 4.
+*Human brief:* people on two sides of a gap building a simple bridge toward each other, shaking hands
+where the planks meet; dotted connective lines and insight-sparks above; small plants growing at the
+edges.
+*subject clause:* "diverse people on two sides of a small gap building a simple wooden bridge toward
+each other and shaking hands in the middle where the planks meet; dotted connective lines and a few
+insight-spark stars above; warm terracotta and honey washes on the bridge, sage-green on small plants
+growing at the edges; hopeful and collaborative."
+
+### TIER 2 — section spots
+
+**F. Building together** — `1024×1024` (or `1536×1024`)
+*Where:* Section 4 ("You won't be building alone").
+*Human brief:* a joyful barn-raising — many diverse people hoisting and assembling a large simple
+wooden framework, passing tools, on light scaffolding; a sprout and warm sun; parts still in loose
+uncoloured linework (still being built).
+*subject clause:* "a joyful barn-raising: many diverse people together hoisting and assembling a large
+simple wooden framework, passing tools, standing on light scaffolding; a foreground sprout and a warm
+sun; a clear sense of momentum and welcome; some parts of the structure still drawn as loose
+UNCOLOURED linework, as if still being built; selective honey and terracotta washes."
+
+**G. The door is open** — `1024×1024`
+*Where:* Section 5 (the join / call).
+*Human brief:* a simple open door standing in bare paper, warm light spilling out, insight-sparks
+drifting through; a welcoming empty stool or workbench just inside; a small sprout by the threshold.
+*subject clause:* "a simple open door standing alone in bare paper, with warm honey light spilling
+out and a few insight-spark stars drifting through it; a welcoming empty stool and a small workbench
+just visible inside; a small sprout by the threshold; quiet and inviting."
+
+**H. Footer emblem** — `1024×1024` (used small)
+*Where:* footer.
+*Human brief:* a small maker's-mark emblem — a single sprout, a few tiny insight-sparks, a faint
+dotted arc.
+*subject clause:* "a small simple maker's-mark emblem: a single growing sprout with a few tiny
+insight-spark stars and one faint dotted arc around it; minimal, mostly ink with a single sage-green
+and honey touch; centered with lots of bare paper."
+
+### TIER 3 — connective tissue
+
+**I. The "wide open" / build-here motif** — `1024×1024`
+*Where:* every empty "Shipping now" slot (the "this space is yours" pun).
+*Human brief:* a half-finished sketch of a generic tool/object in ghosted dotted outline with a
+couple of construction guide-lines and an empty space, as if waiting to be completed.
+*subject clause:* "a half-finished sketch of a generic small tool or object drawn ONLY in loose
+dotted and ghosted outline with a couple of construction guide-lines and an obvious empty unfinished
+area, as if waiting to be completed by hand; almost no colour, just a faint honey wash on one
+guide-line; conveys 'yours to build'."
+
+**J. Hand-drawn UI accent kit** — *author as SVG, not gpt-image*
+Down-arrow ("see what needs building"), underline/circle highlights, asterisk-spark, section divider
+squiggle, little directional arrows. → **Claude will hand-author these as SVG** for crispness and
+guaranteed consistency (gpt-image is overkill for tiny UI marks).
+
+**K. Wordmark mark** *(optional, later)* — defer to a mini-brainstorm. Candidate: the footer sprout
+emblem (H) could double as the "Wiser Societies" mark. Avoid the obvious owl.
+
+---
+
+## 5. Production order
+1. Generate **B (Cognitive sovereignty)** → curate the perfect ANCHOR.
+2. Generate **C, D, E** using B as the reference image (style-lock the domain set).
+3. Generate **A (hero)** referencing the anchor.
+4. Generate **F, G, H, I**.
+5. Claude hand-authors **J** (SVG accents) and harmonises everything on the page.
+
+*Sources for the gpt-image-2 guidance: OpenAI API docs (gpt-image-2 model + image-generation guide),
+OpenAI Cookbook image-gen prompting guide, fal.ai gpt-image-2 prompting guide. See research notes.*

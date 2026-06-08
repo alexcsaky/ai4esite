@@ -40,8 +40,17 @@ hopeful world), warm but fresh, with our own palette pulled from Alex's artwork.
 Workflow: Alex sketches → AI image model tidies/colours → drops into `assets/sketches/` (see that
 folder's README) → site picks them up.
 
+## Sketch style + prompts
+Locked: **ink + selective watercolour wash**, **blended** subjects (people-led where it warms the
+story, object/scene-led where conceptual). House style "The Working Sketchbook", fixed palette,
+recurring motifs (sprout / warm light / insight sparks / dotted connectors / "unfinished" device),
+and a paired human + **gpt-image-2** prompt for every sketch live in
+[`sketch-style-bible.md`](./sketch-style-bible.md). Note: gpt-image-2 can't output transparent
+backgrounds, so all sketches are flat off-white PNGs masked with `multiply` (validated in the sandbox).
+
 ## Open / to-derive
-- **Palette:** provisional warm tones in the sandbox; re-derive from Alex's first real artwork.
+- **Palette:** provisional warm tones (now also the bible palette); confirm/adjust against Alex's
+  first real artwork.
 - **Typography:** sandbox uses Fraunces + Hanken Grotesk as placeholders; choose a fresh, non-cliché
   pairing once the art sets the tone (avoid the overused AI-safety serif look).
 - **Layout/build:** start with one real section once the first sketch lands, then expand.
