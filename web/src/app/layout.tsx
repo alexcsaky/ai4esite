@@ -3,7 +3,7 @@ import "./globals.css";
 
 const title = "Wiser Societies — AI for epistemics & coordination";
 const description =
-  "Build the tools for a wiser civilisation. A community of founders, researchers and builders creating AI for cognitive sovereignty, a shared reality we can trust, clear sight, and coordination.";
+  "Build a wiser civilisation. A community of founders, researchers and builders creating AI for cognitive sovereignty, a shared reality we can trust, clear sight, and coordination.";
 
 // NOTE: update metadataBase to the real production domain before launch.
 export const metadata: Metadata = {

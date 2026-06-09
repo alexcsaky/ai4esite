@@ -10,7 +10,7 @@
 
 **Eyebrow:** AI for epistemics & coordination
 
-**Headline:** Build the tools for a wiser civilisation
+**Headline:** Build a wiser civilisation
 
 **Subtitle:** The same AI that could drown the world in noise can be the best thing that ever
 happened to how we think, decide, and cooperate. Founders, researchers, builders: help us pull
@@ -128,6 +128,6 @@ personally. If it's a fit, you'll hear from us soon with an invite to the commun
 
 ## Footer  `LOCKED`
 
-- **Tagline:** Building the tools for a wiser civilisation.
-- **Links:** Contact · Funding · Careers · Writing library
+- **Tagline:** Building a wiser civilisation.
+- **Links:** Contact · Funding · Careers · Resources library
 - **Small print:** A field-building project by Proferra & Forethought

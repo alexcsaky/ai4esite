@@ -134,13 +134,13 @@
 .nav-link:hover { color: var(--ink); }
 
 /* ---------- hero (centred) ---------- */
-.hero { padding: 104px 0 44px; text-align: center; }
+.hero { padding: 4px 0 44px; text-align: center; }
 .hero-inner { max-width: 900px; margin: 0 auto; padding: 0 30px; }
 .hero-title { font-size: clamp(3rem, 7.6vw, 5.8rem); line-height: 1.0; margin: 20px 0; }
 .hero-title em { font-style: italic; color: var(--terracotta); }
 .hero-lede { font-size: 1.3rem; color: #4a4035; max-width: 54ch; margin: 0 auto; }
 .hero-cta { display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
-.hero-art { max-width: 620px; margin: 34px auto 0; position: relative; }
+.hero-art { max-width: 620px; margin: 4px auto 0; position: relative; }
 .hero-art::before {
   content: ""; position: absolute; inset: -6% -4%; z-index: -1;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), transparent 72%);
@@ -285,7 +285,7 @@
   .wrap { padding: 0 22px; }
   .hero-inner { padding: 0 22px; }
   .foot-wrap, .smallprint { padding-left: 22px; padding-right: 22px; }
-  .hero { padding-top: 92px; }
+  .hero { padding-top: 4px; }
   .hero-title { font-size: 2.7rem; }
   .hero-lede { font-size: 1.14rem; }
   .pillars { grid-template-columns: 1fr; }

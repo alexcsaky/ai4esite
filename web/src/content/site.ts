@@ -14,7 +14,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "AI for epistemics & coordination",
-  headline: "Build the tools for a wiser civilisation",
+  headline: "Build a wiser civilisation",
   subtitle:
     "The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate. Founders, researchers, builders: help us pull society toward a more sensible, abundant future.",
   primaryCta: "Join the community",
@@ -133,12 +133,12 @@ export const callToBuild = {
 };
 
 export const footer = {
-  tagline: "Building the tools for a wiser civilisation.",
+  tagline: "Building a wiser civilisation.",
   links: [
     { label: "Contact", href: "#" },
     { label: "Funding", href: "/funding" },
     { label: "Careers", href: "#" },
-    { label: "Writing library", href: "/#resources" },
+    { label: "Resources library", href: "/#resources" },
   ],
   smallprint: "A field-building project by Proferra and Forethought.",
 };
