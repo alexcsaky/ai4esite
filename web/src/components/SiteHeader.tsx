@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { brand, nav } from "@/content/site";
-import ThemeToggle from "@/components/ThemeToggle";
 
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -29,7 +28,6 @@ export default function SiteHeader() {
           ))}
         </div>
         <div className="nav-right">
-          <ThemeToggle />
           <Link href="/#join" className="btn btn-ink">
             Join the community
           </Link>

@@ -329,3 +329,36 @@ The concept itself moves:
     **ticker** + chyron lower-thirds; framed clearly as aspirational, not claimed.
 25. **Kinetic Manifesto** (`25-kinetic.html`) — Jenny-Holzer-style scrolling **LED truisms** on
     black (multiple counter-moving marquees); the manifesto as moving light.
+
+---
+
+## Direction switch — "Luminous" is now the live site (replaces Atelier)
+
+Alex chose **Luminous** (concept 7) as the production direction. Re-skinned the real Next.js app in
+`web/` **in place** (kept the content model, forms, `/funding`, SEO, a11y, responsive — only the
+presentation layer changed). Ported from `docs/design/concepts/7-luminous.html`.
+
+**Decisions:** light-only (theme toggle + dark mode removed) · editorial **marker list** for tools
+(not the concept's pill chips, per the earlier steer away from chips) · **kept** the per-domain
+Go-deeper research links (the concept had dropped them) · kept the locked `site.ts` copy.
+
+**Changes**
+- **Type:** Instrument Serif (display, italic accents) + Hanken Grotesk (body); Google Fonts
+  `@import` replaces Fontshare.
+- **Palette / atmosphere:** cream `#fff9f2`, coral primary, fixed radial "sky" blooms behind all
+  content (replaces the paper-grain overlay). The four accent slots map to coral / teal / gold / rose.
+- **Hero:** re-centred; big serif headline with italic-coral "wiser"; single light sketch on a radial
+  glow (dropped the dual light/dark sketch logic).
+- **Pillars:** frosted-glass cards with numbered colour dots.
+- **Field map:** soft per-domain halos behind each sketch; marker list + Go-deeper kept.
+- **Funders:** centred (dropped the side sketch, per the concept).
+- **Call:** the dark anchor became a **light gradient panel** with the join form.
+- **Theme system removed:** deleted `Providers.tsx` + `ThemeToggle.tsx`, unwired `next-themes` from
+  `layout.tsx`, single light `themeColor`. New `src/lib/emphasis.tsx` renders the italic accent word
+  from the `site.ts` copy.
+
+**Verified:** `npm run build` clean (TypeScript + all routes static) · desktop + mobile render match
+the concept. (Scroll-reveal kept; full-page screenshots need the reveal neutralised to show
+below-fold sections.)
+
+**Atelier** (CP0–CP7) remains recoverable at commit `bbded67` and as `docs/design/concepts/`.

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Providers from "@/components/Providers";
 
 const title = "Wiser Societies — AI for epistemics & coordination";
 const description =
@@ -25,10 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf6ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#15110b" },
-  ],
+  themeColor: "#fff9f2",
 };
 
 export default function RootLayout({
@@ -37,10 +33,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className="min-h-full">
-        <Providers>{children}</Providers>
-      </body>
+    <html lang="en" className="h-full">
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

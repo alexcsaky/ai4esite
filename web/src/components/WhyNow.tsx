@@ -17,7 +17,7 @@ export default function WhyNow() {
         <div className="pillars">
           {domains.map((d, i) => (
             <div className="pillar" key={d.id}>
-              <div className="pillar-n">{String(i + 1).padStart(2, "0")}</div>
+              <div className="pillar-n">{i + 1}</div>
               <h3>{d.pillar}</h3>
               <p>{d.pillarBlurb}</p>
             </div>
