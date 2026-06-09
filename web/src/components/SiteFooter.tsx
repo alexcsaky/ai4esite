@@ -37,7 +37,6 @@ export default function SiteFooter() {
           />
         </div>
       </div>
-      <div className="smallprint">{footer.smallprint}</div>
     </footer>
   );
 }

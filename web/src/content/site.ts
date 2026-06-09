@@ -140,5 +140,4 @@ export const footer = {
     { label: "Careers", href: "#" },
     { label: "Resources library", href: "/#resources" },
   ],
-  smallprint: "A field-building project by Proferra and Forethought.",
 };

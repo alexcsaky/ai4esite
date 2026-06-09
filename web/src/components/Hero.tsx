@@ -22,7 +22,7 @@ export default function Hero() {
             src="/sketches/hero/hero-light.png"
             alt="An architect's sketch of an abundant future civilisation being built"
             width={1024}
-            height={1536}
+            height={670}
             priority
             quality={95}
             sizes="(max-width: 1024px) 90vw, 620px"
