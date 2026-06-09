@@ -63,7 +63,7 @@
   body::before {
     content: "";
     position: fixed;
-    inset: -8%;
+    inset: -12%;
     z-index: -1;
     pointer-events: none;
     background:
@@ -74,9 +74,9 @@
       var(--paper);
   }
   @media (prefers-reduced-motion: no-preference) {
-    body::before { animation: sky-drift 80s ease-in-out infinite alternate; }
+    body::before { animation: sky-drift 40s ease-in-out infinite alternate; }
     @keyframes sky-drift {
-      to { transform: translate(-2.5%, 1.5%) scale(1.05); }
+      to { transform: translate(-5.5%, 3%) scale(1.14); }
     }
   }
   /* faint paper grain over the blooms, so the gradients read as printed */
@@ -275,16 +275,6 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .field-closing { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); text-align: center; padding: 46px 0 6px; }
 .field-closing em { font-style: italic; color: var(--terracotta); }
-/* the accent word slowly cycles through the four domain colours */
-@media (prefers-reduced-motion: no-preference) {
-  .field-closing em { animation: accent-cycle 14s ease-in-out infinite; }
-  @keyframes accent-cycle {
-    0%, 100% { color: var(--terracotta); }
-    25% { color: var(--teal-deep); }
-    50% { color: var(--honey-deep); }
-    75% { color: var(--rose-deep); }
-  }
-}
 
 /* per-domain halo + accent colours (accent-deep drives cluster, markers, dots) */
 .d-terra { --halo: color-mix(in srgb, var(--terracotta) 28%, transparent); --accent-deep: var(--terracotta-deep); }
