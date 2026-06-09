@@ -400,3 +400,18 @@ experiments, shipped together.
 
 **Verified:** eslint + `next build` clean; desktop/mobile screenshots; join form E2E (confirm
 state) and `/api/submit` 200 path.
+
+## Typography pass + ambient experiments
+
+- **Wrapping:** `text-wrap: balance` on headings/display lines, `text-wrap: pretty` on paragraphs.
+- **Measure:** `.lede` capped at 62ch (the why-now/funders ledes were running 73–78 chars/line).
+- **Punctuation:** typographic apostrophes throughout site copy.
+- **Why-now rhythm:** body split into two paragraphs with "It’s possible *now*." pulled out as a
+  serif display line (`.why-pullout`, accent on "now"); same words, reordered punchline.
+- **Running-text accents:** hero subtitle carries serif italics on "think" / "cooperate"
+  (`.lede em / .hero-lede em` style, inherit colour).
+- **Dividers:** three-diamond separators (rose/terracotta/honey) between why→field and
+  field→funders, echoing the favicon and tool markers.
+- **Motion:** sky blooms drift very slowly (80s alternate, transform-only, oversized canvas);
+  the "you" in "Which one will *you* build?" cycles through the four domain colours (14s).
+  Both inside `prefers-reduced-motion: no-preference`.
