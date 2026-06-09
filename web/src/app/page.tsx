@@ -7,6 +7,16 @@ import JoinCall from "@/components/JoinCall";
 import Resources from "@/components/Resources";
 import SiteFooter from "@/components/SiteFooter";
 
+function Divider() {
+  return (
+    <div className="divider" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="site">
@@ -17,7 +27,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <WhyNow />
+        <Divider />
         <FieldMap />
+        <Divider />
         <Funders />
         <JoinCall />
         <Resources />

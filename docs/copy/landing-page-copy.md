@@ -31,10 +31,18 @@ society toward a more sensible, abundant future.
 
 **Heading:** Far more than productivity
 
-**Body:** Right now, near-term AI is mostly used to speed up writing emails and code. The same
-technology could be helping us forecast more accurately, reason more clearly, and coordinate across
-divides in society we have never been able to cross before. This isn't a promise about some far-off
-superintelligence. It's possible now. We just need the builders to make it real.
+**Body (para 1):** Right now, near-term AI is mostly used to speed up writing emails and code. The
+same technology could be helping us forecast more accurately, reason more clearly, and coordinate
+across divides in society we have never been able to cross before.
+
+**Pull-out line (serif display):** It's possible now.
+
+**Body (para 2):** This isn't a promise about some far-off superintelligence. We just need the
+builders to make it real.
+
+> Same words as the original single paragraph; split into two with the punchline pulled out as a
+> display line ("now" carries the italic accent). The hero subtitle carries serif-italic accents on
+> "think" and "cooperate". Site copy uses typographic apostrophes throughout.
 
 **Pillar lead-in:** We think it is worth building toward something far more ambitious.
 

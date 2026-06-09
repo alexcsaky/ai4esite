@@ -1,4 +1,5 @@
 import { whyNow, domains } from "@/content/site";
+import { emphasise } from "@/lib/emphasis";
 
 export default function WhyNow() {
   return (
@@ -7,7 +8,9 @@ export default function WhyNow() {
         <div className="why-top center">
           <span className="eyebrow">Why this, why now</span>
           <h2 className="section-title">{whyNow.heading}</h2>
-          <p className="lede">{whyNow.body}</p>
+          <p className="lede">{whyNow.body[0]}</p>
+          <p className="why-pullout">{emphasise(whyNow.pullout)}</p>
+          <p className="lede lede-follow">{whyNow.body[1]}</p>
           <p className="why-leadin">{whyNow.pillarLeadIn}</p>
         </div>
 

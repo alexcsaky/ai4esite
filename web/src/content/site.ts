@@ -17,14 +17,18 @@ export const hero = {
   eyebrow: "AI for epistemics & coordination",
   headline: "Build a *wiser* civilisation",
   subtitle:
-    "The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate. Founders, researchers, builders: help us pull society toward a more sensible, abundant future.",
+    "The same AI that could drown the world in noise can be the best thing that ever happened to how we *think*, decide, and *cooperate*. Founders, researchers, builders: help us pull society toward a more sensible, abundant future.",
   primaryCta: "Join the community",
   secondaryCta: "See what needs building",
 };
 
 export const whyNow = {
   heading: "Far more than productivity",
-  body: "Right now, near-term AI is mostly used to speed up writing emails and code. The same technology could be helping us forecast more accurately, reason more clearly, and coordinate across divides in society we have never been able to cross before. This isn't a promise about some far-off superintelligence. It's possible now. We just need the builders to make it real.",
+  body: [
+    "Right now, near-term AI is mostly used to speed up writing emails and code. The same technology could be helping us forecast more accurately, reason more clearly, and coordinate across divides in society we have never been able to cross before.",
+    "This isn’t a promise about some far-off superintelligence. We just need the builders to make it real.",
+  ],
+  pullout: "It’s possible *now*.",
   pillarLeadIn: "We think it is worth building toward something far more ambitious.",
   closing: "Get these right and they compound into a more sensible world, and a new age of abundance.",
 };
@@ -87,13 +91,13 @@ export const domains: Domain[] = [
     clusterUrl: "https://www.forethought.org/research/design-sketches-collective-epistemics",
     sketch: "/sketches/domains/shared-reality.png",
     pillarBlurb:
-      "An information environment where truth travels faster than falsehood, where you can tell what's reliable and who to trust, and where bad actors find it harder to deceive.",
+      "An information environment where truth travels faster than falsehood, where you can tell what’s reliable and who to trust, and where bad actors find it harder to deceive.",
     mapBlurb:
       "Repairing the information commons so honesty out-competes noise and manipulation.",
     build: [
       {
         name: "Community Notes for Everything",
-        desc: "Bridging-based context, like X's Community Notes, extended across the whole web: notes surface when people who usually disagree both rate them helpful.",
+        desc: "Bridging-based context, like X’s Community Notes, extended across the whole web: notes surface when people who usually disagree both rate them helpful.",
       },
       {
         name: "Reliability Tracking",
@@ -123,7 +127,7 @@ export const domains: Domain[] = [
     sketch: "/sketches/domains/clear-sight.png",
     pillarBlurb:
       "Forecasting, scenario-planning and sense-making on tap, so we navigate the AI transition by foresight rather than by luck.",
-    mapBlurb: "Cheap, widely shared foresight, so we meet what's coming with eyes open.",
+    mapBlurb: "Cheap, widely shared foresight, so we meet what’s coming with eyes open.",
     build: [
       {
         name: "Ambient Superforecasting",
@@ -187,10 +191,10 @@ export const fieldMap = {
 };
 
 export const funders = {
-  heading: "You won't be building alone",
+  heading: "You won’t be building alone",
   body: [
     "This is a field with real momentum behind it. Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. A community is forming around the people who build.",
-    "We exist to connect them: the builders with the ideas, and the support to make them real. If you're building something in this space, we want to help you find your collaborators, your first users, and your funding.",
+    "We exist to connect them: the builders with the ideas, and the support to make them real. If you’re building something in this space, we want to help you find your collaborators, your first users, and your funding.",
   ],
   cta: "Join the community",
 };
@@ -203,7 +207,7 @@ export const resources = {
 
 export const callToBuild = {
   heading: "What will *you* build?",
-  body: "The tools for a wiser civilisation won't build themselves. If you want to help, this is your invitation. Tell us a little about who you are and why you're drawn to this. The door is open, and there's real work to do.",
+  body: "The tools for a wiser civilisation won’t build themselves. If you want to help, this is your invitation. Tell us a little about who you are and why you’re drawn to this. The door is open, and there’s real work to do.",
 };
 
 export const footer = {

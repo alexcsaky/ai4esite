@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="wrap hero-inner">
         <p className="eyebrow anim d1">{hero.eyebrow}</p>
         <h1 className="hero-title anim d2">{emphasise(hero.headline)}</h1>
-        <p className="hero-lede anim d3">{hero.subtitle}</p>
+        <p className="hero-lede anim d3">{emphasise(hero.subtitle)}</p>
         <div className="hero-cta anim d4">
           <a href="#join" className="btn btn-terra btn-big">
             {hero.primaryCta}
@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="hero-art anim d5">
           <Image
             src="/sketches/hero/hero-light.png"
-            alt="An architect's sketch of an abundant future civilisation being built"
+            alt="An architect’s sketch of an abundant future civilisation being built"
             width={1024}
             height={670}
             priority

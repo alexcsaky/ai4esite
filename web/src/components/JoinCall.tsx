@@ -22,7 +22,7 @@ export default function JoinCall() {
             <div className="form confirm" role="status">
               <p>
                 Thank you for registering your interest. We read every application personally. If
-                it&apos;s a fit, you&apos;ll hear from us soon with an invite to the community.
+                it’s a fit, you’ll hear from us soon with an invite to the community.
               </p>
             </div>
           ) : (

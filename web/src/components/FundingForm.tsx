@@ -9,10 +9,10 @@ export default function FundingForm() {
   if (status === "sent") {
     return (
       <div className="confirm-light" role="status">
-        <h3>Thank you, we&apos;ve got it.</h3>
+        <h3>Thank you, we’ve got it.</h3>
         <p>
-          We read every expression of interest personally. If we think there&apos;s a fit with a
-          funder in our network, we&apos;ll be in touch. We never share your details without asking
+          We read every expression of interest personally. If we think there’s a fit with a
+          funder in our network, we’ll be in touch. We never share your details without asking
           you first.
         </p>
       </div>
