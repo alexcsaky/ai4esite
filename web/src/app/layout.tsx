@@ -15,7 +15,7 @@ const instrument = Instrument_Serif({
   variable: "--font-instrument",
 });
 
-const title = "Wiser Societies — AI for epistemics & coordination";
+const title = "Wiser Societies";
 const description = `${plain(hero.headline)}. A community of founders, researchers and builders creating AI for cognitive sovereignty, a shared reality we can trust, clear sight, and coordination.`;
 
 // NOTE: update metadataBase to the real production domain before launch.
