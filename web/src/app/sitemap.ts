@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
-
-// NOTE: uses the placeholder domain from layout metadataBase — update before launch.
-const base = "https://wisersocieties.org";
+import { siteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: base, changeFrequency: "monthly", priority: 1 },
-    { url: `${base}/funding`, changeFrequency: "monthly", priority: 0.6 },
+    { url: siteUrl, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/funding`, changeFrequency: "monthly", priority: 0.6 },
   ];
 }

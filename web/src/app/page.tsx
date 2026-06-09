@@ -4,6 +4,7 @@ import WhyNow from "@/components/WhyNow";
 import FieldMap from "@/components/FieldMap";
 import Funders from "@/components/Funders";
 import JoinCall from "@/components/JoinCall";
+import Resources from "@/components/Resources";
 import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
         <FieldMap />
         <Funders />
         <JoinCall />
+        <Resources />
       </main>
       <SiteFooter />
     </div>

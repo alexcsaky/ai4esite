@@ -29,6 +29,8 @@ export const whyNow = {
   closing: "Get these right and they compound into a more sensible world, and a new age of abundance.",
 };
 
+export type Tool = { name: string; desc: string };
+
 export type Domain = {
   id: string;
   pillar: string; // value framing (Section 2)
@@ -37,7 +39,7 @@ export type Domain = {
   sketch: string; // /sketches/domains/*.png
   pillarBlurb: string; // one-liner for the pillar
   mapBlurb: string; // one-liner for the field map
-  build: string[]; // tools to build
+  build: Tool[]; // tools to build, each expandable to a one-line concept
   shippingNow: string[]; // real tools, or [] -> "wide open"
   goDeeper: { label: string; href: string }[];
 };
@@ -53,7 +55,24 @@ export const domains: Domain[] = [
       "AI that helps you think for yourself instead of thinking for you. Clearer reasoning, better decisions, and minds that are harder to manipulate.",
     mapBlurb:
       "AI that works for you, not on you: helping you learn, decide, and act on your own considered values.",
-    build: ["Guardian Angels", "Deep Briefing", "Reflection Scaffolding", "Aligned Recommenders"],
+    build: [
+      {
+        name: "Guardian Angels",
+        desc: "An AI that quietly watches over your interests, flagging manipulation, scams and bad-faith persuasion before they reach you.",
+      },
+      {
+        name: "Deep Briefing",
+        desc: "An AI chief of staff that knows your goals and briefs you on what you actually need to know, free of engagement bait.",
+      },
+      {
+        name: "Reflection Scaffolding",
+        desc: "Tools that walk you through hard decisions like a great coach: surfacing your values, testing your reasoning, leaving the choice yours.",
+      },
+      {
+        name: "Aligned Recommenders",
+        desc: "Recommendation engines that optimise for what you would endorse on reflection, not for what keeps you scrolling.",
+      },
+    ],
     shippingNow: [],
     goDeeper: [
       { label: "Angels on the shoulder", href: "https://www.forethought.org/research/design-sketches-angels-on-the-shoulder" },
@@ -71,7 +90,24 @@ export const domains: Domain[] = [
       "An information environment where truth travels faster than falsehood, where you can tell what's reliable and who to trust, and where bad actors find it harder to deceive.",
     mapBlurb:
       "Repairing the information commons so honesty out-competes noise and manipulation.",
-    build: ["Community Notes for Everything", "Reliability Tracking", "Provenance Tracing", "Epistemic Virtue Evals"],
+    build: [
+      {
+        name: "Community Notes for Everything",
+        desc: "Bridging-based context, like X's Community Notes, extended across the whole web: notes surface when people who usually disagree both rate them helpful.",
+      },
+      {
+        name: "Reliability Tracking",
+        desc: "Public track records for sources and claims, so you can see at a glance who has been right before.",
+      },
+      {
+        name: "Provenance Tracing",
+        desc: "Trails showing where a claim, image or quote actually came from, and how it changed along the way.",
+      },
+      {
+        name: "Epistemic Virtue Evals",
+        desc: "Benchmarks that score AI systems on honesty, calibration and resistance to manipulation, so truthful models win.",
+      },
+    ],
     shippingNow: ["X Community Notes", "roastmypost"],
     goDeeper: [
       { label: "Collective epistemics", href: "https://www.forethought.org/research/design-sketches-collective-epistemics" },
@@ -88,7 +124,20 @@ export const domains: Domain[] = [
     pillarBlurb:
       "Forecasting, scenario-planning and sense-making on tap, so we navigate the AI transition by foresight rather than by luck.",
     mapBlurb: "Cheap, widely shared foresight, so we meet what's coming with eyes open.",
-    build: ["Ambient Superforecasting", "Scenario Planning on Tap", "Automated OSINT"],
+    build: [
+      {
+        name: "Ambient Superforecasting",
+        desc: "Calibrated forecasts on the questions that matter, cheap enough to sit inside every news story and every decision.",
+      },
+      {
+        name: "Scenario Planning on Tap",
+        desc: "Scenario analysis that used to take a strategy team a month, available to any organisation in an afternoon.",
+      },
+      {
+        name: "Automated OSINT",
+        desc: "Open-source intelligence gathering and verification at machine speed, keeping eyes on the things that matter.",
+      },
+    ],
     shippingNow: ["Metaculus", "Manifold"],
     goDeeper: [
       { label: "Tools for strategic awareness", href: "https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness" },
@@ -104,7 +153,24 @@ export const domains: Domain[] = [
       "Helping groups across society build trust, find agreement, and strike deals the old tools could never reach, built to favour defence over attack.",
     mapBlurb:
       "Tools that help groups make and keep agreements, designed to favour cooperation over coercion.",
-    build: ["Automated Negotiation", "Arbitrarily Easy Arbitration", "Fast Facilitation", "AI Delegates"],
+    build: [
+      {
+        name: "Automated Negotiation",
+        desc: "AI mediators that explore the full space of possible trades and find deals both sides prefer to the status quo.",
+      },
+      {
+        name: "Arbitrarily Easy Arbitration",
+        desc: "Dispute resolution cheap and fast enough that even small agreements become worth making and keeping.",
+      },
+      {
+        name: "Fast Facilitation",
+        desc: "AI facilitators that help large groups deliberate: hearing everyone, finding common ground, keeping bad faith in check.",
+      },
+      {
+        name: "AI Delegates",
+        desc: "Agents that represent your considered views in negotiations and consultations you could never attend yourself.",
+      },
+    ],
     shippingNow: ["Polis", "Habermas Machine", "Chord"],
     goDeeper: [
       { label: "Defence-favoured coordination tech", href: "https://www.forethought.org/research/design-sketches-defense-favoured-coordination-tech" },
@@ -129,6 +195,12 @@ export const funders = {
   cta: "Join the community",
 };
 
+export const resources = {
+  eyebrow: "Resources",
+  heading: "The resources library",
+  intro: "The research and writing this field map draws on, gathered in one place.",
+};
+
 export const callToBuild = {
   heading: "What will *you* build?",
   body: "The tools for a wiser civilisation won't build themselves. If you want to help, this is your invitation. Tell us a little about who you are and why you're drawn to this. The door is open, and there's real work to do.",
@@ -137,9 +209,8 @@ export const callToBuild = {
 export const footer = {
   tagline: "Building a wiser civilisation.",
   links: [
-    { label: "Contact", href: "#" },
+    { label: "Contact", href: "/#join" },
     { label: "Funding", href: "/funding" },
-    { label: "Careers", href: "#" },
     { label: "Resources library", href: "/#resources" },
   ],
 };

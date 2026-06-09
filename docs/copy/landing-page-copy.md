@@ -60,7 +60,10 @@ needs, and some of the people starting to build them.
 
 > Card structure: each domain shows **Tools to build** (the sketch concepts — the menu),
 > **Shipping now** (real, usable tools/deployments today — the proof), and **Go deeper** (reading:
-> design sketches, concepts, essays). Visual presentation of the two link groups = Phase 2 design.
+> design sketches, concepts, essays). Each "Tools to build" item expands on click to a one-line
+> concept description; those one-liners live in `web/src/content/site.ts` (the `build` arrays) and
+> are DRAFT copy. The cluster label above each card title links to the matching Forethought
+> design-sketches page.
 
 ### Card 1 — Cognitive sovereignty · *Angels on the shoulder →*
 AI that works for you, not on you: helping you learn, decide, and act on your own considered values.
@@ -126,7 +129,19 @@ Funder · Just interested) · Why are you interested?
 **Confirmation message:** Thank you for registering your interest. We read every application
 personally. If it's a fit, you'll hear from us soon with an invite to the community.
 
+## Section 6 — Resources library  `DRAFT`
+
+**Eyebrow:** Resources
+
+**Heading:** The resources library
+
+**Intro:** The research and writing this field map draws on, gathered in one place.
+
+> Content: the four domains' "Go deeper" links, grouped under each domain name. This section is
+> the target of the nav "Resources" link and the footer "Resources library" link (`#resources`).
+
 ## Footer  `LOCKED`
 
 - **Tagline:** Building a wiser civilisation.
-- **Links:** Contact · Funding · Careers · Resources library
+- **Links:** Contact (→ join form) · Funding · Resources library
+  _(Careers removed until real; Contact points at the join form rather than an email.)_

@@ -4,7 +4,7 @@ import { brand, nav, footer } from "@/content/site";
 
 export default function SiteFooter() {
   return (
-    <footer id="resources" className="site-footer">
+    <footer className="site-footer">
       <div className="foot-wrap">
         <div className="foot-grid">
           <div className="foot-brand">

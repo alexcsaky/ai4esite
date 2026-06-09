@@ -18,9 +18,10 @@ const instrument = Instrument_Serif({
 const title = "Wiser Societies";
 const description = `${plain(hero.headline)}. A community of founders, researchers and builders creating AI for cognitive sovereignty, a shared reality we can trust, clear sight, and coordination.`;
 
-// NOTE: update metadataBase to the real production domain before launch.
+// metadataBase is intentionally unset: Next falls back to the Vercel
+// production URL, so OG images resolve on the live deployment. Set it to the
+// real domain once one exists.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wisersocieties.org"),
   title,
   description,
   openGraph: {

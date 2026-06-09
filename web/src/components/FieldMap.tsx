@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { domains, fieldMap } from "@/content/site";
 import { emphasise } from "@/lib/emphasis";
 
@@ -28,17 +29,17 @@ export default function FieldMap() {
               <span className="wash" />
               <Image
                 src={d.sketch}
-                alt={`${d.pillar} — concept sketch`}
+                alt={`Concept sketch for ${d.pillar.toLowerCase()}`}
                 width={1024}
                 height={1024}
                 sizes="(max-width: 900px) 80vw, 430px"
               />
             </div>
             <div className="meta">
-              <div className="cluster">
+              <a className="cluster" href={d.clusterUrl} target="_blank" rel="noreferrer">
                 <span className="dnum">{String(i + 1).padStart(2, "0")}</span>
                 {d.cluster} →
-              </div>
+              </a>
               <h3 className="domain-title">{d.pillar}</h3>
               <p className="blurb">{d.mapBlurb}</p>
 
@@ -46,7 +47,12 @@ export default function FieldMap() {
                 <div className="grp-h">Tools to build</div>
                 <ul className="tools">
                   {d.build.map((t) => (
-                    <li key={t}>{t}</li>
+                    <li key={t.name}>
+                      <details>
+                        <summary>{t.name}</summary>
+                        <p>{t.desc}</p>
+                      </details>
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -54,7 +60,9 @@ export default function FieldMap() {
               <div className="grp">
                 <div className="grp-h">Shipping now</div>
                 {d.shippingNow.length === 0 ? (
-                  <p className="invite">Wide open. Building here? Get in touch →</p>
+                  <p className="invite">
+                    <Link href="/#join">Wide open. Building here? Get in touch →</Link>
+                  </p>
                 ) : (
                   <div className="ship">
                     {d.shippingNow.map((s) => (

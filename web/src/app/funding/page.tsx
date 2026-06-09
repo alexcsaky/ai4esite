@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import FundingForm from "@/components/FundingForm";
 
 export const metadata: Metadata = {
-  title: "Funding — Wiser Societies",
+  title: "Funding · Wiser Societies",
   description:
     "Register your interest in funding for work on AI for epistemics and coordination. We connect promising builders with funders interested in this field.",
 };

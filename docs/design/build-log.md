@@ -362,3 +362,41 @@ the concept. (Scroll-reveal kept; full-page screenshots need the reveal neutrali
 below-fold sections.)
 
 **Atelier** (CP0–CP7) remains recoverable at commit `bbded67` and as `docs/design/concepts/`.
+
+## Polish batch — fixes 1–13 + experiments A–D (visual analysis round)
+
+A comprehensive visual/copy/structure review produced 13 confirmed fixes and 4 approved
+experiments, shipped together.
+
+**Fixes**
+- Nav "Resources" + footer "Resources library" pointed at the footer itself; now target the new
+  resources section. Footer "Careers" (dead `#`) removed; "Contact" points at the join form.
+- Cluster labels ("Angels on the shoulder →") are now real links to the Forethought pages
+  (`clusterUrl` was in the data but unused). "Wide open… Get in touch →" links to `#join`.
+- Pillar number chips: teal/honey/rose deepened (`--teal-deep #3f8d83`, `--honey-deep #b08220`,
+  `--rose-deep #c26057`) so white numerals are legible.
+- OG share image: 1200×630 card (sky blooms + headline + hero art) at
+  `web/src/app/opengraph-image.png`, rendered from an HTML template via Playwright. Placeholder
+  `metadataBase` (wisersocieties.org) removed — Next falls back to the Vercel production URL, so
+  unfurls resolve on the live deployment; robots/sitemap use the same fallback via
+  `src/lib/site-url.ts`.
+- Forms now POST to `/api/submit`, which forwards to a Slack incoming webhook
+  (`SUBMISSION_WEBHOOK_URL`); soft-success + server log until the env var is set. Join form
+  "I am a…" is now required; sending/error states added.
+- Favicon recoloured to Luminous (ink + terracotta diamonds on paper); default Next `favicon.ico`
+  and starter SVGs deleted. Em-dashes removed from alt text and the funding page title (house
+  style). `scroll-margin-top` keeps anchor targets clear of the sticky header. Nav links now
+  visible down to 560px (hidden only on phones).
+
+**Experiments**
+- **A — Resources library:** new `#resources` section before the footer; the four domains'
+  Go-deeper links grouped by domain.
+- **B — Expandable tools:** each "Tools to build" item is a native `<details>` disclosure with a
+  one-line concept description (new `Tool` type in `site.ts`); +/× affordance, no JS.
+- **C — Paper grain:** faint SVG `feTurbulence` noise overlay (`body::after`, multiply, 5%) over
+  the sky blooms.
+- **D — Per-domain accents:** `--accent-deep` per `.d-*` class drives cluster label, tool markers
+  and shipping dots (terracotta / teal / honey / rose per domain).
+
+**Verified:** eslint + `next build` clean; desktop/mobile screenshots; join form E2E (confirm
+state) and `/api/submit` 200 path.

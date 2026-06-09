@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { submitForm, type FormStatus } from "@/lib/submit";
 
 export default function FundingForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<FormStatus>("idle");
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="confirm-light" role="status">
         <h3>Thank you, we&apos;ve got it.</h3>
@@ -19,40 +20,34 @@ export default function FundingForm() {
   }
 
   return (
-    <form
-      className="form-light"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+    <form className="form-light" onSubmit={(e) => submitForm(e, "funding", setStatus)}>
       <div className="row">
         <div className="field">
           <label htmlFor="f-name">Name</label>
-          <input id="f-name" required />
+          <input id="f-name" name="name" required />
         </div>
         <div className="field">
           <label htmlFor="f-email">Email</label>
-          <input id="f-email" type="email" required />
+          <input id="f-email" name="email" type="email" required />
         </div>
       </div>
       <div className="row">
         <div className="field">
           <label htmlFor="f-project">Project or organisation</label>
-          <input id="f-project" />
+          <input id="f-project" name="project" />
         </div>
         <div className="field">
           <label htmlFor="f-web">Website or repo</label>
-          <input id="f-web" />
+          <input id="f-web" name="website" />
         </div>
       </div>
       <div className="field">
         <label htmlFor="f-build">What are you building?</label>
-        <textarea id="f-build" required />
+        <textarea id="f-build" name="building" required />
       </div>
       <div className="field">
         <label htmlFor="f-stage">Stage</label>
-        <select id="f-stage" defaultValue="">
+        <select id="f-stage" name="stage" defaultValue="">
           <option value="" disabled>
             Select…
           </option>
@@ -64,11 +59,16 @@ export default function FundingForm() {
       </div>
       <div className="field">
         <label htmlFor="f-help">What kind of support are you looking for?</label>
-        <textarea id="f-help" />
+        <textarea id="f-help" name="support" />
       </div>
-      <button className="submit" type="submit">
-        Register interest
+      <button className="submit" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Register interest"}
       </button>
+      {status === "error" && (
+        <p className="form-error" role="alert">
+          Something went wrong sending that. Please try again in a moment.
+        </p>
+      )}
       <p className="form-note">
         This is an expression of interest, not an application for committed funding. It helps us
         understand who is building and connect promising work with funders who are interested in
