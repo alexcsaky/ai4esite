@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 /* ============================================================
@@ -8,12 +7,12 @@
    ============================================================ */
 :root {
   --paper: #fff9f2;
-  --paper-deep: #fdeede;
   --ink: #2a2118;
+  --ink-mid: #4a4035;
   --ink-soft: #7c7065;
   --line: #efe2d4;
   --surface: #ffffff;
-  --card: rgba(255, 255, 255, 0.66);
+  --card: rgba(255, 255, 255, 0.8);
 
   /* primary accent (coral) — drives buttons, eyebrows, links */
   --terracotta: #dd6f43;
@@ -21,7 +20,7 @@
   /* soft bloom / dot colours for the four pillars + domains */
   --honey: #f1c277;
   --teal: #8fc9c2;
-  --sage: #e9a6a0;
+  --rose: #e9a6a0;
 
   --header-scrolled: rgba(255, 249, 242, 0.82);
   --maxw: 1120px;
@@ -29,16 +28,16 @@
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
   --color-terracotta: var(--terracotta);
   --color-honey: var(--honey);
-  --color-sage: var(--sage);
+  --color-rose: var(--rose);
   --color-teal: var(--teal);
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  /* font files are self-hosted via next/font in layout.tsx, which sets these vars */
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
 }
 
 @layer base {
@@ -88,8 +87,8 @@
   font-family: var(--font-body); font-weight: 600; font-size: 0.76rem;
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta);
 }
-/* the Luminous direction drops the eyebrow rule; hide it everywhere it's still in markup */
-.eyebrow-rule { display: none; }
+/* shared lede paragraph under section headings */
+.lede { margin-top: 18px; font-size: 1.2rem; color: var(--ink-mid); }
 
 .btn {
   display: inline-block; text-decoration: none; border-radius: 999px;
@@ -98,7 +97,7 @@
 }
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn-ink:hover { background: var(--terracotta); color: #fff; transform: translateY(-1px); }
-.btn-terra { background: var(--terracotta); color: #fff; box-shadow: 0 12px 30px rgba(221, 111, 67, 0.3); }
+.btn-terra { background: var(--terracotta); color: #fff; box-shadow: 0 12px 30px color-mix(in srgb, var(--terracotta) 30%, transparent); }
 .btn-terra:hover { background: var(--terracotta-deep); transform: translateY(-1px); }
 .btn-big { padding: 14px 30px; font-size: 1.02rem; }
 .ghost-link {
@@ -135,10 +134,10 @@
 
 /* ---------- hero (centred) ---------- */
 .hero { padding: 4px 0 44px; text-align: center; }
-.hero-inner { max-width: 900px; margin: 0 auto; padding: 0 30px; }
+.hero-inner { max-width: 900px; }
 .hero-title { font-size: clamp(3rem, 7.6vw, 5.8rem); line-height: 1.0; margin: 20px 0; }
 .hero-title em { font-style: italic; color: var(--terracotta); }
-.hero-lede { font-size: 1.3rem; color: #4a4035; max-width: 54ch; margin: 0 auto; }
+.hero-lede { font-size: 1.3rem; color: var(--ink-mid); max-width: 54ch; margin: 0 auto; }
 .hero-cta { display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
 .hero-art { max-width: 620px; margin: 4px auto 0; position: relative; }
 .hero-art::before {
@@ -156,13 +155,11 @@
 
 /* ---------- why-now + pillars ---------- */
 .why { padding: 56px 0 24px; }
-.why-top { max-width: 760px; margin: 0 auto; text-align: center; }
 .why .section-title { margin-top: 10px; }
-.why-body { margin-top: 20px; font-size: 1.2rem; color: #4a4035; }
 .why-leadin { margin-top: 26px; font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
 .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
 .pillar {
-  background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: var(--card);
   border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 24px 22px;
   box-shadow: 0 10px 30px rgba(42, 33, 24, 0.06);
 }
@@ -172,16 +169,14 @@
 }
 .pillar:nth-child(2) .pillar-n { background: var(--teal); }
 .pillar:nth-child(3) .pillar-n { background: var(--honey); }
-.pillar:nth-child(4) .pillar-n { background: var(--sage); }
+.pillar:nth-child(4) .pillar-n { background: var(--rose); }
 .pillar h3 { font-size: 1.34rem; margin: 14px 0 8px; line-height: 1.1; }
 .pillar p { font-size: 0.95rem; color: var(--ink-soft); }
 .why-compound { margin: 36px auto 0; font-family: var(--font-display); font-size: 1.5rem; max-width: 30em; text-align: center; color: var(--ink); }
 
 /* ---------- field map ---------- */
 .field { padding: 56px 0 40px; }
-.field-intro { max-width: 720px; margin: 0 auto; text-align: center; }
 .field .section-title { margin-top: 10px; }
-.field-intro-p { margin-top: 18px; font-size: 1.2rem; color: #4a4035; }
 
 .domain { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 44px 0; }
 .domain.flip .art { order: 2; }
@@ -193,7 +188,7 @@
 .cluster { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--terracotta); }
 .dnum { font-family: var(--font-display); margin-right: 7px; color: var(--terracotta); }
 .domain-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 8px 0 12px; line-height: 1.05; }
-.blurb { font-size: 1.08rem; color: #4a4035; max-width: 42ch; }
+.blurb { font-size: 1.08rem; color: var(--ink-mid); max-width: 42ch; }
 .grp { margin-top: 18px; }
 .grp-h { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 9px; }
 
@@ -219,18 +214,17 @@
 .deeper a:hover::before { transform: translate(2px, -2px); }
 
 .field-closing { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); text-align: center; padding: 46px 0 6px; }
-.field-closing .pen { font-style: italic; color: var(--terracotta); }
+.field-closing em { font-style: italic; color: var(--terracotta); }
 
 /* per-domain halo colours */
-.d-terra { --halo: rgba(221, 111, 67, 0.28); }
-.d-teal  { --halo: rgba(143, 201, 194, 0.34); }
-.d-honey { --halo: rgba(241, 194, 119, 0.36); }
-.d-sage  { --halo: rgba(233, 166, 160, 0.32); }
+.d-terra { --halo: color-mix(in srgb, var(--terracotta) 28%, transparent); }
+.d-teal  { --halo: color-mix(in srgb, var(--teal) 34%, transparent); }
+.d-honey { --halo: color-mix(in srgb, var(--honey) 36%, transparent); }
+.d-rose  { --halo: color-mix(in srgb, var(--rose) 32%, transparent); }
 
 /* ---------- funders / you won't be alone (centred) ---------- */
 .funders { padding: 50px 0; }
 .funders .section-title { margin-top: 10px; }
-.funders-p { margin-top: 18px; font-size: 1.2rem; color: #4a4035; }
 .funders-cta { margin-top: 28px; }
 
 /* ---------- call + join form (light gradient panel) ---------- */
@@ -241,7 +235,7 @@
   display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: center;
 }
 .call-title { margin-top: 8px; font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
-.call-title em, .call-title .pen { font-style: italic; color: var(--terracotta-deep); }
+.call-title em { font-style: italic; color: var(--terracotta-deep); }
 .call-body { margin-top: 16px; font-size: 1.12rem; color: #42382d; max-width: 34em; }
 
 .form { display: grid; gap: 12px; background: rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 24px; box-shadow: 0 16px 40px rgba(42, 33, 24, 0.1); }
@@ -268,7 +262,6 @@
 .foot-col a { display: block; font-size: 0.95rem; color: var(--ink-soft); text-decoration: none; padding: 4px 0; transition: color 0.2s; }
 .foot-col a:hover { color: var(--terracotta); }
 .foot-doodle { width: 112px; height: auto; opacity: 0.9; }
-.smallprint { max-width: 1000px; margin: 28px auto 0; padding: 20px 30px 0; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--ink-soft); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
@@ -283,9 +276,7 @@
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 22px; }
-  .hero-inner { padding: 0 22px; }
-  .foot-wrap, .smallprint { padding-left: 22px; padding-right: 22px; }
-  .hero { padding-top: 4px; }
+  .foot-wrap { padding-left: 22px; padding-right: 22px; }
   .hero-title { font-size: 2.7rem; }
   .hero-lede { font-size: 1.14rem; }
   .pillars { grid-template-columns: 1fr; }
@@ -295,7 +286,6 @@
 /* ---------- inner page (e.g. /funding) ---------- */
 .page-intro { padding: 128px 0 36px; max-width: 720px; }
 .page-intro .section-title { margin-top: 12px; font-size: clamp(2.2rem, 4vw, 3.1rem); }
-.page-intro .lede { margin-top: 20px; font-size: 1.2rem; color: #4a4035; }
 .page-form-wrap { padding-bottom: 92px; }
 .form-light { display: grid; gap: 16px; max-width: 640px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px; box-shadow: 0 16px 40px rgba(42, 33, 24, 0.06); }
 .form-light .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

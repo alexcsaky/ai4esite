@@ -1,27 +1,22 @@
 import Image from "next/image";
-import { domains } from "@/content/site";
+import { domains, fieldMap } from "@/content/site";
+import { emphasise } from "@/lib/emphasis";
 
 const accentClass: Record<string, string> = {
   "cognitive-sovereignty": "d-terra",
   "shared-reality": "d-teal",
   "clear-sight": "d-honey",
-  coordination: "d-sage",
+  coordination: "d-rose",
 };
 
 export default function FieldMap() {
   return (
     <section id="field" className="field">
       <div className="wrap">
-        <div className="field-intro">
-          <span className="eyebrow">
-            <span className="eyebrow-rule" />
-            The field map
-          </span>
-          <h2 className="section-title">A whole field is waiting to be built</h2>
-          <p className="field-intro-p">
-            Here are four domains, the kinds of tools each one needs, and some of the people
-            starting to build them.
-          </p>
+        <div className="field-intro center">
+          <span className="eyebrow">The field map</span>
+          <h2 className="section-title">{fieldMap.heading}</h2>
+          <p className="lede">{fieldMap.intro}</p>
         </div>
 
         {domains.map((d, i) => (
@@ -83,9 +78,7 @@ export default function FieldMap() {
           </article>
         ))}
 
-        <p className="field-closing">
-          Which one will <span className="pen">you</span> build?
-        </p>
+        <p className="field-closing">{emphasise(fieldMap.closing)}</p>
       </div>
     </section>
   );

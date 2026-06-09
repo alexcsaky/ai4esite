@@ -19,10 +19,7 @@ export default function FundingPage() {
       <main id="main" className="page">
         <div className="wrap">
           <div className="page-intro">
-            <span className="eyebrow">
-              <span className="eyebrow-rule" />
-              Funding
-            </span>
+            <span className="eyebrow">Funding</span>
             <h1 className="section-title">Register your interest in funding</h1>
             <p className="lede">
               There is real money looking for the right people to back in this space. If you are

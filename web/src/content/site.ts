@@ -12,9 +12,10 @@ export const nav = [
   { label: "Resources", href: "/#resources" },
 ];
 
+// *word* in copy marks the serif-italic accent; rendered by lib/emphasis.tsx.
 export const hero = {
   eyebrow: "AI for epistemics & coordination",
-  headline: "Build a wiser civilisation",
+  headline: "Build a *wiser* civilisation",
   subtitle:
     "The same AI that could drown the world in noise can be the best thing that ever happened to how we think, decide, and cooperate. Founders, researchers, builders: help us pull society toward a more sensible, abundant future.",
   primaryCta: "Join the community",
@@ -113,9 +114,10 @@ export const domains: Domain[] = [
 ];
 
 export const fieldMap = {
+  heading: "A whole field is waiting to be built",
   intro:
-    "A whole field is waiting to be built. Here are four domains, the kinds of tools each one needs, and some of the people starting to build them.",
-  closing: "Which one will you build?",
+    "Here are four domains, the kinds of tools each one needs, and some of the people starting to build them.",
+  closing: "Which one will *you* build?",
 };
 
 export const funders = {
@@ -124,11 +126,11 @@ export const funders = {
     "This is a field with real momentum behind it. Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. A community is forming around the people who build.",
     "We exist to connect them: the builders with the ideas, and the support to make them real. If you're building something in this space, we want to help you find your collaborators, your first users, and your funding.",
   ],
-  cta: "Just join the community",
+  cta: "Join the community",
 };
 
 export const callToBuild = {
-  heading: "What will you build?",
+  heading: "What will *you* build?",
   body: "The tools for a wiser civilisation won't build themselves. If you want to help, this is your invitation. Tell us a little about who you are and why you're drawn to this. The door is open, and there's real work to do.",
 };
 

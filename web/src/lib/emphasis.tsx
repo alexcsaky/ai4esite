@@ -1,15 +1,13 @@
-import { Fragment } from "react";
+// Copy in site.ts marks accent words as *word*; render the markers as <em>
+// (the Luminous serif-italic accent). Keeping the markers in the content
+// means copy and emphasis change together in the one file that owns copy.
+export function emphasise(text: string) {
+  return text
+    .split(/\*([^*]+)\*/)
+    .map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+}
 
-// Wrap occurrences (case-insensitive) of `word` in an <em> for the Luminous
-// serif-italic accent, leaving the rest of the copy intact. Keeps the headline
-// copy itself in site.ts as the single source of truth.
-export function emphasise(text: string, word: string) {
-  const parts = text.split(new RegExp(`(${word})`, "i"));
-  return parts.map((part, i) =>
-    part.toLowerCase() === word.toLowerCase() ? (
-      <em key={i}>{part}</em>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    )
-  );
+// Marker-free version for plain-text contexts (metadata, alt text).
+export function plain(text: string) {
+  return text.replace(/\*/g, "");
 }

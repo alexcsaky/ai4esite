@@ -130,4 +130,3 @@ personally. If it's a fit, you'll hear from us soon with an invite to the commun
 
 - **Tagline:** Building a wiser civilisation.
 - **Links:** Contact · Funding · Careers · Resources library
-- **Small print:** A field-building project by Proferra & Forethought

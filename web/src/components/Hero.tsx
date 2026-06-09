@@ -5,9 +5,9 @@ import { emphasise } from "@/lib/emphasis";
 export default function Hero() {
   return (
     <section id="top" className="hero">
-      <div className="hero-inner">
+      <div className="wrap hero-inner">
         <p className="eyebrow anim d1">{hero.eyebrow}</p>
-        <h1 className="hero-title anim d2">{emphasise(hero.headline, "wiser")}</h1>
+        <h1 className="hero-title anim d2">{emphasise(hero.headline)}</h1>
         <p className="hero-lede anim d3">{hero.subtitle}</p>
         <div className="hero-cta anim d4">
           <a href="#join" className="btn btn-terra btn-big">

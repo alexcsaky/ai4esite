@@ -4,13 +4,10 @@ export default function WhyNow() {
   return (
     <section id="vision" className="why">
       <div className="wrap">
-        <div className="why-top">
-          <span className="eyebrow">
-            <span className="eyebrow-rule" />
-            Why this, why now
-          </span>
+        <div className="why-top center">
+          <span className="eyebrow">Why this, why now</span>
           <h2 className="section-title">{whyNow.heading}</h2>
-          <p className="why-body">{whyNow.body}</p>
+          <p className="lede">{whyNow.body}</p>
           <p className="why-leadin">{whyNow.pillarLeadIn}</p>
         </div>
 

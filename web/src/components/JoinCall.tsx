@@ -13,7 +13,7 @@ export default function JoinCall() {
         <div className="callpanel">
           <div>
             <span className="eyebrow">The call</span>
-            <h2 className="section-title call-title">{emphasise(callToBuild.heading, "you")}</h2>
+            <h2 className="section-title call-title">{emphasise(callToBuild.heading)}</h2>
             <p className="call-body">{callToBuild.body}</p>
           </div>
 

@@ -8,7 +8,7 @@ export default function Funders() {
           <span className="eyebrow">You won&apos;t be alone</span>
           <h2 className="section-title">{funders.heading}</h2>
           {funders.body.map((p, i) => (
-            <p className="funders-p" key={i}>
+            <p className="lede" key={i}>
               {p}
             </p>
           ))}
