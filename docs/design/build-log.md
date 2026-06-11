@@ -461,3 +461,43 @@ tone pass on remaining card blurbs, larger visual changes (next session, design-
 
 **Verified:** dev-server recompiles clean, manual localhost review of each change. Noted in dev:
 Next flags the first field-map sketch as LCP; consider `loading="eager"` on it.
+
+## Visual proof round (11 June 2026)
+
+Spec: `docs/superpowers/specs/2026-06-11-visual-proof-design.md`. Plan:
+`docs/superpowers/plans/2026-06-11-visual-proof-round.md`. Theme: replace asserted credibility
+with shown credibility.
+
+- **Hero**: commissioned panorama cut. In its place a proof strip ("With support and research
+  from": Forethought + Longview Philanthropy, Future of Life Foundation, SAIF, Survival and
+  Flourishing Fund) and a clickable band of four Forethought sketch thumbnails deep-linking to
+  the field-map domains.
+- **Field map**: the four commissioned domain images cut; cards now run Forethought's overview
+  montages, and every tool with a published sketch shows it inside its expandable entry
+  (14 of 15 tools). All sketches self-hosted in `web/public/sketches/forethought/` (downloaded
+  from their Contentful CDN, large ones resized to w=1200) and credited "Design sketch ·
+  Forethought" with a link to the cluster page. `shippingNow` upgraded from text to logo chips.
+- **Proof wall**: "You won't be building alone" rebuilt: connective line, logo row (Halcyon
+  Futures, MATS, Forethought, Longview), three quote cards, community strip (placeholder
+  avatars + Slack mark + "120+ builders inside" placeholder count).
+- **Quotes rule applied**: one real quote, verified verbatim against the live source (Vitalik
+  Buterin on Community Notes, linked); two invented quotes are role-attributed only, never
+  named. The Audrey Tang "broad listening" line was rejected after source-checking: her
+  Substack post is written by her AI agent jdd-kami, not her.
+- **Funder swap mid-round (Alex)**: Coefficient Giving out; Longview Philanthropy, SAIF
+  (saif.vc) and Halcyon Futures (halcyonfutures.org, NOT halcyonventures.com) in.
+- **Asset provenance**: org marks are favicons via Google's favicon service at 128px; fine as
+  design placeholders, replace with proper logo files at the permissions pass. Found in
+  passing: Open Philanthropy now brands as Coefficient Giving.
+- **Permissions gate before any public launch**: `grep "placeholder" web/src/content/site.ts`
+  is the ask-list: 6 funder/org marks, 2 quotes, 1 community count. Nothing unconfirmed ships
+  without Alex clearing it.
+
+**Verified:** `npm run build` clean; Playwright desktop (1280) + mobile (390) screenshots of
+hero, expanded domain card, proof wall; sketch-band anchors land on all four domains; chips
+and quote source links live; first domain image carries `priority` (new LCP candidate).
+
+**Debugging note:** Turbopack's persistent dev cache (`web/.next/dev/cache/turbopack`) served
+a stale `globals.css` compile that survived dev-server restarts; symptom was new CSS rules
+present on disk but absent from the served stylesheet. Fix: stop server, delete
+`.next/dev/cache`, restart. Check the served chunk, not just the source file.
