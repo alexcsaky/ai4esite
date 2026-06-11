@@ -501,3 +501,14 @@ and quote source links live; first domain image carries `priority` (new LCP cand
 a stale `globals.css` compile that survived dev-server restarts; symptom was new CSS rules
 present on disk but absent from the served stylesheet. Fix: stop server, delete
 `.next/dev/cache`, restart. Check the served chunk, not just the source file.
+
+**Same-day iteration (Alex's review of localhost):**
+- Hero sketch band cut (strip alone carries the top-of-page credibility); Halcyon Futures
+  promoted into the hero strip (now 6 marks), wall keeps MATS / Forethought / Longview.
+- Shipping-now additions after a research pass, all verified live: Content Credentials (C2PA,
+  shared reality), FutureSearch (clear sight), Talk to the City + Remesh (coordination).
+  Wiser decisions deliberately stays "wide open": nothing squarely in-field is shipping, and
+  the empty state is the CTA. Candidates rejected: Polymarket (off-tone), generic AI life
+  coaches (not in-field).
+- Resources library moved off the landing page to a placeholder `/resources` route (nav,
+  footer, sitemap updated). Landing page now ends Hero → WhyNow → FieldMap → ProofWall → Join.
