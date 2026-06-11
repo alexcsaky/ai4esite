@@ -8,7 +8,7 @@ export const brand = {
 
 export const nav = [
   { label: "Vision", href: "/#vision" },
-  { label: "The Field", href: "/#field" },
+  { label: "The Field", href: "/field" },
   { label: "Resources", href: "/resources" },
 ];
 
@@ -268,9 +268,18 @@ export const funders = {
   ] as Quote[],
   community: {
     line: "Builders are already comparing notes in our Slack.",
-    count: "120+ builders inside", // PLACEHOLDER count: confirm real number with Alex
     slackLogo: "/logos/slack.png",
     cta: "Join the community",
+    // Photos from public team pages / profiles; confirm each member is happy
+    // to appear before public launch (same gate as the placeholder marks).
+    members: [
+      { name: "Alex Csaky", photo: "/people/alex-csaky.jpg" },
+      { name: "Max Dalton", photo: "/people/max-dalton.jpg" },
+      { name: "Eli Lifland", photo: "/people/eli-lifland.jpg" },
+      { name: "Lizka Vaintrob", photo: "/people/lizka-vaintrob.jpg" },
+      { name: "Owen Cotton-Barratt", photo: "/people/owen-cotton-barratt.jpg" },
+      { name: "Oly Sourbut", photo: "/people/oly-sourbut.jpg" },
+    ],
   },
 };
 

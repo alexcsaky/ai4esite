@@ -280,9 +280,9 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 .quote-card figcaption a { color: inherit; }
 .wall-community { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .avatars { display: inline-flex; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 600; color: #fff; margin-left: -8px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--paper); overflow: hidden; display: inline-flex; margin-left: -8px; background: var(--card); }
 .avatar:first-child { margin-left: 0; }
-.av0 { background: var(--terracotta); } .av1 { background: var(--teal-deep); } .av2 { background: var(--honey-deep); } .av3 { background: var(--rose-deep); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
 .community-line { color: var(--ink-mid); font-size: 0.98rem; }
 
 /* ---------- call + join form (light gradient panel) ---------- */

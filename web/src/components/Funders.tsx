@@ -1,9 +1,6 @@
 import Image from "next/image";
 import { funders } from "@/content/site";
 
-// Placeholder initials until Slack members opt in to appear.
-const AVATARS = ["AK", "JM", "SR", "TN", "LP", "EW", "DC"];
-
 export default function Funders() {
   return (
     <section className="funders">
@@ -44,17 +41,15 @@ export default function Funders() {
         )}
 
         <div className="wall-community">
-          <span className="avatars" aria-hidden>
-            {AVATARS.map((a, i) => (
-              <span className={`avatar av${i % 4}`} key={a}>
-                {a}
+          <span className="avatars">
+            {funders.community.members.map((m) => (
+              <span className="avatar" key={m.name} title={m.name}>
+                <Image src={m.photo} alt={m.name} width={34} height={34} />
               </span>
             ))}
           </span>
           <Image src={funders.community.slackLogo} alt="Slack" width={22} height={22} style={{ width: 22, height: 22 }} />
-          <span className="community-line">
-            {funders.community.line} <strong>{funders.community.count}</strong>
-          </span>
+          <span className="community-line">{funders.community.line}</span>
         </div>
 
         <div className="funders-cta">
