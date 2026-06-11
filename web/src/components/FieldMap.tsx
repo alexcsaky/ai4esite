@@ -23,17 +23,22 @@ export default function FieldMap() {
         {domains.map((d, i) => (
           <article
             key={d.id}
+            id={d.id}
             className={`domain ${accentClass[d.id] ?? "d-terra"}${i % 2 === 1 ? " flip" : ""}`}
           >
             <div className="art">
               <span className="wash" />
               <Image
                 src={d.sketch}
-                alt={`Concept sketch for ${d.pillar.toLowerCase()}`}
+                alt={`Forethought design sketches for ${d.pillar.toLowerCase()}`}
                 width={1024}
                 height={1024}
+                priority={i === 0}
                 sizes="(max-width: 900px) 80vw, 430px"
               />
+              <a className="sketch-credit" href={d.clusterUrl} target="_blank" rel="noreferrer">
+                Design sketch · Forethought
+              </a>
             </div>
             <div className="meta">
               <a className="cluster" href={d.clusterUrl} target="_blank" rel="noreferrer">
@@ -51,6 +56,19 @@ export default function FieldMap() {
                       <details>
                         <summary>{t.name}</summary>
                         <p>{t.desc}</p>
+                        {t.sketch && (
+                          <span className="tool-sketch">
+                            <Image
+                              src={t.sketch}
+                              alt={`Forethought design sketch: ${t.name}`}
+                              width={640}
+                              height={420}
+                            />
+                            <a href={d.clusterUrl} target="_blank" rel="noreferrer">
+                              Design sketch · Forethought
+                            </a>
+                          </span>
+                        )}
                       </details>
                     </li>
                   ))}
@@ -65,11 +83,18 @@ export default function FieldMap() {
                   </p>
                 ) : (
                   <div className="ship">
-                    {d.shippingNow.map((s) => (
-                      <span key={s} className="s">
-                        {s}
-                      </span>
-                    ))}
+                    {d.shippingNow.map((s) =>
+                      s.href ? (
+                        <a key={s.name} className="chip" href={s.href} target="_blank" rel="noreferrer">
+                          {s.logo && <Image src={s.logo} alt="" width={16} height={16} />}
+                          {s.name}
+                        </a>
+                      ) : (
+                        <span key={s.name} className="chip chip-flat">
+                          {s.name}
+                        </span>
+                      )
+                    )}
                   </div>
                 )}
               </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { hero } from "@/content/site";
+import { hero, heroProof, sketchBand } from "@/content/site";
 import { emphasise } from "@/lib/emphasis";
 
 export default function Hero() {
@@ -17,16 +17,32 @@ export default function Hero() {
             {hero.secondaryCta} ↓
           </a>
         </div>
-        <div className="hero-art anim d5">
-          <Image
-            src="/sketches/hero/hero-light.png"
-            alt="An architect’s sketch of an abundant future civilisation being built"
-            width={1024}
-            height={670}
-            priority
-            quality={95}
-            sizes="(max-width: 1024px) 90vw, 620px"
-          />
+        <div className="proof-strip anim d5" aria-label={heroProof.label}>
+          <span className="proof-label">{heroProof.label}</span>
+          <ul>
+            {heroProof.marks.map((m) => (
+              <li key={m.name}>
+                <a href={m.href} target="_blank" rel="noreferrer" className="proof-mark">
+                  {m.logo && <Image src={m.logo} alt="" width={20} height={20} />}
+                  <span>{m.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="sketch-band anim d5">
+          {sketchBand.map((s) => (
+            <a key={s.domainId} href={`#${s.domainId}`} className="sketch-thumb">
+              <Image src={s.src} alt={s.alt} width={300} height={200} priority />
+            </a>
+          ))}
+          <p className="sketch-band-credit">
+            Design sketches by{" "}
+            <a href="https://www.forethought.org/research/design-sketches-for-a-more-sensible-world" target="_blank" rel="noreferrer">
+              Forethought
+            </a>
+            . Click one to see what it needs.
+          </p>
         </div>
       </div>
     </section>

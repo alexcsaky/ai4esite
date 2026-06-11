@@ -22,6 +22,31 @@ export const hero = {
   secondaryCta: "See what needs building",
 };
 
+export type Mark = {
+  name: string;
+  logo?: string; // /logos/*.png; absent -> text wordmark
+  href?: string;
+  placeholder?: boolean; // true = NOT confirmed; must be cleared before public launch
+};
+
+export const heroProof: { label: string; marks: Mark[] } = {
+  label: "With support and research from",
+  marks: [
+    { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
+    { name: "Coefficient Giving", logo: "/logos/coefficient-giving.png", href: "https://www.openphilanthropy.org", placeholder: true },
+    { name: "Future of Life Foundation", logo: "/logos/flf.png", href: "https://www.flf.org", placeholder: true },
+    { name: "Survival and Flourishing Fund", logo: "/logos/sff.png", href: "https://survivalandflourishing.fund", placeholder: true },
+    { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
+  ],
+};
+
+export const sketchBand: { src: string; alt: string; domainId: string }[] = [
+  { src: "/sketches/forethought/guardian-angel.png", alt: "Guardian Angel design sketch", domainId: "cognitive-sovereignty" },
+  { src: "/sketches/forethought/community-notes.png", alt: "Community Notes context card sketch", domainId: "shared-reality" },
+  { src: "/sketches/forethought/ai-forecasting.png", alt: "AI forecasting design sketch", domainId: "clear-sight" },
+  { src: "/sketches/forethought/automated-negotiation.png", alt: "Automated negotiation design sketch", domainId: "coordination" },
+];
+
 export const whyNow = {
   heading: "What a wiser civilisation runs on",
   body: [
@@ -31,17 +56,19 @@ export const whyNow = {
   pullout: "It’s possible *now*.",
 };
 
-export type Tool = { name: string; desc: string };
+export type Tool = { name: string; desc: string; sketch?: string };
+
+export type ShippingTool = { name: string; href?: string; logo?: string };
 
 export type Domain = {
   id: string;
   pillar: string; // domain name (field-map card title)
   cluster: string; // Forethought cluster name
   clusterUrl: string;
-  sketch: string; // /sketches/domains/*.png
+  sketch: string; // /sketches/forethought/*.png (credited to Forethought on render)
   mapBlurb: string; // one-liner for the field map
   build: Tool[]; // tools to build, each expandable to a one-line concept
-  shippingNow: string[]; // real tools, or [] -> "wide open"
+  shippingNow: ShippingTool[]; // real tools, or [] -> "wide open"
   goDeeper: { label: string; href: string }[];
 };
 
@@ -51,25 +78,29 @@ export const domains: Domain[] = [
     pillar: "Wiser decisions",
     cluster: "Angels on the shoulder",
     clusterUrl: "https://www.forethought.org/research/design-sketches-angels-on-the-shoulder",
-    sketch: "/sketches/domains/cognitive-sovereignty.png",
+    sketch: "/sketches/forethought/angels-overview.png",
     mapBlurb:
       "Tools that close the gap between the decisions we could make and the ones we actually make, from daily life to the situation room.",
     build: [
       {
         name: "Guardian Angels",
         desc: "An AI that quietly watches over your interests, flagging manipulation, scams and bad-faith persuasion before they reach you.",
+        sketch: "/sketches/forethought/guardian-angel.png",
       },
       {
         name: "Deep Briefing",
         desc: "An AI chief of staff that knows your goals and briefs you on what you actually need to know, free of engagement bait.",
+        sketch: "/sketches/forethought/deep-briefing.png",
       },
       {
         name: "Reflection Scaffolding",
         desc: "Tools that walk you through hard decisions like a great coach: surfacing your values, testing your reasoning, leaving the choice yours.",
+        sketch: "/sketches/forethought/reflection-scaffolding.png",
       },
       {
         name: "Aligned Recommenders",
         desc: "Recommendation engines that optimise for what you would endorse on reflection, not for what keeps you scrolling.",
+        sketch: "/sketches/forethought/aligned-recommender.png",
       },
     ],
     shippingNow: [],
@@ -84,28 +115,35 @@ export const domains: Domain[] = [
     pillar: "A shared reality we can trust",
     cluster: "Collective epistemics",
     clusterUrl: "https://www.forethought.org/research/design-sketches-collective-epistemics",
-    sketch: "/sketches/domains/shared-reality.png",
+    sketch: "/sketches/forethought/epistemics-overview.png",
     mapBlurb:
       "Repairing the information commons so honesty out-competes noise and manipulation.",
     build: [
       {
         name: "Community Notes for Everything",
         desc: "Bridging-based context, like X’s Community Notes, extended across the whole web: notes surface when people who usually disagree both rate them helpful.",
+        sketch: "/sketches/forethought/community-notes.png",
       },
       {
         name: "Reliability Tracking",
         desc: "Public track records for sources and claims, so you can see at a glance who has been right before.",
+        sketch: "/sketches/forethought/reliability-tracking.png",
       },
       {
         name: "Provenance Tracing",
         desc: "Trails showing where a claim, image or quote actually came from, and how it changed along the way.",
+        sketch: "/sketches/forethought/provenance-tracing.png",
       },
       {
         name: "Epistemic Virtue Evals",
         desc: "Benchmarks that score AI systems on honesty, calibration and resistance to manipulation, so truthful models win.",
+        sketch: "/sketches/forethought/epistemic-virtue-evals.png",
       },
     ],
-    shippingNow: ["X Community Notes", "roastmypost"],
+    shippingNow: [
+      { name: "X Community Notes", href: "https://communitynotes.x.com", logo: "/logos/community-notes.png" },
+      { name: "roastmypost", href: "https://roastmypost.org", logo: "/logos/roastmypost.png" },
+    ],
     goDeeper: [
       { label: "Collective epistemics", href: "https://www.forethought.org/research/design-sketches-collective-epistemics" },
       { label: "AI and epistemics: good, bad, ugly", href: "https://www.forethought.org/research/ai-impacts-on-epistemics-the-good-the-bad-and-the-ugly" },
@@ -117,23 +155,29 @@ export const domains: Domain[] = [
     pillar: "Clear sight",
     cluster: "Strategic awareness",
     clusterUrl: "https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness",
-    sketch: "/sketches/domains/clear-sight.png",
+    sketch: "/sketches/forethought/strategic-awareness-overview.png",
     mapBlurb: "Cheap, widely shared foresight, so we meet what’s coming with eyes open.",
     build: [
       {
         name: "Ambient Superforecasting",
         desc: "Calibrated forecasts on the questions that matter, cheap enough to sit inside every news story and every decision.",
+        sketch: "/sketches/forethought/ai-forecasting.png",
       },
       {
         name: "Scenario Planning on Tap",
         desc: "Scenario analysis that used to take a strategy team a month, available to any organisation in an afternoon.",
+        sketch: "/sketches/forethought/scenario-planning.png",
       },
       {
         name: "Automated OSINT",
         desc: "Open-source intelligence gathering and verification at machine speed, keeping eyes on the things that matter.",
+        sketch: "/sketches/forethought/automated-osint.png",
       },
     ],
-    shippingNow: ["Metaculus", "Manifold"],
+    shippingNow: [
+      { name: "Metaculus", href: "https://www.metaculus.com", logo: "/logos/metaculus.png" },
+      { name: "Manifold", href: "https://manifold.markets", logo: "/logos/manifold.png" },
+    ],
     goDeeper: [
       { label: "Tools for strategic awareness", href: "https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness" },
     ],
@@ -143,28 +187,35 @@ export const domains: Domain[] = [
     pillar: "Coordination that was impossible before",
     cluster: "Defence-favoured coordination tech",
     clusterUrl: "https://www.forethought.org/research/design-sketches-defense-favoured-coordination-tech",
-    sketch: "/sketches/domains/coordination.png",
+    sketch: "/sketches/forethought/coordination-overview.png",
     mapBlurb:
       "Tools that help groups make and keep agreements, designed to favour cooperation over coercion.",
     build: [
       {
         name: "Automated Negotiation",
         desc: "AI mediators that explore the full space of possible trades and find deals both sides prefer to the status quo.",
+        sketch: "/sketches/forethought/automated-negotiation.png",
       },
       {
         name: "Arbitrarily Easy Arbitration",
         desc: "Dispute resolution cheap and fast enough that even small agreements become worth making and keeping.",
+        sketch: "/sketches/forethought/arbitration.png",
       },
       {
         name: "Fast Facilitation",
         desc: "AI facilitators that help large groups deliberate: hearing everyone, finding common ground, keeping bad faith in check.",
+        sketch: "/sketches/forethought/fast-facilitation.png",
       },
       {
         name: "AI Delegates",
         desc: "Agents that represent your considered views in negotiations and consultations you could never attend yourself.",
       },
     ],
-    shippingNow: ["Polis", "Habermas Machine", "Chord"],
+    shippingNow: [
+      { name: "Polis", href: "https://pol.is", logo: "/logos/polis.png" },
+      { name: "Habermas Machine" },
+      { name: "Chord" },
+    ],
     goDeeper: [
       { label: "Defence-favoured coordination tech", href: "https://www.forethought.org/research/design-sketches-defense-favoured-coordination-tech" },
       { label: "Moral public goods are a big deal", href: "https://www.forethought.org/research/moral-public-goods-are-a-big-deal-for-whether-we-get-a-good-future" },
@@ -181,13 +232,33 @@ export const fieldMap = {
   closing: "Which one will *you* build?",
 };
 
+export type Quote = {
+  text: string;
+  attribution: string; // role-attributed unless a real public quote
+  href?: string; // source link for real public quotes
+  placeholder?: boolean;
+};
+
 export const funders = {
   heading: "You won’t be building alone",
   body: [
-    "This is a field with real momentum behind it. Funders across philanthropy and venture are very interested in backing people who work here. Researchers are mapping the open problems. A community is forming around the people who build.",
-    "We exist to connect them: the builders with the ideas, and the support to make them real. If you’re building something in this space, we want to help you find your collaborators, your first users, and your funding.",
+    "We exist to connect builders with the ideas, the collaborators, and the funding to make them real.",
   ],
-  cta: "Join the community",
+  logosLabel: "The field’s backers and builders",
+  logos: [
+    { name: "Coefficient Giving", logo: "/logos/coefficient-giving.png", href: "https://www.openphilanthropy.org", placeholder: true },
+    { name: "Future of Life Foundation", logo: "/logos/flf.png", href: "https://www.flf.org", placeholder: true },
+    { name: "Survival and Flourishing Fund", logo: "/logos/sff.png", href: "https://survivalandflourishing.fund", placeholder: true },
+    { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
+    { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
+  ] as Mark[],
+  quotes: [] as Quote[], // filled by the quotes task
+  community: {
+    line: "Builders are already comparing notes in our Slack.",
+    count: "120+ builders inside", // PLACEHOLDER count: confirm real number with Alex
+    slackLogo: "/logos/slack.png",
+    cta: "Join the community",
+  },
 };
 
 export const resources = {
