@@ -17,19 +17,18 @@ export const hero = {
   eyebrow: "AI for epistemics & coordination",
   headline: "Build a *wiser* civilisation",
   subtitle:
-    "AI can help us *think*, decide, and *cooperate*. Help us pull society toward a more sensible, abundant future.",
+    "AI can help us *think*, *decide*, and *cooperate*. Help us pull society toward a more sensible, abundant future.",
   primaryCta: "Join the community",
   secondaryCta: "See what needs building",
 };
 
 export const whyNow = {
-  heading: "Far more than productivity",
+  heading: "What a wiser civilisation runs on",
   body: [
-    "Right now, near-term AI is mostly used to speed up writing emails and code. The same technology could be helping us forecast more accurately, reason more clearly, and coordinate across divides in society we have never been able to cross before.",
-    "This isn’t a promise about some far-off superintelligence. We just need the builders to make it real.",
+    "AI could be helping us forecast more accurately, reason more clearly, and coordinate across divides we have never been able to cross. That is the infrastructure a wiser civilisation runs on, and almost nobody is building it. Speeding up work pays today; tools that make society wiser are public goods, and the market won’t supply them on its own.",
+    "We think a wiser world is achievable, soon. It doesn’t wait for superintelligence. It waits for builders.",
   ],
   pullout: "It’s possible *now*.",
-  pillarLeadIn: "We think it is worth building toward something far more ambitious.",
   closing: "Get these right and they compound into a more sensible world, and a new age of abundance.",
 };
 

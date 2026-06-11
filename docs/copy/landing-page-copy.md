@@ -26,24 +26,30 @@ sensible, abundant future.
 - **Nav:** Vision · The Field · Resources
 - **Button:** Join the community _(opens join-form modal)_
 
-## Section 2 — Why this, why now  `LOCKED`
+## Section 2 — Why this, why now  `REOPENED (June 2026 feedback round)`
 
-**Heading:** Far more than productivity
+**Heading:** What a wiser civilisation runs on
 
-**Body (para 1):** Right now, near-term AI is mostly used to speed up writing emails and code. The
-same technology could be helping us forecast more accurately, reason more clearly, and coordinate
-across divides in society we have never been able to cross before.
+**Body (para 1):** AI could be helping us forecast more accurately, reason more clearly, and
+coordinate across divides we have never been able to cross. That is the infrastructure a wiser
+civilisation runs on, and almost nobody is building it. Speeding up work pays today; tools that
+make society wiser are public goods, and the market won't supply them on its own.
 
 **Pull-out line (serif display):** It's possible now.
 
-**Body (para 2):** This isn't a promise about some far-off superintelligence. We just need the
-builders to make it real.
+**Body (para 2):** We think a wiser world is achievable, soon. It doesn't wait for
+superintelligence. It waits for builders.
 
-> Same words as the original single paragraph; split into two with the punchline pulled out as a
-> display line ("now" carries the italic accent). The hero subtitle carries serif-italic accents on
-> "think" and "cooperate". Site copy uses typographic apostrophes throughout.
+> Rewritten per feedback "focus on what we're trying to build instead": affirmative lead, the
+> productivity contrast demoted to a public-goods explanation, para 2 flipped from disclaimer to
+> summons. Tone follows the Forethought design-sketches register (short declaratives, honest
+> "we think"). The pull-out keeps the italic accent on "now". The hero subtitle carries
+> serif-italic accents on "think", "decide" and "cooperate". Site copy uses typographic
+> apostrophes throughout.
 
-**Pillar lead-in:** We think it is worth building toward something far more ambitious.
+**Pillar lead-in:** _Cut (June 2026): para 2 now ends on "It waits for builders." and hands
+straight off to the pillar cards; the lead-in duplicated para 2's "We think" opening and competed
+visually with the pull-out line._
 
 **Pillars (four, mirroring the four field-map clusters):**
 1. **Cognitive sovereignty** - AI that helps you think for yourself instead of thinking for you.

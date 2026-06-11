@@ -15,6 +15,11 @@ out/
 .env.*
 !.env.example
 
+# Confidential external memos (marked do-not-share; keep local only)
+/docs/LizkaNotes.pdf
+/docs/strategymemo1.pdf
+/docs/strategymemo2.pdf
+
 # Logs
 *.log
 npm-debug.log*

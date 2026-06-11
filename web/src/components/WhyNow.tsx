@@ -11,7 +11,6 @@ export default function WhyNow() {
           <p className="lede">{whyNow.body[0]}</p>
           <p className="why-pullout">{emphasise(whyNow.pullout)}</p>
           <p className="lede lede-follow">{whyNow.body[1]}</p>
-          <p className="why-leadin">{whyNow.pillarLeadIn}</p>
         </div>
 
         <div className="pillars">
