@@ -512,3 +512,25 @@ present on disk but absent from the served stylesheet. Fix: stop server, delete
   coaches (not in-field).
 - Resources library moved off the landing page to a placeholder `/resources` route (nav,
   footer, sitemap updated). Landing page now ends Hero → WhyNow → FieldMap → ProofWall → Join.
+
+**Iteration 2 (same evening):**
+- Community strip: real member photos (Alex Csaky via Gravatar; Max Dalton, Lizka Vaintrob,
+  Owen Cotton-Barratt from Forethought's team page; Eli Lifland from his site; Oly Sourbut
+  from his Substack). Member consent joins the pre-launch gate. "120+ builders inside" cut.
+  Redundant eyebrow above the proof-wall heading cut.
+- `/field` page (nav "The Field" now leads there; landing keeps its field-map section for the
+  hero scroll CTA). Funding added to the header; funding page copy rewritten ("Get your work
+  in front of funders", confident lede, "Tell us what you're building" button).
+- Dismissible work-in-progress badge, bottom right on all pages (`demoNotice` in `site.ts`,
+  set to null at launch).
+- **Proof wall quotes are now all real**: agent-researched, every quote fetch-verified
+  verbatim. Summerfield (Habermas Machine), Audrey Tang (genuine Reboot Democracy
+  conversation, not the jdd-kami Substack), Vitalik, Tetlock (Edge.org 2012), Ralston (SAIF
+  launch, TechCrunch). The two role-attributed placeholders are gone; the remaining
+  placeholder ask-list is funder marks + member consent only.
+- **`/resources` is a real library** built from a verified research pass: foundational
+  reading (7), open opportunities with honest statuses as of 11 Jun 2026 (DeepMind/Schmidt
+  multi-agent call open to 8 Aug 2026; Halcyon/SAIF/LTFF rolling; **MATS autumn cohort closed
+  7 Jun; FLF fellowship currently has no open call, page 404s**), more shipping tools (6),
+  communities (6). Omitted as unverifiable today: Longview Emerging Challenges Fund
+  application route, Manifund (bot-blocked, HTTP 429): re-check manually before adding.
