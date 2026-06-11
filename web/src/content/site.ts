@@ -17,7 +17,7 @@ export const hero = {
   eyebrow: "AI for epistemics & coordination",
   headline: "Build a *wiser* civilisation",
   subtitle:
-    "The same AI that could drown the world in noise can be the best thing that ever happened to how we *think*, decide, and *cooperate*. Founders, researchers, builders: help us pull society toward a more sensible, abundant future.",
+    "AI can help us *think*, decide, and *cooperate*. Help us pull society toward a more sensible, abundant future.",
   primaryCta: "Join the community",
   secondaryCta: "See what needs building",
 };

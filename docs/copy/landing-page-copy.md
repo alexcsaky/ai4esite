@@ -12,9 +12,8 @@
 
 **Headline:** Build a wiser civilisation
 
-**Subtitle:** The same AI that could drown the world in noise can be the best thing that ever
-happened to how we think, decide, and cooperate. Founders, researchers, builders: help us pull
-society toward a more sensible, abundant future.
+**Subtitle:** AI can help us think, decide, and cooperate. Help us pull society toward a more
+sensible, abundant future.
 
 **Primary CTA:** Join the community
 **Secondary CTA:** See what needs building ↓

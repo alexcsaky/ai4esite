@@ -415,3 +415,17 @@ state) and `/api/submit` 200 path.
 - **Motion:** sky blooms drift very slowly (80s alternate, transform-only, oversized canvas);
   the "you" in "Which one will *you* build?" cycles through the four domain colours (14s).
   Both inside `prefers-reduced-motion: no-preference`.
+
+## "The Masterplan" — local redesign exploration (parked, lives outside the repo)
+
+A from-scratch redesign exploration (June 2026, Claude Fable 5) produced **"The Masterplan"**: the
+field presented as a civic district plan. Four tinted districts on a figure-ground city map;
+shipping tools as solid buildings, the fifteen unbuilt tools as dashed plots ("yours to build",
+claiming one pre-fills the join form), the join section as the commons. Counts computed from
+data so the plan cannot overstate.
+
+Built as a complete standalone static site (no framework) and deliberately kept **out of this
+repo**: it lives at `..\masterplan-site\` next to the repo, with a README covering the concept,
+the bake-off decisions (what was rejected and why), and how to run it
+(`python -m http.server 8123`). Parked for a future decision; porting path mirrors the Luminous
+switch (presentation layer only, `site.ts` content model unchanged).
