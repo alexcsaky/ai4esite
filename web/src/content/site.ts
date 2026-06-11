@@ -33,10 +33,10 @@ export const heroProof: { label: string; marks: Mark[] } = {
   label: "With support and research from",
   marks: [
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
-    { name: "Coefficient Giving", logo: "/logos/coefficient-giving.png", href: "https://www.openphilanthropy.org", placeholder: true },
+    { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },
     { name: "Future of Life Foundation", logo: "/logos/flf.png", href: "https://www.flf.org", placeholder: true },
+    { name: "SAIF", logo: "/logos/saif.png", href: "https://www.saif.vc", placeholder: true },
     { name: "Survival and Flourishing Fund", logo: "/logos/sff.png", href: "https://survivalandflourishing.fund", placeholder: true },
-    { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
   ],
 };
 
@@ -246,11 +246,10 @@ export const funders = {
   ],
   logosLabel: "The field’s backers and builders",
   logos: [
-    { name: "Coefficient Giving", logo: "/logos/coefficient-giving.png", href: "https://www.openphilanthropy.org", placeholder: true },
-    { name: "Future of Life Foundation", logo: "/logos/flf.png", href: "https://www.flf.org", placeholder: true },
-    { name: "Survival and Flourishing Fund", logo: "/logos/sff.png", href: "https://survivalandflourishing.fund", placeholder: true },
-    { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
+    { name: "Halcyon Futures", logo: "/logos/halcyon.png", href: "https://halcyonfutures.org", placeholder: true },
     { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
+    { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
+    { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },
   ] as Mark[],
   quotes: [
     {
