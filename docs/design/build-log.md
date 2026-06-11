@@ -429,3 +429,35 @@ repo**: it lives at `..\masterplan-site\` next to the repo, with a README coveri
 the bake-off decisions (what was rejected and why), and how to run it
 (`python -m http.server 8123`). Parked for a future decision; porting path mirrors the Luminous
 switch (presentation layer only, `site.ts` content model unchanged).
+
+## Copy feedback round (11 June 2026)
+
+External feedback batch worked through point by point, informed by two confidential strategy
+memos + Lizka's notes (gitignored PDFs in `docs/`, never quote on-site) and a verbatim capture of
+the five Forethought design-sketches pages (`docs/reference/forethought-sketches/`, public, the
+copy-tone reference).
+
+- **Hero subtitle** tightened to "AI can help us *think*, *decide*, and *cooperate*. Help us pull
+  society toward a more sensible, abundant future."
+- **Section 2 rewrite** ("this is weak, focus on what we're trying to build"): heading now
+  "What a wiser civilisation runs on"; affirmative lead, productivity contrast demoted to a
+  public-goods explanation ("the market won't supply them on its own"); para 2 ends "It waits
+  for builders." Pillar lead-in cut.
+- **Pillar cards cut entirely**: with the field map directly below, the grid was a thinner
+  duplicate of the same four domains. Section 2 is now a pure text manifesto; the compound line
+  moved to the field-map close (`.field-closing-lead` above "Which one will *you* build?").
+  `pillarBlurb` removed from the content model.
+- **Field-map framing** ("CTA reads as build-the-field, not build-the-tools"): heading now
+  "These tools are waiting to be built"; the field is no longer the build object.
+- **"Cognitive sovereignty" → "Wiser decisions"** (feedback: name didn't capture
+  angels-on-the-shoulder): outcome-named like the other pillars; map blurb now the
+  decisions-gap framing "from daily life to the situation room" (high-stakes span, not just
+  consumer coaching). Renamed in site metadata + funding page too; internal id and sketch
+  filename unchanged.
+
+Open items for next round: Lizka-derived additions (open-opportunities links: MATS, FLF
+fellowship, funding calls; expanded resources/writing list — Resources section still DRAFT),
+tone pass on remaining card blurbs, larger visual changes (next session, design-before-build).
+
+**Verified:** dev-server recompiles clean, manual localhost review of each change. Noted in dev:
+Next flags the first field-map sketch as LCP; consider `loading="eager"` on it.

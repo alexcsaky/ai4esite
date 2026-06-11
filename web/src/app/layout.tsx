@@ -16,7 +16,7 @@ const instrument = Instrument_Serif({
 });
 
 const title = "Wiser Societies";
-const description = `${plain(hero.headline)}. A community of founders, researchers and builders creating AI for cognitive sovereignty, a shared reality we can trust, clear sight, and coordination.`;
+const description = `${plain(hero.headline)}. A community of founders, researchers and builders creating AI for wiser decisions, a shared reality we can trust, clear sight, and coordination.`;
 
 // metadataBase is intentionally unset: Next falls back to the Vercel
 // production URL, so OG images resolve on the live deployment. Set it to the

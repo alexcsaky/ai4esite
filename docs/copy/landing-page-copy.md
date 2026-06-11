@@ -51,9 +51,16 @@ superintelligence. It waits for builders.
 straight off to the pillar cards; the lead-in duplicated para 2's "We think" opening and competed
 visually with the pull-out line._
 
-**Pillars (four, mirroring the four field-map clusters):**
-1. **Cognitive sovereignty** - AI that helps you think for yourself instead of thinking for you.
-   Clearer reasoning, better decisions, and minds that are harder to manipulate.
+**Pillar cards:** _Cut (June 2026): with the field map directly below covering the same four
+domains in full, the pillar grid was a thinner duplicate. Section 2 now ends on "It waits for
+builders." and hands straight to the field map's "These tools are waiting to be built". The
+blurbs below are kept as reference copy only (no longer rendered):_
+1. **Wiser decisions** - AI on the shoulder of anyone who has to decide: a proper briefing before
+   the big call, a coach when you're stuck, a flag before a choice you'd regret. The same tools
+   scale from everyday choices to the rooms where the highest-stakes decisions get made.
+   _(Renamed from "Cognitive sovereignty" per June 2026 feedback: the old name and defensive
+   framing didn't capture the angels-on-the-shoulder cluster, which is about supportive uplift
+   across the stakes range, not just manipulation-resistance.)_
 2. **A shared reality we can trust** - An information environment where truth travels faster than
    falsehood, where you can tell what's reliable and who to trust, and where bad actors find it
    harder to deceive.
@@ -62,12 +69,21 @@ visually with the pull-out line._
 4. **Coordination that was impossible before** - Helping groups across society build trust, find
    agreement, and strike deals the old tools could never reach, built to favour defence over attack.
 
-**Closing line:** Get these right and they compound into a more sensible world, and a new age of abundance.
+**Closing line:** _Moved (June 2026) to the end of Section 3, where "these" has its referent:
+the reader has just seen all four domains in full._
 
-## Section 3 — The field map  `LOCKED`
+## Section 3 — The field map  `REOPENED (June 2026 feedback round)`
 
-**Intro:** A whole field is waiting to be built. Here are four domains, the kinds of tools each one
-needs, and some of the people starting to build them.
+**Heading:** These tools are waiting to be built
+
+**Intro:** Four domains, what each one needs, and some of the people already building.
+
+> Rewritten per feedback that the CTA read as "build the field" rather than "build the tools":
+> the tools are now the thing waiting to be built, not the field.
+
+**Closing lead (serif, above the invitation):** Get these right and they compound into a more
+sensible world, and a new age of abundance. _(Moved here from Section 2 when the pillar cards
+were cut.)_
 
 **Closing invitation:** Which one will you build?
 
@@ -78,8 +94,9 @@ needs, and some of the people starting to build them.
 > are DRAFT copy. The cluster label above each card title links to the matching Forethought
 > design-sketches page.
 
-### Card 1 — Cognitive sovereignty · *Angels on the shoulder →*
-AI that works for you, not on you: helping you learn, decide, and act on your own considered values.
+### Card 1 — Wiser decisions · *Angels on the shoulder →*
+Tools that close the gap between the decisions we could make and the ones we actually make, from
+daily life to the situation room.
 - **Tools to build:** Guardian Angels · Deep Briefing (an AI chief of staff) · Reflection
   Scaffolding · Aligned Recommenders
 - **Shipping now:** _Wide open. Building here? Get in touch →_  (empty-as-invitation; reuse this

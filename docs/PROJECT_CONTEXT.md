@@ -49,9 +49,10 @@ The umbrella decomposes into four clusters, each backed by a Forethought design-
 set of concrete tool ideas. These are the backbone of the site, the nav, and any "what is this
 field?" explanation:
 
-1. **Cognitive sovereignty** (Forethought cluster: *Angels on the shoulder*) — personal AI that
-   helps you act on your own considered values instead of thinking for you. Tools: Guardian Angels,
-   Deep Briefing (an AI chief of staff), Reflection Scaffolding, Aligned Recommenders.
+1. **Wiser decisions** (Forethought cluster: *Angels on the shoulder*; renamed from "Cognitive
+   sovereignty" June 2026) — AI that closes the gap between the decisions people could make and the
+   ones they actually make, from everyday choices to the highest-stakes rooms. Tools: Guardian
+   Angels, Deep Briefing (an AI chief of staff), Reflection Scaffolding, Aligned Recommenders.
 2. **A shared reality we can trust** (*Collective epistemics*) — repairing the shared information
    environment so honesty out-competes noise and manipulation. Tools: Community Notes for Everything,
    Reliability Tracking, Provenance Tracing, Epistemic Virtue Evals.

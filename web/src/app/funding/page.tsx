@@ -23,7 +23,7 @@ export default function FundingPage() {
             <h1 className="section-title">Register your interest in funding</h1>
             <p className="lede">
               There is real money looking for the right people to back in this space. If you are
-              building tools for cognitive sovereignty, a shared reality we can trust, clear sight,
+              building tools for wiser decisions, a shared reality we can trust, clear sight,
               or coordination that was impossible before, tell us about it. We will try to connect
               promising work with funders in our network who are interested in this field.
             </p>

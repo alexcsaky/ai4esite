@@ -29,18 +29,16 @@ export const whyNow = {
     "We think a wiser world is achievable, soon. It doesn’t wait for superintelligence. It waits for builders.",
   ],
   pullout: "It’s possible *now*.",
-  closing: "Get these right and they compound into a more sensible world, and a new age of abundance.",
 };
 
 export type Tool = { name: string; desc: string };
 
 export type Domain = {
   id: string;
-  pillar: string; // value framing (Section 2)
+  pillar: string; // domain name (field-map card title)
   cluster: string; // Forethought cluster name
   clusterUrl: string;
   sketch: string; // /sketches/domains/*.png
-  pillarBlurb: string; // one-liner for the pillar
   mapBlurb: string; // one-liner for the field map
   build: Tool[]; // tools to build, each expandable to a one-line concept
   shippingNow: string[]; // real tools, or [] -> "wide open"
@@ -50,14 +48,12 @@ export type Domain = {
 export const domains: Domain[] = [
   {
     id: "cognitive-sovereignty",
-    pillar: "Cognitive sovereignty",
+    pillar: "Wiser decisions",
     cluster: "Angels on the shoulder",
     clusterUrl: "https://www.forethought.org/research/design-sketches-angels-on-the-shoulder",
     sketch: "/sketches/domains/cognitive-sovereignty.png",
-    pillarBlurb:
-      "AI that helps you think for yourself instead of thinking for you. Clearer reasoning, better decisions, and minds that are harder to manipulate.",
     mapBlurb:
-      "AI that works for you, not on you: helping you learn, decide, and act on your own considered values.",
+      "Tools that close the gap between the decisions we could make and the ones we actually make, from daily life to the situation room.",
     build: [
       {
         name: "Guardian Angels",
@@ -89,8 +85,6 @@ export const domains: Domain[] = [
     cluster: "Collective epistemics",
     clusterUrl: "https://www.forethought.org/research/design-sketches-collective-epistemics",
     sketch: "/sketches/domains/shared-reality.png",
-    pillarBlurb:
-      "An information environment where truth travels faster than falsehood, where you can tell what’s reliable and who to trust, and where bad actors find it harder to deceive.",
     mapBlurb:
       "Repairing the information commons so honesty out-competes noise and manipulation.",
     build: [
@@ -124,8 +118,6 @@ export const domains: Domain[] = [
     cluster: "Strategic awareness",
     clusterUrl: "https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness",
     sketch: "/sketches/domains/clear-sight.png",
-    pillarBlurb:
-      "Forecasting, scenario-planning and sense-making on tap, so we navigate the AI transition by foresight rather than by luck.",
     mapBlurb: "Cheap, widely shared foresight, so we meet what’s coming with eyes open.",
     build: [
       {
@@ -152,8 +144,6 @@ export const domains: Domain[] = [
     cluster: "Defence-favoured coordination tech",
     clusterUrl: "https://www.forethought.org/research/design-sketches-defense-favoured-coordination-tech",
     sketch: "/sketches/domains/coordination.png",
-    pillarBlurb:
-      "Helping groups across society build trust, find agreement, and strike deals the old tools could never reach, built to favour defence over attack.",
     mapBlurb:
       "Tools that help groups make and keep agreements, designed to favour cooperation over coercion.",
     build: [
@@ -183,9 +173,11 @@ export const domains: Domain[] = [
 ];
 
 export const fieldMap = {
-  heading: "A whole field is waiting to be built",
+  heading: "These tools are waiting to be built",
   intro:
-    "Here are four domains, the kinds of tools each one needs, and some of the people starting to build them.",
+    "Four domains, what each one needs, and some of the people already building.",
+  closingLead:
+    "Get these right and they compound into a more sensible world, and a new age of abundance.",
   closing: "Which one will *you* build?",
 };
 

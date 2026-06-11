@@ -119,7 +119,7 @@
 .why-pullout { margin-top: 26px; font-family: var(--font-display); font-size: 1.9rem; color: var(--ink); }
 .why-pullout em { font-style: italic; color: var(--terracotta); }
 /* serif display lines that aren't headings still get balanced wrapping */
-.field-closing, .why-compound, .why-pullout, .foot-tag { text-wrap: balance; }
+.field-closing, .field-closing-lead, .why-pullout, .foot-tag { text-wrap: balance; }
 
 /* section divider — three diamonds, echoes the favicon + tool markers */
 .divider { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 10px 0; }
@@ -193,22 +193,6 @@
 /* ---------- why-now + pillars ---------- */
 .why { padding: 56px 0 24px; }
 .why .section-title { margin-top: 10px; }
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
-.pillar {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 24px 22px;
-  box-shadow: 0 10px 30px rgba(42, 33, 24, 0.06);
-}
-.pillar-n {
-  width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 1.15rem; color: #fff; background: var(--terracotta);
-}
-.pillar:nth-child(2) .pillar-n { background: var(--teal-deep); }
-.pillar:nth-child(3) .pillar-n { background: var(--honey-deep); }
-.pillar:nth-child(4) .pillar-n { background: var(--rose-deep); }
-.pillar h3 { font-size: 1.34rem; margin: 14px 0 8px; line-height: 1.1; }
-.pillar p { font-size: 0.95rem; color: var(--ink-soft); }
-.why-compound { margin: 36px auto 0; font-family: var(--font-display); font-size: 1.5rem; max-width: 30em; text-align: center; color: var(--ink); }
 
 /* ---------- field map ---------- */
 .field { padding: 56px 0 40px; }
@@ -265,7 +249,8 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 .deeper a:hover { color: var(--ink); }
 .deeper a:hover::before { transform: translate(2px, -2px); }
 
-.field-closing { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); text-align: center; padding: 46px 0 6px; }
+.field-closing-lead { margin: 46px auto 0; font-family: var(--font-display); font-size: 1.5rem; max-width: 30em; text-align: center; color: var(--ink); }
+.field-closing { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); text-align: center; padding: 14px 0 6px; }
 .field-closing em { font-style: italic; color: var(--terracotta); }
 
 /* per-domain halo + accent colours (accent-deep drives cluster, markers, dots) */
@@ -329,7 +314,6 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
   .callpanel { grid-template-columns: 1fr; padding: 32px; }
   .nav-left { gap: 16px; }
   .nav-link { font-size: 0.85rem; }
-  .pillars { grid-template-columns: 1fr 1fr; }
   .res-grid { grid-template-columns: 1fr 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 22px 28px; }
   .foot-brand { grid-column: 1 / -1; }
@@ -341,7 +325,6 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
   .nav-link { display: none; }
   .hero-title { font-size: 2.7rem; }
   .hero-lede { font-size: 1.14rem; }
-  .pillars { grid-template-columns: 1fr; }
   .res-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
 }
@@ -387,7 +370,7 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
    Unsupported browsers / reduced-motion simply show content normally. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .why-top, .pillars, .field-intro, .domain, .field-closing,
+    .why-top, .field-intro, .domain, .field-closing-lead, .field-closing,
     .funders .center, .callpanel, .resources .center, .res-grid, .foot-grid {
       animation: reveal-rise linear both;
       animation-timeline: view();

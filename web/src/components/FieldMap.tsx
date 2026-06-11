@@ -86,6 +86,7 @@ export default function FieldMap() {
           </article>
         ))}
 
+        <p className="field-closing-lead">{fieldMap.closingLead}</p>
         <p className="field-closing">{emphasise(fieldMap.closing)}</p>
       </div>
     </section>
