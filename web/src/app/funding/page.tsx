@@ -6,7 +6,7 @@ import FundingForm from "@/components/FundingForm";
 export const metadata: Metadata = {
   title: "Funding · Wiser Societies",
   description:
-    "Register your interest in funding for work on AI for epistemics and coordination. We connect promising builders with funders interested in this field.",
+    "Get your work on AI for epistemics and coordination in front of funders. We connect promising builders with funders interested in this field.",
 };
 
 export default function FundingPage() {
@@ -20,12 +20,12 @@ export default function FundingPage() {
         <div className="wrap">
           <div className="page-intro">
             <span className="eyebrow">Funding</span>
-            <h1 className="section-title">Register your interest in funding</h1>
+            <h1 className="section-title">Get your work in front of funders</h1>
             <p className="lede">
-              There is real money looking for the right people to back in this space. If you are
-              building tools for wiser decisions, a shared reality we can trust, clear sight,
-              or coordination that was impossible before, tell us about it. We will try to connect
-              promising work with funders in our network who are interested in this field.
+              There is real money looking for the right people to back. If you&rsquo;re building
+              tools for wiser decisions, a shared reality we can trust, clear sight, or
+              coordination that was impossible before, tell us. When we see a fit, we make the
+              introduction.
             </p>
           </div>
           <div className="page-form-wrap">

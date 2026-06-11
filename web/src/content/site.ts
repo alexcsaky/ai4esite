@@ -9,6 +9,7 @@ export const brand = {
 export const nav = [
   { label: "Vision", href: "/#vision" },
   { label: "The Field", href: "/field" },
+  { label: "Funding", href: "/funding" },
   { label: "Resources", href: "/resources" },
 ];
 

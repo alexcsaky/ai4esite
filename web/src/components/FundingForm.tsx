@@ -62,7 +62,7 @@ export default function FundingForm() {
         <textarea id="f-help" name="support" />
       </div>
       <button className="submit" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Register interest"}
+        {status === "sending" ? "Sending…" : "Tell us what you’re building"}
       </button>
       {status === "error" && (
         <p className="form-error" role="alert">
