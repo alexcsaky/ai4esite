@@ -254,22 +254,32 @@ export const funders = {
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
     { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },
   ] as Mark[],
+  // All quotes verified verbatim against the linked sources, 11 Jun 2026.
   quotes: [
     {
-      // Verified verbatim 11 Jun 2026 against the source post.
+      text: "Helping people find agreement is a new frontier for AI. We didn’t know if it was going to be any good, but in the event, we found that it was not only as good as but better than humans trying to do the same job.",
+      attribution: "Chris Summerfield, co-author of DeepMind’s Habermas Machine paper",
+      href: "https://www.positive.news/society/ai-mediation-tool-could-help-people-find-common-ground/",
+    },
+    {
+      text: "I think that democracy can be fast, fair, and fun again.",
+      attribution: "Audrey Tang, Taiwan’s first Digital Minister",
+      href: "https://rebootdemocracy.ai/blog/deliberating-with-the-public",
+    },
+    {
       text: "I look forward to seeing both Community Notes, and hopefully many more algorithms of a similar spirit, develop and grow over the next decade.",
       attribution: "Vitalik Buterin, on Community Notes",
       href: "https://vitalik.eth.limo/general/2023/08/16/communitynotes.html",
     },
     {
-      text: "The bottleneck in this field isn’t money or ideas. It’s builders. Every serious attempt gets attention.",
-      attribution: "Programme officer, AI philanthropy",
-      placeholder: true,
+      text: "If pundits feel that their accuracy is benchmarked they will be more careful about what they say, they’ll be more thoughtful about what they say, and it will elevate the quality of public debate.",
+      attribution: "Philip Tetlock, co-creator of the Good Judgment Project",
+      href: "https://www.edge.org/conversation/philip_tetlock-how-to-win-at-forecasting",
     },
     {
-      text: "The design sketches are public. The research is mapped. Someone just has to build the things.",
-      attribution: "Research lead, epistemics organisation",
-      placeholder: true,
+      text: "I intend to fund startups whose primary objective is safe AI — as I have (very broadly) defined it.",
+      attribution: "Geoff Ralston, founder of SAIF, former President of Y Combinator",
+      href: "https://techcrunch.com/2025/04/17/former-y-combinator-president-geoff-ralston-launches-new-ai-safety-fund/",
     },
   ] as Quote[],
   community: {
@@ -294,6 +304,174 @@ export const resources = {
   heading: "The resources library",
   intro: "The research and writing this field map draws on, gathered in one place.",
 };
+
+export type Resource = {
+  title: string;
+  href: string;
+  desc: string;
+  note?: string; // short status chip, e.g. application deadlines
+};
+
+// Every link fetch-verified live on 11 Jun 2026; statuses as found that day.
+export const resourceLibrary: { heading: string; items: Resource[] }[] = [
+  {
+    heading: "Foundational reading",
+    items: [
+      {
+        title: "AI Tools for Existential Security",
+        href: "https://www.forethought.org/research/ai-tools-for-existential-security",
+        desc: "Lizka Vaintrob and Owen Cotton-Barratt’s field roadmap: the application clusters and how to accelerate them.",
+      },
+      {
+        title: "The most interesting startup idea I’ve seen recently: AI for epistemics",
+        href: "https://80000hours.org/2024/05/project-idea-ai-for-epistemics/",
+        desc: "Benjamin Todd’s 80,000 Hours piece that framed the startup opportunity.",
+      },
+      {
+        title: "What’s important in “AI for epistemics”?",
+        href: "https://lukasfinnveden.substack.com/p/whats-important-in-ai-for-epistemics",
+        desc: "Lukas Finnveden on which interventions matter most, with concrete projects.",
+      },
+      {
+        title: "AI can help humans find common ground in democratic deliberation",
+        href: "https://www.science.org/doi/10.1126/science.adq2852",
+        desc: "The Habermas Machine result in Science: AI mediation outperformed human mediators across 5,000 participants.",
+      },
+      {
+        title: "Tech for Thinking",
+        href: "https://www.lesswrong.com/posts/HRWTs6BS7KJTwJKoM/tech-for-thinking",
+        desc: "Sarah Constantin’s survey of the emerging stack of truth-tracking tools.",
+      },
+      {
+        title: "AI for AI for Epistemics",
+        href: "https://www.lesswrong.com/posts/K7tG6Fuh6pkDGHAGx/ai-for-ai-for-epistemics",
+        desc: "Owen Cotton-Barratt and Lukas Finnveden on where the bottlenecks are shifting: compute, trust and evaluation.",
+      },
+      {
+        title: "Preparing for the Intelligence Explosion",
+        href: "https://www.forethought.org/research/preparing-for-the-intelligence-explosion",
+        desc: "MacAskill and Moorhouse on why decision-making quality becomes the binding constraint.",
+      },
+    ],
+  },
+  {
+    heading: "Open opportunities",
+    items: [
+      {
+        title: "Multi-agent AI safety funding call",
+        href: "https://deepmind.google/blog/investing-in-multi-agent-ai-safety-research/",
+        desc: "Up to $10m from Google DeepMind, Schmidt Sciences, ARIA and partners for research on agent networks, sandboxes and oversight.",
+        note: "Open now · deadline 8 August 2026",
+      },
+      {
+        title: "Halcyon Futures",
+        href: "https://halcyonfutures.org/",
+        desc: "Career-transition grants to $250k, nonprofit seed grants to $500k and investment for founders in AI safety.",
+        note: "Rolling",
+      },
+      {
+        title: "SAIF, the Safe AI Fund",
+        href: "https://saif.vc/",
+        desc: "$100k plus mentorship from Geoff Ralston’s early-stage fund for safe-AI startups.",
+        note: "Rolling",
+      },
+      {
+        title: "Foresight Institute grants",
+        href: "https://foresight.org/grants/",
+        desc: "Grant programmes that explicitly cover epistemics and decentralised cooperation.",
+        note: "Monthly deadlines",
+      },
+      {
+        title: "Long-Term Future Fund",
+        href: "https://funds.effectivealtruism.org/funds/far-future",
+        desc: "Small-to-medium grants; has backed epistemics and AI-tooling projects before.",
+        note: "Rolling",
+      },
+      {
+        title: "MATS",
+        href: "https://www.matsprogram.org/",
+        desc: "The main research-mentorship pipeline into the field.",
+        note: "Autumn 2026 cohort closed · watch for the next",
+      },
+      {
+        title: "Future of Life Foundation: AI for Human Reasoning",
+        href: "https://www.flf.org/",
+        desc: "The field’s flagship fellowship when it runs; priority areas are published and they recruit proactively.",
+        note: "No open call right now",
+      },
+    ],
+  },
+  {
+    heading: "More tools shipping now",
+    items: [
+      {
+        title: "Elicit",
+        href: "https://elicit.com/",
+        desc: "AI research assistant across 125 million papers.",
+      },
+      {
+        title: "Sensemaker",
+        href: "https://jigsaw-code.github.io/sensemaking-tools/",
+        desc: "Jigsaw’s open-source toolkit for analysing large-scale public input.",
+      },
+      {
+        title: "Fatebook",
+        href: "https://fatebook.io/",
+        desc: "The fastest way to make and track forecasts, solo or with a team.",
+      },
+      {
+        title: "AI Digest",
+        href: "https://theaidigest.org/",
+        desc: "Interactive explainers and agent demos for accurate intuitions about frontier AI.",
+      },
+      {
+        title: "Squiggle Hub",
+        href: "https://squigglehub.org/",
+        desc: "Write and share probabilistic estimation models.",
+      },
+      {
+        title: "Society Library",
+        href: "https://www.societylibrary.org/",
+        desc: "Structured maps of arguments and evidence on contested topics.",
+      },
+    ],
+  },
+  {
+    heading: "Communities and newsletters",
+    items: [
+      {
+        title: "Cooperative AI Foundation",
+        href: "https://www.cooperativeai.com/",
+        desc: "Seminars, courses and fellowships on AI and coordination.",
+      },
+      {
+        title: "Sentinel",
+        href: "https://sentinel-team.org/",
+        desc: "Weekly foresight briefings from a team of superforecasters.",
+      },
+      {
+        title: "Reboot Democracy",
+        href: "https://rebootdemocracy.ai/",
+        desc: "Weekly roundup and research blog on AI, governance and deliberation.",
+      },
+      {
+        title: "Forecasting Newsletter",
+        href: "https://forecasting.substack.com/",
+        desc: "Nuño Sempere’s long-running newsletter on forecasting and prediction markets.",
+      },
+      {
+        title: "Collective Intelligence Project",
+        href: "https://www.cip.org/",
+        desc: "Alignment Assemblies, Global Dialogues and research on AI and collective intelligence.",
+      },
+      {
+        title: "AISafety.com",
+        href: "https://aisafety.com/",
+        desc: "A maintained directory of communities, funding sources and events.",
+      },
+    ],
+  },
+];
 
 export const callToBuild = {
   heading: "What will *you* build?",
