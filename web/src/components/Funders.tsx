@@ -8,7 +8,6 @@ export default function Funders() {
   return (
     <section className="funders">
       <div className="wrap center">
-        <span className="eyebrow">You won&apos;t be alone</span>
         <h2 className="section-title">{funders.heading}</h2>
         {funders.body.map((p, i) => (
           <p className="lede" key={i}>
