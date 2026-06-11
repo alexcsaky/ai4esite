@@ -35,8 +35,9 @@ export type Mark = {
   placeholder?: boolean; // true = NOT confirmed; must be cleared before public launch
 };
 
-export const heroProof: { label: string; marks: Mark[] } = {
+export const heroProof: { label: string; labelNote: string; marks: Mark[] } = {
   label: "With support and research from",
+  labelNote: "(orgs are placeholders)",
   marks: [
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
     { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },

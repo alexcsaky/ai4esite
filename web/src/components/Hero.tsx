@@ -18,7 +18,9 @@ export default function Hero() {
           </a>
         </div>
         <div className="proof-strip anim d5" aria-label={heroProof.label}>
-          <span className="proof-label">{heroProof.label}</span>
+          <span className="proof-label">
+            {heroProof.label} <em className="proof-label-note">{heroProof.labelNote}</em>
+          </span>
           <ul>
             {heroProof.marks.map((m) => (
               <li key={m.name}>
