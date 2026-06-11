@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { hero, heroProof, sketchBand } from "@/content/site";
+import { hero, heroProof } from "@/content/site";
 import { emphasise } from "@/lib/emphasis";
 
 export default function Hero() {
@@ -29,20 +29,6 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="sketch-band anim d5">
-          {sketchBand.map((s) => (
-            <a key={s.domainId} href={`#${s.domainId}`} className="sketch-thumb">
-              <Image src={s.src} alt={s.alt} width={300} height={200} priority />
-            </a>
-          ))}
-          <p className="sketch-band-credit">
-            Design sketches by{" "}
-            <a href="https://www.forethought.org/research/design-sketches-for-a-more-sensible-world" target="_blank" rel="noreferrer">
-              Forethought
-            </a>
-            . Click one to see what it needs.
-          </p>
         </div>
       </div>
     </section>

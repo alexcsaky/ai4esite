@@ -5,5 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/funding`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/resources`, changeFrequency: "monthly", priority: 0.6 },
   ];
 }

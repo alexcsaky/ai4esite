@@ -9,7 +9,7 @@ export const brand = {
 export const nav = [
   { label: "Vision", href: "/#vision" },
   { label: "The Field", href: "/#field" },
-  { label: "Resources", href: "/#resources" },
+  { label: "Resources", href: "/resources" },
 ];
 
 // *word* in copy marks the serif-italic accent; rendered by lib/emphasis.tsx.
@@ -37,15 +37,9 @@ export const heroProof: { label: string; marks: Mark[] } = {
     { name: "Future of Life Foundation", logo: "/logos/flf.png", href: "https://www.flf.org", placeholder: true },
     { name: "SAIF", logo: "/logos/saif.png", href: "https://www.saif.vc", placeholder: true },
     { name: "Survival and Flourishing Fund", logo: "/logos/sff.png", href: "https://survivalandflourishing.fund", placeholder: true },
+    { name: "Halcyon Futures", logo: "/logos/halcyon.png", href: "https://halcyonfutures.org", placeholder: true },
   ],
 };
-
-export const sketchBand: { src: string; alt: string; domainId: string }[] = [
-  { src: "/sketches/forethought/guardian-angel.png", alt: "Guardian Angel design sketch", domainId: "cognitive-sovereignty" },
-  { src: "/sketches/forethought/community-notes.png", alt: "Community Notes context card sketch", domainId: "shared-reality" },
-  { src: "/sketches/forethought/ai-forecasting.png", alt: "AI forecasting design sketch", domainId: "clear-sight" },
-  { src: "/sketches/forethought/automated-negotiation.png", alt: "Automated negotiation design sketch", domainId: "coordination" },
-];
 
 export const whyNow = {
   heading: "What a wiser civilisation runs on",
@@ -142,6 +136,7 @@ export const domains: Domain[] = [
     ],
     shippingNow: [
       { name: "X Community Notes", href: "https://communitynotes.x.com", logo: "/logos/community-notes.png" },
+      { name: "Content Credentials", href: "https://contentcredentials.org", logo: "/logos/content-credentials.png" },
       { name: "roastmypost", href: "https://roastmypost.org", logo: "/logos/roastmypost.png" },
     ],
     goDeeper: [
@@ -177,6 +172,7 @@ export const domains: Domain[] = [
     shippingNow: [
       { name: "Metaculus", href: "https://www.metaculus.com", logo: "/logos/metaculus.png" },
       { name: "Manifold", href: "https://manifold.markets", logo: "/logos/manifold.png" },
+      { name: "FutureSearch", href: "https://futuresearch.ai", logo: "/logos/futuresearch.png" },
     ],
     goDeeper: [
       { label: "Tools for strategic awareness", href: "https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness" },
@@ -213,6 +209,8 @@ export const domains: Domain[] = [
     ],
     shippingNow: [
       { name: "Polis", href: "https://pol.is", logo: "/logos/polis.png" },
+      { name: "Talk to the City", href: "https://ai.objectives.institute/talk-to-the-city-1", logo: "/logos/talk-to-the-city.png" },
+      { name: "Remesh", href: "https://www.remesh.ai", logo: "/logos/remesh.png" },
       { name: "Habermas Machine" },
       { name: "Chord" },
     ],
@@ -246,7 +244,6 @@ export const funders = {
   ],
   logosLabel: "The field’s backers and builders",
   logos: [
-    { name: "Halcyon Futures", logo: "/logos/halcyon.png", href: "https://halcyonfutures.org", placeholder: true },
     { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
     { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },
@@ -293,6 +290,6 @@ export const footer = {
   links: [
     { label: "Contact", href: "/#join" },
     { label: "Funding", href: "/funding" },
-    { label: "Resources library", href: "/#resources" },
+    { label: "Resources library", href: "/resources" },
   ],
 };
