@@ -252,7 +252,24 @@ export const funders = {
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
     { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
   ] as Mark[],
-  quotes: [] as Quote[], // filled by the quotes task
+  quotes: [
+    {
+      // Verified verbatim 11 Jun 2026 against the source post.
+      text: "I look forward to seeing both Community Notes, and hopefully many more algorithms of a similar spirit, develop and grow over the next decade.",
+      attribution: "Vitalik Buterin, on Community Notes",
+      href: "https://vitalik.eth.limo/general/2023/08/16/communitynotes.html",
+    },
+    {
+      text: "The bottleneck in this field isn’t money or ideas. It’s builders. Every serious attempt gets attention.",
+      attribution: "Programme officer, AI philanthropy",
+      placeholder: true,
+    },
+    {
+      text: "The design sketches are public. The research is mapped. Someone just has to build the things.",
+      attribution: "Research lead, epistemics organisation",
+      placeholder: true,
+    },
+  ] as Quote[],
   community: {
     line: "Builders are already comparing notes in our Slack.",
     count: "120+ builders inside", // PLACEHOLDER count: confirm real number with Alex
