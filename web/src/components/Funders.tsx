@@ -52,7 +52,7 @@ export default function Funders() {
               </span>
             ))}
           </span>
-          <Image src={funders.community.slackLogo} alt="Slack" width={22} height={22} />
+          <Image src={funders.community.slackLogo} alt="Slack" width={22} height={22} style={{ width: 22, height: 22 }} />
           <span className="community-line">
             {funders.community.line} <strong>{funders.community.count}</strong>
           </span>
