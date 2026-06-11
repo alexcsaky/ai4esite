@@ -6,6 +6,11 @@ export const brand = {
   handle: "AI for epistemics & coordination",
 };
 
+// Site-wide notice while the site circulates for feedback. Set to null to
+// remove at launch (after the placeholder permissions pass).
+export const demoNotice: string | null =
+  "Work-in-progress demo. Funders, quotes and people shown are illustrative placeholders, not confirmed commitments.";
+
 export const nav = [
   { label: "Vision", href: "/#vision" },
   { label: "The Field", href: "/field" },

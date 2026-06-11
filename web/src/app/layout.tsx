@@ -3,6 +3,7 @@ import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { hero } from "@/content/site";
 import { plain } from "@/lib/emphasis";
+import DemoNotice from "@/components/DemoNotice";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -48,7 +49,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full ${hanken.variable} ${instrument.variable}`}>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {children}
+        <DemoNotice />
+      </body>
     </html>
   );
 }
