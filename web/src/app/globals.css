@@ -119,7 +119,7 @@
 .why-pullout { margin-top: 26px; font-family: var(--font-display); font-size: 1.9rem; color: var(--ink); }
 .why-pullout em { font-style: italic; color: var(--terracotta); }
 /* serif display lines that aren't headings still get balanced wrapping */
-.field-closing, .field-closing-lead, .why-pullout, .foot-tag { text-wrap: balance; }
+.field-closing-lead, .why-pullout, .foot-tag { text-wrap: balance; }
 
 /* section divider — three diamonds, echoes the favicon + tool markers */
 .divider { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 10px 0; }
@@ -155,12 +155,19 @@
   box-shadow: 0 12px 32px rgba(42, 33, 24, 0.14);
 }
 .demo-badge p { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--ink-mid); }
+.demo-badge .demo-short { display: none; }
 .demo-badge button {
   flex: none; border: 0; background: none; cursor: pointer;
   font-size: 1rem; line-height: 1; padding: 2px 4px; color: var(--ink-soft);
 }
 .demo-badge button:hover { color: var(--ink); }
-@media (max-width: 720px) { .demo-badge { left: 18px; max-width: none; } }
+@media (max-width: 720px) {
+  .demo-badge { left: auto; max-width: none; align-items: center; padding: 8px 12px; border-radius: 999px; }
+  .demo-badge .demo-long { display: none; }
+  .demo-badge .demo-short { display: block; white-space: nowrap; }
+  /* keep the end of the page clear of the fixed badge */
+  .site-footer { padding-bottom: 76px; }
+}
 
 /* ---------- header ---------- */
 .site-header {
@@ -175,13 +182,12 @@
   border-bottom-color: var(--line);
 }
 .nav {
-  display: flex; align-items: center; justify-content: space-between;
-  max-width: var(--maxw); margin: 0 auto; padding: 20px 30px;
+  display: flex; align-items: center;
+  max-width: var(--maxw); margin: 0 auto; padding: 20px 30px; gap: 30px;
   transition: padding 0.28s ease;
 }
 .site-header.scrolled .nav { padding-top: 14px; padding-bottom: 14px; }
-.nav-left { display: flex; align-items: center; gap: 30px; }
-.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-links { display: flex; align-items: center; gap: 30px; flex: 1; }
 .mark { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: 0; text-decoration: none; color: inherit; }
 .nav-link { font-size: 0.92rem; font-weight: 500; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
 .nav-link:hover { color: var(--ink); }
@@ -253,6 +259,16 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tools summary:hover, .tools details[open] summary { color: var(--accent-deep, var(--terracotta)); }
 .tools details[open] summary::after { transform: rotate(45deg); }
 .tools details p { font-size: 0.92rem; line-height: 1.55; color: var(--ink-mid); padding: 0 26px 12px 22px; max-width: 48ch; }
+/* smooth open/close where ::details-content + interpolate-size are supported
+   (Chromium); elsewhere the rows simply snap open as before */
+@media (prefers-reduced-motion: no-preference) {
+  .tools details { interpolate-size: allow-keywords; }
+  .tools details::details-content {
+    opacity: 0; block-size: 0; overflow-y: clip;
+    transition: content-visibility 0.3s allow-discrete, opacity 0.3s ease, block-size 0.3s ease;
+  }
+  .tools details[open]::details-content { opacity: 1; block-size: auto; }
+}
 
 /* shipping now — logo chips */
 .ship { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
@@ -276,9 +292,7 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 .deeper a:hover { color: var(--ink); }
 .deeper a:hover::before { transform: translate(2px, -2px); }
 
-.field-closing-lead { margin: 46px auto 0; font-family: var(--font-display); font-size: 1.5rem; max-width: 30em; text-align: center; color: var(--ink); }
-.field-closing { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); text-align: center; padding: 14px 0 6px; }
-.field-closing em { font-style: italic; color: var(--terracotta); }
+.field-closing-lead { margin: 46px auto 0; font-family: var(--font-display); font-size: 1.5rem; max-width: 30em; text-align: center; color: var(--ink); padding-bottom: 6px; }
 
 /* per-domain halo + accent colours (accent-deep drives cluster, markers, dots) */
 .d-terra { --halo: color-mix(in srgb, var(--terracotta) 28%, transparent); --accent-deep: var(--terracotta-deep); }
@@ -291,11 +305,37 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 .funders .section-title { margin-top: 10px; }
 .funders-cta { margin-top: 28px; }
 .wall-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; margin: 34px auto 8px; }
-.wall-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; max-width: 920px; margin: 30px auto 0; text-align: left; }
-.quote-card { margin: 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+/* quote marquee — full-bleed auto-scrolling strip; two copies of the set,
+   shifted by exactly one copy per loop, so the seam never shows */
+.quote-marquee {
+  /* sits outside .wrap in the markup, so plain width fills the viewport */
+  width: 100%; margin-top: 30px; padding: 4px 0; overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.quote-track { display: flex; gap: 18px; width: max-content; animation: quote-scroll 55s linear infinite; }
+.quote-set { display: flex; gap: 18px; }
+@keyframes quote-scroll {
+  to { transform: translateX(calc(-50% - 9px)); } /* one set + half the inter-set gap */
+}
+/* let people read and follow the source links */
+.quote-marquee:hover .quote-track,
+.quote-marquee:focus-within .quote-track { animation-play-state: paused; }
+.quote-card {
+  flex: 0 0 min(380px, 84vw); scroll-snap-align: start;
+  display: flex; flex-direction: column; text-align: left;
+  margin: 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
 .quote-card blockquote { margin: 0; font-family: var(--font-display); font-size: 1.08rem; line-height: 1.45; color: var(--ink); }
-.quote-card figcaption { margin-top: 12px; font-size: 0.85rem; color: var(--ink-soft); }
+.quote-card figcaption { margin-top: auto; padding-top: 12px; font-size: 0.85rem; color: var(--ink-soft); }
 .quote-card figcaption a { color: inherit; }
+/* touch devices can't hover-pause, and reduced-motion asked us not to move:
+   both get a static, manually swipeable strip (duplicate set hidden) */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .quote-track { animation: none; width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 22px; scrollbar-width: none; }
+  .quote-track::-webkit-scrollbar { display: none; }
+  .quote-set[aria-hidden="true"] { display: none; }
+}
 .wall-community { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .avatars { display: inline-flex; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--paper); overflow: hidden; display: inline-flex; margin-left: -8px; background: var(--card); }
@@ -342,37 +382,51 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
 .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 44px; }
 .res-h { font-size: 1.18rem; margin-bottom: 8px; }
 
-/* ---------- footer ---------- */
-.site-footer { padding: 52px 0 40px; border-top: 1px solid var(--line); }
+/* ---------- footer (editorial sign-off) ---------- */
+.site-footer { padding: 22px 0 18px; border-top: 1px solid var(--line); }
 .foot-wrap { max-width: 1000px; margin: 0 auto; padding: 0 30px; }
-.foot-grid { display: grid; grid-template-columns: 1.7fr 0.6fr 0.85fr auto; gap: 34px; align-items: start; }
-.foot-brand .mark { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; }
-.foot-tag { font-family: var(--font-display); font-size: 1.3rem; max-width: 13em; line-height: 1.16; margin-top: 8px; color: var(--ink); }
-.foot-h { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 11px; font-weight: 600; }
-.foot-col a { display: block; font-size: 0.95rem; color: var(--ink-soft); text-decoration: none; padding: 4px 0; transition: color 0.2s; }
-.foot-col a:hover { color: var(--terracotta); }
-.foot-doodle { width: 112px; height: auto; opacity: 0.9; }
+.foot-main { display: flex; align-items: center; justify-content: space-between; gap: 34px; }
+.foot-sign {
+  font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.12; text-wrap: balance; color: var(--ink);
+}
+.foot-sign em { font-style: italic; color: var(--terracotta); }
+.foot-doodle { width: 84px; height: auto; opacity: 0.9; flex: none; }
+.foot-meta {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.foot-links a { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+.foot-links a:hover { color: var(--terracotta-deep); }
+.foot-colophon { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .domain, .domain.flip { grid-template-columns: 1fr; gap: 22px; }
   .domain.flip .art { order: 0; }
   .callpanel { grid-template-columns: 1fr; padding: 32px; }
-  .nav-left { gap: 16px; }
+  .nav { gap: 16px; }
+  .nav-links { gap: 16px; }
   .nav-link { font-size: 0.85rem; }
   .res-grid { grid-template-columns: 1fr 1fr; }
-  .foot-grid { grid-template-columns: 1fr 1fr; gap: 22px 28px; }
-  .foot-brand { grid-column: 1 / -1; }
-  .foot-doodle { display: none; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 22px; }
   .foot-wrap { padding-left: 22px; padding-right: 22px; }
-  .nav-link { display: none; }
+  /* brand + CTA on the first row; links wrap onto a centred second row */
+  .nav { flex-wrap: wrap; gap: 2px 16px; padding: 12px 22px 10px; }
+  .nav-cta { margin-left: auto; }
+  .nav-links { order: 3; flex: 1 1 100%; justify-content: center; gap: 20px; }
+  .site-header.scrolled .nav { padding-top: 8px; padding-bottom: 8px; }
+  /* taller two-row header needs more anchor clearance */
+  section[id] { scroll-margin-top: 116px; }
   .hero-title { font-size: 2.7rem; }
   .hero-lede { font-size: 1.14rem; }
   .res-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
+  .foot-main { flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
+  .foot-doodle { width: 72px; }
 }
 
 /* ---------- inner page (e.g. /funding) ---------- */
@@ -416,8 +470,8 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
    Unsupported browsers / reduced-motion simply show content normally. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .why-top, .field-intro, .domain, .field-closing-lead, .field-closing,
-    .funders .center, .callpanel, .resources .center, .res-grid, .foot-grid {
+    .why-top, .field-intro, .domain, .field-closing-lead,
+    .funders .center, .callpanel, .resources .center, .res-grid, .foot-wrap {
       animation: reveal-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 32%;
@@ -427,4 +481,17 @@ a.cluster:hover { text-decoration: underline; text-underline-offset: 3px; }
       to { opacity: 1; transform: none; }
     }
   }
+}
+
+/* print / PDF / headless capture: no scroll timeline exists, so scroll-driven
+   reveals would hold at opacity 0 and print blank pages. Show everything. */
+@media print {
+  .anim,
+  .why-top, .field-intro, .domain, .field-closing-lead,
+  .funders .center, .callpanel, .resources .center, .res-grid, .foot-wrap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .demo-badge, .skip-link { display: none !important; }
 }

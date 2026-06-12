@@ -17,7 +17,7 @@ export default function FieldPage() {
       </a>
       <SiteHeader />
       <main id="main" className="page">
-        <FieldMap />
+        <FieldMap eager />
       </main>
       <SiteFooter />
     </div>

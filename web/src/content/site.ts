@@ -7,9 +7,12 @@ export const brand = {
 };
 
 // Site-wide notice while the site circulates for feedback. Set to null to
-// remove at launch (after the placeholder permissions pass).
+// remove at launch (after the placeholder permissions pass). The short
+// variant replaces the full text on small screens.
 export const demoNotice: string | null =
   "Work-in-progress demo. Funders, quotes and people shown are illustrative placeholders, not confirmed commitments.";
+export const demoNoticeShort =
+  "Demo. Orgs, quotes and people are placeholders.";
 
 export const nav = [
   { label: "Vision", href: "/#vision" },
@@ -234,7 +237,6 @@ export const fieldMap = {
     "Four domains, what each one needs, and some of the people already building.",
   closingLead:
     "Get these right and they compound into a more sensible world, and a new age of abundance.",
-  closing: "Which one will *you* build?",
 };
 
 export type Quote = {
@@ -480,10 +482,8 @@ export const callToBuild = {
 };
 
 export const footer = {
-  tagline: "Building a wiser civilisation.",
-  links: [
-    { label: "Contact", href: "/#join" },
-    { label: "Funding", href: "/funding" },
-    { label: "Resources library", href: "/resources" },
-  ],
+  signoff: "Toward a *wiser*, more abundant civilisation.",
+  // appended to the main nav in the footer link row; keep nav-duplicates out
+  links: [{ label: "Contact", href: "/#join" }],
+  colophon: "© 2026 Wiser Societies · A work in progress, built in the open.",
 };

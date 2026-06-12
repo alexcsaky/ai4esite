@@ -1,40 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
-import { brand, nav, footer } from "@/content/site";
+import { nav, footer } from "@/content/site";
+import { emphasise } from "@/lib/emphasis";
+import { dims } from "@/lib/sketch-dims";
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="foot-wrap">
-        <div className="foot-grid">
-          <div className="foot-brand">
-            <div className="mark">{brand.name}</div>
-            <p className="foot-tag">{footer.tagline}</p>
-          </div>
-          <div className="foot-col">
-            <div className="foot-h">Explore</div>
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href}>
-                {n.label}
-              </Link>
-            ))}
-          </div>
-          <div className="foot-col">
-            <div className="foot-h">More</div>
-            {footer.links.map((l) => (
-              <Link key={l.label} href={l.href}>
-                {l.label}
-              </Link>
-            ))}
-          </div>
+        <div className="foot-main">
+          <p className="foot-sign">{emphasise(footer.signoff)}</p>
           <Image
             className="foot-doodle"
             src="/sketches/spot/footer.png"
             alt=""
-            width={1024}
-            height={1024}
-            sizes="112px"
+            {...dims("/sketches/spot/footer.png")}
+            sizes="108px"
           />
+        </div>
+        <div className="foot-meta">
+          <p className="foot-colophon">{footer.colophon}</p>
+          <nav className="foot-links" aria-label="Footer">
+            {[...nav, ...footer.links].map((l) => (
+              <Link key={l.label} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

@@ -17,21 +17,19 @@ export default function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <div className="nav">
-        <div className="nav-left">
-          <Link href="/" className="mark">
-            {brand.name}
-          </Link>
+        <Link href="/" className="mark">
+          {brand.name}
+        </Link>
+        <nav className="nav-links" aria-label="Primary">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className="nav-link">
               {item.label}
             </Link>
           ))}
-        </div>
-        <div className="nav-right">
-          <Link href="/#join" className="btn btn-ink">
-            Join the community
-          </Link>
-        </div>
+        </nav>
+        <Link href="/#join" className="btn btn-ink nav-cta">
+          Join the community
+        </Link>
       </div>
     </header>
   );

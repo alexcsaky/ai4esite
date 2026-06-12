@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { domains, fieldMap } from "@/content/site";
-import { emphasise } from "@/lib/emphasis";
+import { dims } from "@/lib/sketch-dims";
 
 const accentClass: Record<string, string> = {
   "cognitive-sovereignty": "d-terra",
@@ -10,7 +10,9 @@ const accentClass: Record<string, string> = {
   coordination: "d-rose",
 };
 
-export default function FieldMap() {
+// eager: preload the first sketch. Only /field renders the map at the top of
+// the viewport; on the home page it sits below the fold, so no preload there.
+export default function FieldMap({ eager = false }: { eager?: boolean }) {
   return (
     <section id="field" className="field">
       <div className="wrap">
@@ -31,9 +33,8 @@ export default function FieldMap() {
               <Image
                 src={d.sketch}
                 alt={`Forethought design sketches for ${d.pillar.toLowerCase()}`}
-                width={1024}
-                height={1024}
-                priority={i === 0}
+                {...dims(d.sketch)}
+                priority={eager && i === 0}
                 sizes="(max-width: 900px) 80vw, 430px"
               />
               <a className="sketch-credit" href={d.clusterUrl} target="_blank" rel="noreferrer">
@@ -61,8 +62,8 @@ export default function FieldMap() {
                             <Image
                               src={t.sketch}
                               alt={`Forethought design sketch: ${t.name}`}
-                              width={640}
-                              height={420}
+                              {...dims(t.sketch)}
+                              sizes="(max-width: 900px) 80vw, 480px"
                             />
                             <a href={d.clusterUrl} target="_blank" rel="noreferrer">
                               Design sketch · Forethought
@@ -112,7 +113,6 @@ export default function FieldMap() {
         ))}
 
         <p className="field-closing-lead">{fieldMap.closingLead}</p>
-        <p className="field-closing">{emphasise(fieldMap.closing)}</p>
       </div>
     </section>
   );

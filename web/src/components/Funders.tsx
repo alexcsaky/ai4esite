@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { funders } from "@/content/site";
+import QuoteMarquee from "@/components/QuoteMarquee";
 
 export default function Funders() {
   return (
@@ -21,25 +22,12 @@ export default function Funders() {
           ))}
         </div>
 
-        {funders.quotes.length > 0 && (
-          <div className="wall-quotes">
-            {funders.quotes.map((q) => (
-              <figure className="quote-card" key={q.attribution}>
-                <blockquote>{q.text}</blockquote>
-                <figcaption>
-                  {q.href ? (
-                    <a href={q.href} target="_blank" rel="noreferrer">
-                      {q.attribution}
-                    </a>
-                  ) : (
-                    q.attribution
-                  )}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
+      </div>
 
+      {/* outside the centred column so the strip can run the full viewport */}
+      {funders.quotes.length > 0 && <QuoteMarquee quotes={funders.quotes} />}
+
+      <div className="wrap center">
         <div className="wall-community">
           <span className="avatars">
             {funders.community.members.map((m) => (
