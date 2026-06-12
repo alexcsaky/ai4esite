@@ -534,3 +534,45 @@ present on disk but absent from the served stylesheet. Fix: stop server, delete
   7 Jun; FLF fellowship currently has no open call, page 404s**), more shipping tools (6),
   communities (6). Omitted as unverifiable today: Longview Emerging Challenges Fund
   application route, Manifund (bot-blocked, HTTP 429): re-check manually before adding.
+
+## Deep-review round (12 Jun 2026)
+
+Full-site review (perf trace, Lighthouse, code read), then a scoped fix batch agreed with
+Alex. Baseline was already strong: LCP 252 ms local, CLS 0.00, Lighthouse 96/100/100.
+
+**Efficiency (all shipped):** unused `motion` dependency removed; `public/concepts/` gallery
+(duplicate of `docs/design/concepts/`) and unused `sketches/spot/join.png` (2.2 MB) removed
+from the deployment; OG image re-encoded 745 KB PNG → 122 KB JPEG (WhatsApp preview limit);
+all sketch images now declare true aspect ratios via `src/lib/sketch-dims.ts` (no reflow as
+lazy images land); `FieldMap` takes an `eager` prop so only `/field` preloads its first
+sketch; `@media print` override added because scroll-driven `view()` reveals hold at opacity
+0 when no scroll timeline exists (print/PDF came out blank).
+
+**Aesthetics:** proof-wall quotes became a full-bleed auto-scrolling marquee (pure CSS, two
+copies of the set, hover/focus pauses; touch + reduced-motion get a static swipeable strip).
+First version used the `100vw` negative-margin breakout, which made the document 7 px wider
+than the viewport (100vw includes the scrollbar) — restructured so the marquee renders
+outside `.wrap.center` instead. Demo badge: one-line pill on mobile, dismissal persists via
+sessionStorage (`useSyncExternalStore`; the new `react-hooks/set-state-in-effect` lint rule
+rejects the setState-in-effect pattern). Tools-to-build rows animate open via
+`interpolate-size` + `::details-content` (Chromium-only, graceful elsewhere).
+
+**Copy:** duplicate closing question cut: "Which one will *you* build?" (field map) removed,
+"What will *you* build?" (call panel) kept.
+
+**Mobile:** header nav restored below 560 px: brand + CTA row, links wrap to a centred second
+row (no hamburger, no JS); anchor scroll-margins adjusted.
+
+**Footer rebuilt (editorial sign-off), then compressed twice on review:** serif sign-off
+"Toward a *wiser*, more abundant civilisation." + arch doodle, one consolidated link row
+(old Explore/More columns duplicated Funding and Resources twice), colophon "© 2026 Wiser
+Societies · A work in progress, built in the open." Final height 174 px (was ~450 px).
+
+**Deliberately skipped (Alex's call):** WCAG contrast fixes (terracotta eyebrows 3.12:1,
+white-on-terracotta buttons 3.26:1, proof-strip marks 3.41:1); engagement items beyond
+mobile nav. Next discussion: wiring the forms (Slack webhook env var, honeypot/length caps,
+a low-commitment CTA tier alongside Request to join).
+
+**Trap:** screenshots of the automation browser mislead — chrome-devtools MCP viewport
+emulation (`resize_page`) persists on the page; a maximised window then renders scaled and
+off-centre. Measure with getBoundingClientRect, not pixels in a screenshot.
