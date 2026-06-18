@@ -148,6 +148,9 @@ export const domains: Domain[] = [
       { name: "X Community Notes", href: "https://communitynotes.x.com", logo: "/logos/community-notes.png" },
       { name: "Content Credentials", href: "https://contentcredentials.org", logo: "/logos/content-credentials.png" },
       { name: "roastmypost", href: "https://roastmypost.org", logo: "/logos/roastmypost.png" },
+      { name: "Elicit", href: "https://elicit.com", logo: "/logos/elicit.png" },
+      { name: "Fylo", href: "https://fylo.io", logo: "/logos/fylo.png" },
+      { name: "Feynman", href: "https://feynman.is", logo: "/logos/feynman.png" },
     ],
     goDeeper: [
       { label: "Collective epistemics", href: "https://www.forethought.org/research/design-sketches-collective-epistemics" },
@@ -183,6 +186,7 @@ export const domains: Domain[] = [
       { name: "Metaculus", href: "https://www.metaculus.com", logo: "/logos/metaculus.png" },
       { name: "Manifold", href: "https://manifold.markets", logo: "/logos/manifold.png" },
       { name: "FutureSearch", href: "https://futuresearch.ai", logo: "/logos/futuresearch.png" },
+      { name: "Deep Future", href: "https://deepfuture.now" },
     ],
     goDeeper: [
       { label: "Tools for strategic awareness", href: "https://www.forethought.org/research/design-sketches-tools-for-strategic-awareness" },
