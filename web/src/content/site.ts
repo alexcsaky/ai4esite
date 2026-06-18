@@ -26,7 +26,7 @@ export const hero = {
   eyebrow: "AI for epistemics & coordination",
   headline: "Build a *wiser* civilisation",
   subtitle:
-    "AI can help us *think*, *decide*, and *cooperate*. Help us pull society toward a more sensible, abundant future.",
+    "AI could help us *think*, *decide*, and *cooperate*. Help us pull society toward a more sensible, abundant future.",
   primaryCta: "Join the community",
   secondaryCta: "See what needs building",
 };
@@ -232,7 +232,7 @@ export const domains: Domain[] = [
 ];
 
 export const fieldMap = {
-  heading: "These tools are waiting to be built",
+  heading: "Here’s what needs building",
   intro:
     "Four domains, what each one needs, and some of the people already building.",
   closingLead:
