@@ -9,8 +9,9 @@ export const brand = {
 // Site-wide notice while the site circulates for feedback. Set to null to
 // remove at launch (after the placeholder permissions pass). The short
 // variant replaces the full text on small screens.
-export const demoNotice: string | null =
-  "Work-in-progress demo. Funders, quotes and people shown are illustrative placeholders, not confirmed commitments.";
+export const demoNotice: string | null = null;
+// Disabled 18 Jun 2026. Restore before any public launch while placeholders remain:
+//   "Work-in-progress demo. Funders, quotes and people shown are illustrative placeholders, not confirmed commitments.";
 export const demoNoticeShort =
   "Demo. Orgs, quotes and people are placeholders.";
 
@@ -43,11 +44,11 @@ export const heroProof: { label: string; labelNote: string; marks: Mark[] } = {
   labelNote: "(orgs are placeholders)",
   marks: [
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
-    { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },
+    { name: "Northfield Philanthropy", logo: "/logos/northfield.png", placeholder: true },
     { name: "Future of Life Foundation", logo: "/logos/flf.png", href: "https://www.flf.org", placeholder: true },
-    { name: "SAIF", logo: "/logos/saif.png", href: "https://www.saif.vc", placeholder: true },
-    { name: "Survival and Flourishing Fund", logo: "/logos/sff.png", href: "https://survivalandflourishing.fund", placeholder: true },
-    { name: "Halcyon Futures", logo: "/logos/halcyon.png", href: "https://halcyonfutures.org", placeholder: true },
+    { name: "Keel AI Fund", logo: "/logos/keel.png", placeholder: true },
+    { name: "Continuity Fund", logo: "/logos/continuity.png", placeholder: true },
+    { name: "Meridian Futures", logo: "/logos/meridian.png", placeholder: true },
   ],
 };
 
@@ -257,9 +258,9 @@ export const funders = {
   ],
   logosLabel: "The field’s backers and builders",
   logos: [
-    { name: "MATS", logo: "/logos/mats.png", href: "https://www.matsprogram.org", placeholder: true },
+    { name: "Lattice Research", logo: "/logos/lattice.png", placeholder: true },
     { name: "Forethought", logo: "/logos/forethought.png", href: "https://www.forethought.org" },
-    { name: "Longview Philanthropy", logo: "/logos/longview.png", href: "https://www.longview.org", placeholder: true },
+    { name: "Northfield Philanthropy", logo: "/logos/northfield.png", placeholder: true },
   ] as Mark[],
   // All quotes verified verbatim against the linked sources, 11 Jun 2026.
   quotes: [
